@@ -43,15 +43,101 @@ Non-normalized lower incomplete beta function, `B_{\mathrm{lower}}(a,b;x)`
     See also  Wikipedia :cite:p:`WikipediaFun04`, MathWorld :cite:p:`WolframFun04a`, NIST :cite:p:`DLMFun04`,  BoostMath :cite:p:`BoostFun04`,  BoostMath :cite:p:`BoostFun05`, :cite:t:`Ehrhardt2018` (3.5.3.4).
 
 
-    An example in Python
 
-    .. code-block:: pycon
 
-        >>> from xlcalcnet import math53
-        >>> math53.Beta3(3.1, 0.5, 0.3)
-        ereal('5.2359877559829887307E-1')
-        >>> math53.Beta3(3.4, '0.51', 0.3)
-        ereal('5.3518479027559984754E-1')
+An example with real input:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noipm_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.beta_lower(a, b, x)))
+        fpm:  0.00025902351857273
+        mpm:  0.000259023518572730339700733755478686585899536406331303004616646945206390367203720269161467375
+        dpm:  0.000259023518572730339700733755478686585899536406331303004616646945206390367203720269161467375
+        gpm:  0.00025902351857273033970073375547868658589953640633130300461664694520639036720372026916146737499
+        apm: [0.0002590235185727303397007337554786865858995364063313030046166469452063903672037202691614674 +/- 5.95e-92]
+     math53:  0.00025902351857273
+      sreal:  0.0002590236
+      dreal:  0.00025902351857273
+      ereal:  0.00025902351857273033979
+      qreal:  0.000259023518572730339700733755478687
+      oreal:  0.00025902351857273033970073375547868658589953640633130300461664694520639038
+      mreal:  0.000259023518572730339700733755478686585899536406331303004616646945206390367203720269161467376
+     sflint:  0.0002590236
+     dflint:  0.00025902351857273
+     eflint:  0.00025902351857273033976
+     qflint:  0.000259023518572730339700733755478687
+     oflint:  0.00025902351857273033970073375547868658589953640633130300461664694520639037
+     mflint:  0.000259023518572730339700733755478686585899536406331303004616646945206390367203720269161467375
+     aflint: [0.000259023518572730339700733755478686585899536406331303004616646945206390367203720269161467 +/- 5.15e-91]
+
+
+
+An example with complex input, using C\#-style formatting for complex numbers for the result 
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.beta_lower(a, b, x)))
+        fpm:  (-0.0766323039719658, 0.0374767560423731)
+        mpm:  (-0.07663230397196577149050336439009566044537, 0.03747675604237312283364793488552210131328)
+    cmath53:  (-0.0766323039719661, 0.0374767560423731)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.beta_lower(a, b, x))))
+        fpm:  -0.0766323039719658
+        mpm:  -0.0766323039719657714905033643900956604453540062628584227430851722228211825532347080261120946
+        dpm:  -0.0766323039719657714905033643900956604453540062628584227430851722228211825532347080261120946
+        gpm:  -0.076632303971965771490503364390095660445354006262858422743085172222821182553234708026112094604
+        apm: [-0.0766323039719657714905033643900956604453540062628584227430851722228211825532347080261121 +/- 4.81e-89]
+    cmath53:  -0.0766323039719661
+    sflintc:  -0.07663238
+    dflintc:  -0.0766323039719661
+    eflintc:  -0.076632303971965771557
+    qflintc:  -0.0766323039719657714905033643900959
+    oflintc:  -0.076632303971965771490503364390095660445354006262858422743085172222821194
+    mflintc:  -0.076632303971965771490503364390095660445354006262858422743085172222821182553234708026112095
+    aflintc: [-0.076632303971965771490503364390095660445354006262858422743085172222821182553234708026112 +/- 2.35e-88]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.beta_lower(a, b, x))))
+        fpm:  285.080242752594
+        mpm:  285.080242752593916991664523344070685991730229451017792537170221199378929065838906495610633
+        dpm:  285.080242752593916991664523344070685991730229451017792537170221199378929065838906495610633
+        gpm:  285.08024275259391699166452334407068599173022945101779253717022119937892906583890649561063297
+        apm: [285.080242752593916991664523344070685991730229451017792537170221199378929065838906495611 +/- 6.18e-85]
+    cmath53:  285.080242752594
+    sflintc:  285.0803
+    dflintc:  285.080242752594
+    eflintc:  285.080242752593917
+    qflintc:  285.080242752593916991664523344071
+    oflintc:  285.08024275259391699166452334407068599173022945101779253717022119937893
+    mflintc:  285.080242752593916991664523344070685991730229451017792537170221199378929065838906495610633
+    aflintc: [285.08024275259391699166452334407068599173022945101779253717022119937892906583890649561 +/- 1.56e-84]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D01a_BetaLowerReal.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D01b_BetaLowerCplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D01_BetaLower.cs>`__. 
+
+
+
+
 
 
 
@@ -108,50 +194,101 @@ Normalized incomplete beta function, `I_{x}(a,b)`
 
 
 
-    An example in Python
 
-    .. code-block:: pycon
+An example with real input:
 
-        >>> from xlcalcnet import math53
-        >>> math53.IBeta(3.1, 0.5, 0.3)
-        ereal('5.2359877559829887307E-1')
-        >>> math53.IBeta(3.4, '0.51', 0.3)
-        ereal('5.3518479027559984754E-1')
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noipm_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibeta(a, b, x)))
+        fpm:  0.0202731750343528
+        mpm:  0.020273175034352775418650131899395977901530009851449417230213148805694564100318618821547749
+        dpm:  0.020273175034352775418650131899395977901530009851449417230213148805694564100318618821547749
+        gpm:  0.020273175034352775418650131899395977901530009851449417230213148805694564100318618821547749001
+        apm: [0.02027317503435277541865013189939597790153000985144941723021314880569456410031861882154775 +/- 3.94e-90]
+     math53:  0.0202731750343528
+      sreal:  0.02027318
+      dreal:  0.0202731750343528
+      ereal:  0.020273175034352775425
+      qreal:  0.020273175034352775418650131899396
+      oreal:  0.020273175034352775418650131899395977901530009851449417230213148703655384
+      mreal:  0.0202731750343527754186501318993959779015300098514494172302131487036553845998678052987021025
+     sflint:  0.02027318
+     dflint:  0.0202731750343528
+     eflint:  0.020273175034352775425
+     qflint:  0.020273175034352775418650131899396
+     oflint:  0.020273175034352775418650131899395977901530009851449417230213148805694564
+     mflint:  0.0202731750343527754186501318993959779015300098514494172302131488056945641003186188215477489
+     aflint: [0.0202731750343527754186501318993959779015300098514494172302131488056945641003186188215477 +/- 6.02e-89]
+
+
+
+An example with complex input, using C\#-style formatting for complex numbers for the result 
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibeta(a, b, x)))
+        fpm:  (0.770236483995743, -0.37668141644552)
+        mpm:  (0.7702364839957428894027508216870848256727, -0.3766814164455196251975557800014282826658)
+    cmath53:  (0.770236483995748, -0.37668141644552)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.ibeta(a, b, x))))
+        fpm:  0.770236483995743
+        mpm:  0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379319
+        dpm:  0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379319
+        gpm:  0.77023648399574288940275082168708482567270180467532703119317753245762028663379317462837931901
+        apm: [0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379 +/- 7.54e-88]
+    cmath53:  0.770236483995748
+    sflintc:  0.7702366
+    dflintc:  0.770236483995743
+    eflintc:  0.7702364839957428895
+    qflintc:  0.770236483995742889402750821687085
+    oflintc:  0.77023648399574288940275082168708482567270180467532703119317753245762031
+    mflintc:  0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379316
+    aflintc: [0.77023648399574288940275082168708482567270180467532703119317753245762028663379317462838 +/- 2.09e-87]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.ibeta(a, b, x))))
+        fpm:  -0.37668141644552
+        mpm:  -0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718392
+        dpm:  -0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718392
+        gpm:  -0.37668141644551962519755578000142828266588666180544661897945525162732768915287436713271839199
+        apm: [-0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718 +/- 7.83e-88]
+    cmath53:  -0.37668141644552
+    sflintc:  -0.3766811
+    dflintc:  -0.376681416445518
+    eflintc:  -0.37668141644551962491
+    qflintc:  -0.376681416445519625197555780001427
+    oflintc:  -0.37668141644551962519755578000142828266588666180544661897945525162732764
+    mflintc:  -0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718371
+    aflintc: [-0.37668141644551962519755578000142828266588666180544661897945525162732768915287436713272 +/- 2.91e-87]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D02a_IBetaReal.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D02b_IBetaCplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D02_Ibeta.cs>`__. 
 
 
 
 
 
-    An example with real input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; a = '10'; b = '7'; x = '0.1'
-        >>> \mathrm{d}x = dec.ibeta(a, b, x); mx = mpm.ibeta(a, b, x); gx = gmp.ibeta(a, b, x)
-        >>> fx = fpm.ibeta(a, b, x); ax = apm.ibeta(a, b, x)
-        >>> mpm.show([\mathrm{d}x, mx, gx, fx, ax], aligned=True)
-        dec: 4.526064685000000000000000000000000000000E-7
-        mpm: 4.526064685000000000000000000000000000000e-7
-        gmp: 4.526064685000000000000000000000000000000E-07
-        fpm: 4.52606468500001E-07
-        apm: 4.526064685000000000000000000000000000000e-7 (9.07e-39%)
-
-
-    An example with complex input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; a = '10 + 0j'; b = '7 + 1j'; z = '0.1 + 03j'
-        >>> \mathrm{d}z = dec.ibeta(a, b, z); mz = mpm.ibeta(a, b, z); gz = gmp.ibeta(a, b, z)
-        >>> fz = fpm.ibeta(a, b, z); az = apm.ibeta(a, b, z)
-        >>> mpm.show([\mathrm{d}z, mz, gz, fz, az],  aligned=True)
-        dec: -9.8493766176109694014E+11               - 4.2724835564105819032E+11j
-        mpm: -9.8493766176109694014e+11               - 4.2724835564105819032e+11j
-        gmp: -9.8493766176109694014E+11               - 4.2724835564105819032E+11j
-        fpm: -9.84937661761097E+11                    - 4.27248355641058E+11j
-        apm: -9.8493766176109694013e+11 (-4.728e-19%) - 4.2724835564105819032e+11 (-1.199e-18%)j
 
 
 
@@ -173,20 +310,100 @@ Derivative of the incomplete beta function
 
 
 
-    .. code-block:: pycon
+An example with real input:
 
-        >>> from xlcalcnet import dec, mpm, ipm, fpm, gmp, apm
-        >>> mpm.dps = 40; a = '8.3'; b = '10.4'; x = '0.7'
-        >>> \mathrm{d}x = dec.beta_derivative(a, b, x); mx = mpm.beta_derivative(a, b, x)
-        >>> ix = ipm.beta_derivative(a, b, x); fx = fpm.beta_derivative(a, b, x)
-        >>> gx = gmp.beta_derivative(a, b, x); ax = apm.beta_derivative(a, b, x)
-        >>> mpm.show([\mathrm{d}x, mx, ix, fx, gx, ax])
-        dec:  2.878999879544799566557091075303033672075E-1
-        mpm:  2.878999879544799566557091075303033672075e-1
-        ipm:  2.878999879544799566557091075303033672074e-1 (1.396e-37%)
-        fpm:  2.87899987954481E-01
-        gmp:  2.878999879544799566557091075303033672076E-01
-        apm:  2.878999879544799566557091075303033672074e-1 (3.01e-37%)
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noipm_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibeta(a, b, x)))
+        fpm:  0.306511225030262
+        mpm:  0.306511225030262476236644753809427828654412818501517032277636756486902993282782823984965508
+        dpm:  0.306511225030262476236644753809427828654412818501517032277636756486902993282782823984965508
+        gpm:  0.30651122503026247623664475380942782865441281850151703227763675648690299328278282398496550799
+        apm: [0.30651122503026247623664475380942782865441281850151703227763675648690299328278282398496551 +/- 5.43e-90]
+     math53:  0.306511225030263
+      sreal:  0.3065113
+      dreal:  0.306511225030263
+      ereal:  0.30651122503026247612
+      qreal:  0.306511225030262476236644753809428
+      oreal:  0.30651122503026247623664475380942782865441281850151703227763675648690299
+      mreal:  0.306511225030262476236644753809427828654412818501517032277636756486902993282782823984965483
+     sflint:  0.3065113
+     dflint:  0.306511225030263
+     eflint:  0.30651122503026247631
+     qflint:  0.306511225030262476236644753809428
+     oflint:  0.306511225030262476236644753809427828654412818501517032277636756486903
+     mflint:  0.30651122503026247623664475380942782865441281850151703227763675648690299328278282398496551
+     aflint: [0.3065112250302624762366447538094278286544128185015170322776367564869029932827828239849655 +/- 1.96e-89]
+
+
+
+An example with complex input, using C\#-style formatting for complex numbers for the result 
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibeta(a, b, x)))
+        fpm:  (0.770236483995743, -0.37668141644552)
+        mpm:  (0.7702364839957428894027508216870848256727, -0.3766814164455196251975557800014282826658)
+    cmath53:  (0.770236483995748, -0.37668141644552)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.ibeta(a, b, x))))
+        fpm:  0.770236483995743
+        mpm:  0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379319
+        dpm:  0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379319
+        gpm:  0.77023648399574288940275082168708482567270180467532703119317753245762028663379317462837931901
+        apm: [0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379 +/- 7.54e-88]
+    cmath53:  0.770236483995748
+    sflintc:  0.7702366
+    dflintc:  0.770236483995743
+    eflintc:  0.7702364839957428895
+    qflintc:  0.770236483995742889402750821687085
+    oflintc:  0.77023648399574288940275082168708482567270180467532703119317753245762031
+    mflintc:  0.770236483995742889402750821687084825672701804675327031193177532457620286633793174628379316
+    aflintc: [0.77023648399574288940275082168708482567270180467532703119317753245762028663379317462838 +/- 2.09e-87]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = -5.1;  b = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.ibeta(a, b, x))))
+        fpm:  -0.37668141644552
+        mpm:  -0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718392
+        dpm:  -0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718392
+        gpm:  -0.37668141644551962519755578000142828266588666180544661897945525162732768915287436713271839199
+        apm: [-0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718 +/- 7.83e-88]
+    cmath53:  -0.37668141644552
+    sflintc:  -0.3766811
+    dflintc:  -0.376681416445518
+    eflintc:  -0.37668141644551962491
+    qflintc:  -0.376681416445519625197555780001427
+    oflintc:  -0.37668141644551962519755578000142828266588666180544661897945525162732764
+    mflintc:  -0.376681416445519625197555780001428282665886661805446618979455251627327689152874367132718371
+    aflintc: [-0.37668141644551962519755578000142828266588666180544661897945525162732768915287436713272 +/- 2.91e-87]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D03a_IBetaPrimeReal.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D03b_IBetaPrimeCplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D03_IbetaPrime.cs>`__. 
+
+
+
+
+
 
 
 
@@ -214,15 +431,43 @@ Real non-normalized upper incomplete beta function, `B_{\mathrm{upper}}(a,b;x)`
     See also  Wikipedia :cite:p:`WikipediaFun04`, MathWorld :cite:p:`WolframFun04a`, NIST :cite:p:`DLMFun04`,  BoostMath :cite:p:`BoostFun04`,  BoostMath :cite:p:`BoostFun05`.
 
 
-    An example in Python
 
-    .. code-block:: pycon
+An example:
 
-        >>> from xlcalcnet import math53
-        >>> math53.Betac(3.1, 0.5, 0.3)
-        ereal('5.2359877559829887307E-1')
-        >>> math53.Betac(3.4, '0.51', 0.3)
-        ereal('5.3518479027559984754E-1')
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noipm_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.beta_upper(a, b, x)))
+        fpm:  0.0125176391469356
+        mpm:  0.012517639146935583802148032852874169497980747760489588810446529151947804757408354709611443
+        dpm:  0.012517639146935583802148032852874169497980747760489588810446529151947804757408354709611443
+        gpm:  0.012517639146935583802148032852874169497980747760489588810446529151947804757408354709611443
+        apm: [0.012517639146935583802148032852874169497980747760489588810446529151947804757408354709611443 +/- 1.62e-91]
+     math53:  0.0125176391469356
+      sreal:  0.01251764
+      dreal:  0.0125176391469356
+      ereal:  0.012517639146935583803
+      qreal:  0.0125176391469355838021480328528742
+      oreal:  0.012517639146935583802148032852874169497980747760489588810446529151947805
+      mreal:  0.012517639146935583802148032852874169497980747760489588810446529151947804757408354709611444
+     sflint:  0.01251764
+     dflint:  0.0125176391469356
+     eflint:  0.012517639146935583801
+     qflint:  0.0125176391469355838021480328528742
+     oflint:  0.012517639146935583802148032852874169497980747760489588810446529151947805
+     mflint:  0.0125176391469355838021480328528741694979807477604895888104465291519478047574083547096114428
+     aflint: [0.0125176391469355838021480328528741694979807477604895888104465291519478047574083547096114 +/- 6.68e-89]
+
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D04a_BetaUpperReal.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D04_BetaUpper.cs>`__. 
+
+
+
+
+
+
 
 
 
@@ -268,49 +513,36 @@ Real normalized complementory incomplete beta function, `I_{1-x}(a,b)`
 
 
 
-    An example in Python
+An example:
 
-    .. code-block:: pycon
+.. code-block:: pycon
 
-        >>> from xlcalcnet import math53
-        >>> math53.Ibetac(3.1, 0.5, 0.3)
-        ereal('5.2359877559829887307E-1')
-        >>> math53.Ibetac(3.4, '0.51', 0.3)
-        ereal('5.3518479027559984754E-1')
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noipm_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibetac(a, b, x)))
+        fpm:  0.979726824965647
+        mpm:  0.979726824965647224581349868100604022098469990148550582769786851194305435899681381178452251
+        dpm:  0.979726824965647224581349868100604022098469990148550582769786851194305435899681381178452251
+        gpm:  0.97972682496564722458134986810060402209846999014855058276978685119430543589968138117845225101
+        apm: [0.97972682496564722458134986810060402209846999014855058276978685119430543589968138117845225 +/- 4.02e-90]
+     math53:  0.979726824965647
+      sreal:  0.9797268
+      dreal:  0.979726824965647
+      ereal:  0.97972682496564722461
+      qreal:  0.979726824965647224581349868100604
+      oreal:  0.97972682496564722458134986810060402209846999014855058276978685129634463
+      mreal:  0.979726824965647224581349868100604022098469990148550582769786851296344615400132194701297897
+     sflint:  0.9797268
+     dflint:  0.979726824965647
+     eflint:  0.97972682496564722455
+     qflint:  0.979726824965647224581349868100604
+     oflint:  0.97972682496564722458134986810060402209846999014855058276978685119430544
+     mflint:  0.97972682496564722458134986810060402209846999014855058276978685119430543589968138117845224
+     aflint: [0.97972682496564722458134986810060402209846999014855058276978685119430543589968138117845 +/- 4.10e-87]
 
 
 
-
-    An example with real input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; a = '10'; b = '7'; x = '0.1'
-        >>> \mathrm{d}x = dec.beta3(a, b, x); mx = mpm.beta3(a, b, x); gx = gmp.beta3(a, b, x)
-        >>> fx = fpm.beta3(a, b, x); ax = apm.beta3(a, b, x)
-        >>> mpm.show([\mathrm{d}x, mx, gx, fx, ax], aligned=True)
-        dec: 5.651928927322677322677322677322677322677E-12
-        mpm: 5.651928927322677322677322677322677322677e-12
-        gmp: 5.651928927322677322677322677322677322677E-12
-        fpm: 5.65192892732268E-12
-        apm: 5.651928927322677322677322677322677322677e-12 (8.867e-39%)
-
-
-    An example with complex input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; a = '10 + 0j'; b = '7 + 1j'; z = '0.1 + 03j'
-        >>> \mathrm{d}z = dec.beta3(a, b, z); mz = mpm.beta3(a, b, z); gz = gmp.beta3(a, b, z)
-        >>> fz = fpm.beta3(a, b, z); az = apm.beta3(a, b, z)
-        >>> mpm.show([\mathrm{d}z, mz, gz, fz, az],  aligned=True)
-        dec: -1.1121024734248714310E+7               + 6.3403283967816369421E+6j
-        mpm: -1.1121024734248714310e+7               + 6.3403283967816369421e+6j
-        gmp: -1.1121024734248714310E+07              + 6.3403283967816369421E+06j
-        fpm: -1.11210247342487E+07                   + 6.34032839678164E+06j
-        apm: -1.1121024734248714310e+7 (-4.472e-19%) + 6.3403283967816369421e+6 (5.603e-19%)j
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D05a_IBetacReal.py>`__,  and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D05_Ibetac.cs>`__. 
 
 
 
@@ -335,26 +567,29 @@ Inverse of the real normalised incomplete beta function
     See also  Wikipedia :cite:p:`WikipediaFun04`, MathWorld :cite:p:`WolframFun04b`, NIST :cite:p:`DLMFun04`,  BoostMath :cite:p:`BoostFun04`,  BoostMath :cite:p:`BoostFun05`, :cite:t:`Ehrhardt2018` (3.5.3.5).
 
 
+An example:
 
-    .. code-block:: pycon
+.. code-block:: pycon
 
-        >>> from xlcalcnet import dec, mpm, ipm, fpm, gmp, apm
-        >>> mpm.dps = 40; a = '8.3'; b = '10.4'; prob = '0.7'
-        >>> \mathrm{d}x = dec.ibeta_inv(a, b, prob); mx = mpm.ibeta_inv(a, b, prob)
-        >>> ix = ipm.ibeta_inv(a, b, prob); fx = fpm.ibeta_inv(a, b, prob)
-        >>> gx = gmp.ibeta_inv(a, b, prob); ax = apm.ibeta_inv(a, b, prob)
-        >>> mpm.show([\mathrm{d}x, mx, ix, fx, gx, ax])
-        dec:  5.031911971011064339721270139988401063680E-1
-        mpm:  5.031911971011064339721270139988401063680e-1
-        ipm:  5.031911971011064339721270139988401063680e-1 (1.141e-39%)
-        fpm:  5.03191197101107E-01
-        gmp:  5.031911971011064339721270139988401063680E-01
-        apm:  5.031911971011064339721270139988401063680e-1 (1.141e-39%)
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_boost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibeta_inv(a, b, x)))
+    fpm:  0.573032257662803
+    mpm:  0.573032257662803168373034816227918723609310664191735085775555532391781607658345006169474375
+    dpm:  0.573032257662803168373034816227918723609310664191735085775555532391781607658345006169474375
+    gpm:  0.57303225766280316837303481622791872360931066419173508577555553239178160765834500616947437502
+    apm: [0.573032257662803168373034816227918723609310664191735085775555532391781607658345006169474375 +/- 2.25e-91]
+ math53:  0.573032257662803
+  sreal:  0.5730323
+  dreal:  0.573032257662803
+  ereal:  0.57303225766280316842
+  qreal:  0.573032257662803168373034816227919
+  oreal:  0.57303225766280316837303481622791872360931066419173508577555553244610397
+  mreal:  0.573032257662803168373034816227918723609310664191735085775555532446103962391049055773989961
 
-        >>> fx = fpm.ibeta_inv(a, b, prob); mpm.show([fx]) # boost
-        fpm:  5.03191197101107E-01
-        >>> fx = fpm.ibeta(a, b, fx); mpm.show([fx]) # boost
-        fpm:  7.00000000000000E-01
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D06a_IBetaInverseReal.py>`__,  and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D06_IbetaInverse.cs>`__. 
 
 
 
@@ -378,26 +613,30 @@ Inverse of the real normalised complementary incomplete beta function
 
 
 
+An example:
 
-    .. code-block:: pycon
+.. code-block:: pycon
 
-        >>> from xlcalcnet import dec, mpm, ipm, fpm, gmp, apm
-        >>> mpm.dps = 40; a = '8.3'; b = '10.4'; prob = '0.7'
-        >>> \mathrm{d}x = dec.ibetac_inv(a, b, prob); mx = mpm.ibetac_inv(a, b, prob)
-        >>> ix = ipm.ibetac_inv(a, b, prob); fx = fpm.ibetac_inv(a, b, prob)
-        >>> gx = gmp.ibetac_inv(a, b, prob); ax = apm.ibetac_inv(a, b, prob)
-        >>> mpm.show([\mathrm{d}x, mx, ix, fx, gx, ax])
-        dec:  3.815974615561709692459929991591600387688E-1
-        mpm:  3.815974615561709692459929991591600387688e-1
-        ipm:  3.815974615561709692459929991591600387688e-1 (7.521e-40%)
-        fpm:  3.81597461556171E-01
-        gmp:  3.815974615561709692459929991591600387688E-01
-        apm:  3.815974615561709692459929991591600387688e-1 (7.521e-40%)
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_boost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.ibetac_inv(a, b, x)))
+        fpm:  0.753686125206404
+        mpm:  0.753686125206403843789016334826292211244764742543410521134501834232691444319246322698071261
+        dpm:  0.753686125206403843789016334826292211244764742543410521134501834232691444319246322698071261
+        gpm:  0.75368612520640384378901633482629221124476474254341052113450183423269144431924632269807126101
+        apm: [0.753686125206403843789016334826292211244764742543410521134501834232691444319246322698071261 +/- 2.32e-91]
+     math53:  0.753686125206404
+      sreal:  0.7536861
+      dreal:  0.753686125206404
+      ereal:  0.75368612520640384373
+      qreal:  0.753686125206403843789016334826292
+      oreal:  0.75368612520640384378901633482629221124476474254341052113450032639408593
+      mreal:  0.753686125206403843789016334826292211244764742543410521134500326394085925213833561792136769
 
-        >>> fx = fpm.ibetac_inv(a, b, prob); mpm.show([fx]) # boost
-        fpm:  3.81597461556171E-01
-        >>> fx = fpm.ibetac(a, b, fx); mpm.show([fx]) # boost
-        fpm:  7.00000000000000E-01
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C04_IncompleteBeta/D07a_IBetacInverseReal.py>`__,  and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C04_IncompleteBeta/D07_IbetacInverse.cs>`__. 
+
 
 
 

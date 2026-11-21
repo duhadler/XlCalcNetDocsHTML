@@ -61,36 +61,95 @@ Anger function `\mathbf{J}_{\nu}(x)`
 
 
 
-    An example with real input:
 
-    .. code-block:: pycon
+An example with real input:
 
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; n = 10; x = 3
-        >>> dx = dpm.angerj(n, x); mx = mpm.angerj(n, x); gx = gmp.angerj(n, x)
-        >>> fx = fpm.angerj(n, x); ax = apm.angerj(n, x)
-        >>> mpm.show([dx, mx, gx, fx, ax],  aligned=True)
-        dpm: 1.292835164571588377753453080258017074342E-5
-        mpm: 1.292835164571588377753453080258017074342e-5
-        gmp: 1.292835164571588377753453080258017074342E-05
-        fpm: 1.29283516457159E-05
-        apm: 1.292835164571588377753453080258017065427e-5 (4.139e-35%)
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 5; x = 0.7; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.anger_j(n, x)))
+        fpm:  4.28824070588855E-05
+        mpm:  0.0000428824070588854928745924933201374243721904468969398253598482659660051109741085294871199398
+        dpm:  0.0000428824070588854928745924933201374243721904468969398253598482659660051109741085294871199398
+        gpm:  4.2882407058885492874592493320137424372190446896939825359848265966005110974108529487119939802e-05
+        apm: [4.2882407058885492874592493320137424372190446896939825359848265966005110974108529487120e-5 +/- 2.37e-91]
+     math53:  4.28824070598653E-05
+     sflint:  4.28824E-05
+     dflint:  4.28824070588855E-05
+     eflint:  4.2882407058885492871e-05
+     qflint:  4.28824070588854928745924933201374e-05
+     oflint:  4.2882407058885492874592493320137424372190446896939825359848265966005111e-05
+     mflint:  4.28824070588854928745924933201374243721904468969398253598482659660051109741085294871199398E-05
+     aflint: [4.288240705888549287459249332013742437219044689693982535984826596600511097410852948711994e-5 +/- 2.24e-93]
 
 
-    An example with complex input:
 
-    .. code-block:: pycon
+An example with complex input, using C\#-style formatting for complex numbers for the result 
 
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; n = '10'; z = '3 + 4j'
-        >>> dz = dpm.angerj(n, z); mz = mpm.angerj(n, z); gz = gmp.angerj(n, z)
-        >>> fz = fpm.angerj(n, z); az = apm.angerj(n, z)
-        >>> mpm.show([dz, mz, gz, fz, az],  aligned=True)
-        dpm: -2.4028734611284405858E-3               + 1.9815132418922270634E-3j
-        mpm: -2.4028734611284405858e-3               + 1.9815132418922270634e-3j
-        gmp: -2.4028734611284405858E-03              + 1.9815132418922270634E-03j
-        fpm: -2.40287346112844E-03                   + 1.98151324189223E-03j
-        apm: -2.4028734611284405757e-3 (-4.846e-16%) + 1.9815132418922270691e-3 (4.828e-16%)j
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 1.1;  x = 2.7+2j; gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.anger_j(n, x)))
+        fpm:  (1.21100408186514, -0.884667750497147)
+        mpm:  (1.211004081865142595041540287024156398688, -0.884667750497147442247296754472247756681)
+    cmath53:  (1.21100408160357, -0.88466775060031)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 1.1;  x = 2.7+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.anger_j(n, x))))
+        fpm:  1.21100408186514
+        mpm:  1.21100408186514259504154028702415639868786469048175506044497278236971346083816835309960749
+        dpm:  1.21100408186514259504154028702415639868786469048175506044497278236971346083816835309960749
+        gpm:  1.2110040818651425950415402870241563986878646904817550604449727823697134608381683530996074901
+        apm: [1.211004081865142595041540287024156398687864690481755060444972782369713460838168353099607 +/- 5.75e-88]
+    cmath53:  1.21100408160357
+    sflintc:  1.211004
+    dflintc:  1.21100408186514
+    eflintc:  1.2110040818651425951
+    qflintc:  1.21100408186514259504154028702416
+    oflintc:  1.2110040818651425950415402870241563986878646904817550604449727823697135
+    mflintc:  1.21100408186514259504154028702415639868786469048175506044497278236971346083816835309960749
+    aflintc: [1.211004081865142595041540287024156398687864690481755060444972782369713460838168353099607 +/- 8.39e-88]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 1.1;  x = 2.7+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.anger_j(n, x))))
+        fpm:  -0.884667750497147
+        mpm:  -0.884667750497147442247296754472247756681007885700339113279736054215233448198041015117024211
+        dpm:  -0.884667750497147442247296754472247756681007885700339113279736054215233448198041015117024211
+        gpm:  -0.88466775049714744224729675447224775668100788570033911327973605421523344819804101511702421095
+        apm: [-0.884667750497147442247296754472247756681007885700339113279736054215233448198041015117024 +/- 3.15e-88]
+    cmath53:  -0.88466775060031
+    sflintc:  -0.8846678
+    dflintc:  -0.884667750497147
+    eflintc:  -0.88466775049714744227
+    qflintc:  -0.884667750497147442247296754472248
+    oflintc:  -0.88466775049714744224729675447224775668100788570033911327973605421523345
+    mflintc:  -0.884667750497147442247296754472247756681007885700339113279736054215233448198041015117024212
+    aflintc: [-0.884667750497147442247296754472247756681007885700339113279736054215233448198041015117024 +/- 6.29e-88]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D01a_AngerJReal.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D01b_AngerJCplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D01_AngerJ.cs>`__. 
+
+
+
+
+
 
 
 
@@ -140,36 +199,98 @@ Weber function `\mathbf{E}_{\nu}(x)`
 
 
 
-    An example with real input:
 
-    .. code-block:: pycon
+An example with real input:
 
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; n = 10; x = 3
-        >>> dx = dpm.webere(n, x); mx = mpm.webere(n, x); gx = gmp.webere(n, x)
-        >>> fx = fpm.webere(n, x); ax = apm.webere(n, x)
-        >>> mpm.show([dx, mx, gx, fx, ax],  aligned=True)
-        dpm: 2.148075016625847487775557330568542804621E-2
-        mpm: 2.148075016625847487775557330568542804621e-2
-        gmp: 2.148075016625847487775557330568542804621E-02
-        fpm: 2.14807501662585E-02
-        apm: 2.148075016625847487775557330568542804650e-2 (2.929e-36%)
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 5; x = 0.7; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.weber_e(n, x)))
+        fpm:  0.130449480097192
+        mpm:  0.13044948009719227917695317101185978248942757510362011498596610370122767165773139912392784
+        dpm:  0.13044948009719227917695317101185978248942757510362011498596610370122767165773139912392784
+        gpm:  0.13044948009719227917695317101185978248942757510362011498596610370122767165773139912392784
+        apm: [0.130449480097192279176953171011859782489427575103620114985966103701227671657731399123927839 +/- 7.09e-91]
+     math53:  0.130449480097192
+     sflint:  0.1304495
+     dflint:  0.130449480097192
+     eflint:  0.13044948009719227918
+     qflint:  0.13044948009719227917695317101186
+     oflint:  0.13044948009719227917695317101185978248942757510362011498596610370122767
+     mflint:  0.13044948009719227917695317101185978248942757510362011498596610370122767165773139912392784
+     aflint: [0.13044948009719227917695317101185978248942757510362011498596610370122767165773139912392784 +/- 1.26e-90]
 
 
-    An example with complex input:
 
-    .. code-block:: pycon
+An example with complex input, using C\#-style formatting for complex numbers for the result 
 
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; n = '10'; z = '3 + 4j'
-        >>> dz = dpm.webere(n, z); mz = mpm.webere(n, z); gz = gmp.webere(n, z)
-        >>> fz = fpm.webere(n, z); az = apm.webere(n, z)
-        >>> mpm.show([dz, mz, gz, fz, az],  aligned=True)
-        dpm: 1.3585638942510994279E-2              + 2.8890345857931466183E-2j
-        mpm: 1.3585638942510994279e-2              + 2.8890345857931466183e-2j
-        gmp: 1.3585638942510994279E-02             + 2.8890345857931466183E-02j
-        fpm: 1.35856389425110E-02                  + 2.88903458579315E-02j
-        apm: 1.3585638942510994281e-2 (3.872e-16%) + 2.8890345857931466164e-2 (2.077e-16%)j
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 1.1;  x = 2.7+2j; gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.weber_e(n, x)))
+        fpm:  (-0.91843272843188, -1.11402264879626)
+        mpm:  (-0.918432728431880287821782897068956212345, -1.114022648796258235490478978607232055848)
+    cmath53:  (-0.918432726780381, -1.11402264814492)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 1.1;  x = 2.7+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.weber_e(n, x))))
+        fpm:  -0.91843272843188
+        mpm:  -0.918432728431880287821782897068956212344958043158702945730728136700918303743843590122206892
+        dpm:  -0.918432728431880287821782897068956212344958043158702945730728136700918303743843590122206892
+        gpm:  -0.91843272843188028782178289706895621234495804315870294573072813670091830374384359012220689197
+        apm: [-0.9184327284318802878217828970689562123449580431587029457307281367009183037438435901222069 +/- 9.79e-89]
+    cmath53:  -0.918432726780381
+    sflintc:  -0.9184327
+    dflintc:  -0.91843272843188
+    eflintc:  -0.91843272843188028781
+    qflintc:  -0.918432728431880287821782897068956
+    oflintc:  -0.91843272843188028782178289706895621234495804315870294573072813670091831
+    mflintc:  -0.918432728431880287821782897068956212344958043158702945730728136700918303743843590122206892
+    aflintc: [-0.918432728431880287821782897068956212344958043158702945730728136700918303743843590122207 +/- 4.56e-88]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> n = 1.1;  x = 2.7+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.weber_e(n, x))))
+        fpm:  -1.11402264879626
+        mpm:  -1.11402264879625823549047897860723205584845536240672327160839956260476743742595094698531061
+        dpm:  -1.11402264879625823549047897860723205584845536240672327160839956260476743742595094698531061
+        gpm:  -1.11402264879625823549047897860723205584845536240672327160839956260476743742595094698531061
+        apm: [-1.1140226487962582354904789786072320558484553624067232716083995626047674374259509469853106 +/- 9.69e-89]
+    cmath53:  -1.11402264814492
+    sflintc:  -1.114023
+    dflintc:  -1.11402264879626
+    eflintc:  -1.1140226487962582354
+    qflintc:  -1.11402264879625823549047897860723
+    oflintc:  -1.1140226487962582354904789786072320558484553624067232716083995626047674
+    mflintc:  -1.11402264879625823549047897860723205584845536240672327160839956260476743742595094698531061
+    aflintc: [-1.114022648796258235490478978607232055848455362406723271608399562604767437425950946985311 +/- 7.34e-88]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D02a_WeberEReal.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D02b_WeberECplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D02_WeberE.cs>`__. 
+
+
+
+
+
+
+
+
 
 
 
@@ -218,36 +339,100 @@ Lommel function `s_{\mu,\nu}(x) = s^{(1)}_{\mu,\nu}(x)`
 
 
 
-    An example with real input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; mu = '11.3'; nu = '2.7'; x = '0.3'
-        >>> dx = dpm.lommels1(nu, mu, x); mx = mpm.lommels1(nu, mu, x); gx = gmp.lommels1(nu, mu, x)
-        >>> fx = fpm.lommels1(nu, mu, x); ax = apm.lommels1(nu, mu, x)
-        >>> mpm.show([dx, mx, gx, fx, ax])
-        dpm:  -1.020597995063898424938319205823615501143E-4
-        mpm:  -1.020597995063898424938319205823615501143e-4
-        gmp:  -1.020597995063898424938319205823615501143E-04
-        fpm:  -1.02059799506390E-04
-        apm:  -1.020597995063898424938319205823615501143e-4 (-2.293e-37%)
 
 
-    An example with complex input:
+An example with real input:
 
-    .. code-block:: pycon
+.. code-block:: pycon
 
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; nu = '11.0 + 2.0j'; mu = '12.0 + 3.0j'; z = '3.0 + 4.0j'
-        >>> dz = dpm.lommels1(nu, mu, z); mz = mpm.lommels1(nu, mu, z); gz = gmp.lommels1(nu, mu, z)
-        >>> fz = fpm.lommels1(nu, mu, z); az = apm.lommels1(nu, mu, z)
-        >>> mpm.show([dz, mz, gz, fz, az], aligned=True)
-        dpm: -1.8060086283535056970E+6               + 6.5353506430569991508E+5j
-        mpm: -1.8060086283535056970e+6               + 6.5353506430569991508e+5j
-        gmp: -1.8060086283535056970E+06              + 6.5353506430569991508E+05j
-        fpm: -1.80600862835351E+06                   + 6.53535064305700E+05j
-        apm: -1.8060086283535056970e+6 (-3.443e-19%) + 6.5353506430569991508e+5 (4.077e-19%)j
+    >>> from xlcalcnet import *
+    >>> nu = 5; mu = 3; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.lommel_s1(nu, mu, x)))
+        fpm:  2.6955861849005E-05
+        mpm:  0.0000269558618490050240882862843025954680602387314408350473356375648337627186090458152646130244
+        dpm:  0.0000269558618490050240882862843025954680602387314408350473356375648337627186090458152646130244
+        gpm:  2.6955861849005024088286284302595468060238731440835047335637564833762718609045815264613024401e-05
+        apm: [2.69558618490050240882862843025954680602387314408350473356375648337627186090458152646130244e-5 +/- 8.28e-95]
+     math53:  2.6955861849005E-05
+     sflint:  2.695587E-05
+     dflint:  2.6955861849005E-05
+     eflint:  2.6955861849005024094e-05
+     qflint:  2.69558618490050240882862843025955e-05
+     oflint:  2.6955861849005024088286284302595468060238731440835047335637564833762719e-05
+     mflint:  2.69558618490050240882862843025954680602387314408350473356375648337627186090458152646130244E-05
+     aflint: [2.6955861849005024088286284302595468060238731440835047335637564833762718609045815264613024e-5 +/- 5.24e-94]
+
+
+
+An example with complex input, using C\#-style formatting for complex numbers for the result 
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> nu = 5.1;  mu = 2.7; x = 1.3+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.lommel_s1(nu, mu, x)))
+        fpm:  (6.65575929223346, -2.11152500721125)
+        mpm:  (6.655759292233456167113978356289524020019, -2.111525007211245411324610068138288358825)
+    cmath53:  (6.65575929223343, -2.11152500721124)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> nu = 5.1;  mu = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.lommel_s1(nu, mu, x))))
+        fpm:  6.65575929223346
+        mpm:  6.65575929223345616711397835628952402001907925753222938143736831853432907933943415002752139
+        dpm:  6.65575929223345616711397835628952402001907925753222938143736831853432907933943415002752139
+        gpm:  6.6557592922334561671139783562895240200190792575322293814373683185343290793394341500275213903
+        apm: [6.655759292233456167113978356289524020019079257532229381437368318534329079339434150027521 +/- 8.72e-88]
+    cmath53:  6.65575929223343
+    sflintc:  6.655759
+    dflintc:  6.65575929223346
+    eflintc:  6.6557592922334561664
+    qflintc:  6.65575929223345616711397835628952
+    oflintc:  6.6557592922334561671139783562895240200190792575322293814373683185343291
+    mflintc:  6.65575929223345616711397835628952402001907925753222938143736831853432907933943415002752138
+    aflintc: [6.65575929223345616711397835628952402001907925753222938143736831853432907933943415002752 +/- 2.83e-87]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> nu = 5.1;  mu = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.lommel_s1(nu, mu, x))))
+        fpm:  -2.11152500721125
+        mpm:  -2.11152500721124541132461006813828835882484710434239643837227359601727226226440680992941147
+        dpm:  -2.11152500721124541132461006813828835882484710434239643837227359601727226226440680992941147
+        gpm:  -2.1115250072112454113246100681382883588248471043423964383722735960172722622644068099294114702
+        apm: [-2.111525007211245411324610068138288358824847104342396438372273596017272262264406809929411 +/- 6.59e-88]
+    cmath53:  -2.11152500721124
+    sflintc:  -2.111525
+    dflintc:  -2.11152500721125
+    eflintc:  -2.1115250072112454111
+    qflintc:  -2.11152500721124541132461006813829
+    oflintc:  -2.1115250072112454113246100681382883588248471043423964383722735960172723
+    mflintc:  -2.11152500721124541132461006813828835882484710434239643837227359601727226226440680992941147
+    aflintc: [-2.11152500721124541132461006813828835882484710434239643837227359601727226226440680992941 +/- 2.00e-87]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D03a_LommelS1Real.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D03b_LommelS1Cplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D03_LommelS1.cs>`__. 
+
+
+
+
+
+
+
+
+
 
 
 
@@ -283,36 +468,102 @@ Lommel function `S_{\mu,\nu}(x) = s^{(2)}_{\mu,\nu}(x)`
 
 
 
-    An example with real input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; mu = '11.3'; nu = '2.7'; x = '0.3'
-        >>> dx = dpm.lommels2(nu, mu, x); mx = mpm.lommels2(nu, mu, x); gx = gmp.lommels2(nu, mu, x)
-        >>> fx = fpm.lommels2(nu, mu, x); ax = apm.lommels2(nu, mu, x)
-        >>> mpm.show([dx, mx, gx, fx, ax])
-        dpm:  5.148372921395779596423917787112324661480E+18
-        mpm:  5.148372921395779596423917787112324661480e+18
-        gmp:  5.148372921395779596423917787112324661480E+18
-        fpm:  5.14837292139580E+18
-        apm:  5.148372921395779596423917787112320930634e+18 (7.037e-31%)
 
 
-    An example with complex input:
+An example with real input:
 
-    .. code-block:: pycon
+.. code-block:: pycon
 
-        >>> from xlcalcnet import dpm, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; nu = '11.0 + 2.0j'; mu = '12.0 + 3.0j'; z = '3.0 + 4.0j'
-        >>> dz = dpm.lommels2(nu, mu, z); mz = mpm.lommels2(nu, mu, z); gz = gmp.lommels2(nu, mu, z)
-        >>> fz = fpm.lommels2(nu, mu, z); az = apm.lommels2(nu, mu, z)
-        >>> mpm.show([dz, mz, gz, fz, az], aligned=True)
-        dpm: -5.9447048505419644513E+13             + 2.6440996022817513605E+14j
-        mpm: -5.9447048505419644513e+13             + 2.6440996022817513605e+14j
-        gmp: -5.9447048505419644513E+13             + 2.6440996022817513605E+14j
-        fpm: -5.94470485054196E+13                  + 2.64409960228175E+14j
-        apm: -5.9447048505428070102e+13 (-1.1e-10%) + 2.6440996022816726372e+14 (3.001e-11%)j
+    >>> from xlcalcnet import *
+    >>> nu = 5; mu = 3; x = 0.3; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.lommel_s2(nu, mu, x)))
+        fpm:  -31465.1797333367
+        mpm:  -31465.1797333367050657437613820083240955208197654154613163863687813695354394699350766234642
+        dpm:  -31465.1797333367050657437613820083240955208197654154613163863687813695354394699350766234642
+        gpm:  -31465.1797333367050657437613820083240955208197654154613163863687813695354394699350766234642
+        apm: [-31465.179733336705065743761382008324095520819765415461316386368781369535439469935076623464 +/- 4.34e-85]
+     math53:  -31465.1797333367
+     sflint:  -31465.18
+     dflint:  -31465.1797333367
+     eflint:  -31465.179733336705063
+     qflint:  -31465.1797333367050657437613820083
+     oflint:  -31465.179733336705065743761382008324095520819765415461316386368781369536
+     mflint:  -31465.1797333367050657437613820083240955208197654154613163863687813695354394699350766234642
+     aflint: [-31465.17973333670506574376138200832409552081976541546131638636878136953543946993507662346 +/- 4.92e-84]
+
+
+
+An example with complex input, using C\#-style formatting for complex numbers for the result 
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> nu = 5.1;  mu = 2.7; x = 1.3+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.lommel_s2(nu, mu, x)))
+        fpm:  (8.21279840159508, -49.9668492905532)
+        mpm:  (8.2127984015950766765751138781369299529, -49.96684929055319499614844175907524380883)
+    cmath53:  (8.21279840159499, -49.9668492905532)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> nu = 5.1;  mu = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.lommel_s2(nu, mu, x))))
+        fpm:  8.21279840159508
+        mpm:  8.21279840159507667657511387813692995290075387883181747674692503153190696692049406910432694
+        dpm:  8.21279840159507667657511387813692995290075387883181747674692503153190696692049406910432694
+        gpm:  8.2127984015950766765751138781369299529007538788318174767469250315319069669204940691043269408
+        apm: [8.2127984015950766765751138781369299529007538788318174767469250315319069669204940691043 +/- 3.49e-86]
+    cmath53:  8.21279840159499
+    sflintc:  8.212796
+    dflintc:  8.21279840159508
+    eflintc:  8.2127984015950766744
+    qflintc:  8.2127984015950766765751138781369
+    oflintc:  8.212798401595076676575113878136929952900753878831817476746925031531907
+    mflintc:  8.21279840159507667657511387813692995290075387883181747674692503153190696692049406910432692
+    aflintc: [8.2127984015950766765751138781369299529007538788318174767469250315319069669204940691043 +/- 5.43e-86]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> nu = 5.1;  mu = 2.7; x = 1.3+2j; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.lommel_s2(nu, mu, x))))
+        fpm:  -49.9668492905532
+        mpm:  -49.9668492905531949961484417590752438088302342448338751889861303470388844605788903014292
+        dpm:  -49.9668492905531949961484417590752438088302342448338751889861303470388844605788903014292
+        gpm:  -49.966849290553194996148441759075243808830234244833875188986130347038884460578890301429200002
+        apm: [-49.96684929055319499614844175907524380883023424483387518898613034703888446057889030142920 +/- 7.03e-87]
+    cmath53:  -49.9668492905532
+    sflintc:  -49.96684
+    dflintc:  -49.9668492905532
+    eflintc:  -49.966849290553194983
+    qflintc:  -49.9668492905531949961484417590752
+    oflintc:  -49.966849290553194996148441759075243808830234244833875188986130347038884
+    mflintc:  -49.9668492905531949961484417590752438088302342448338751889861303470388844605788903014291998
+    aflintc: [-49.9668492905531949961484417590752438088302342448338751889861303470388844605788903014292 +/- 2.35e-86]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D04a_LommelS2Real.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D04b_LommelS2Cplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C08_AngerWeberLommelFunctions/D04_LommelS2.cs>`__. 
+
+
+
+
+
+
+
+
+
+
+
 
 
 

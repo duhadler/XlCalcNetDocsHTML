@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Hypergeometric function \({}_1F_2\) &#8212; XlCalcNet 1.5.0 documentation</title>
+    <title>Hypergeometric function \({}_1F_2\) &#8212; XlCalcNet 1.6.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=40912020"></script>
+    <script src="../_static/documentation_options.js?v=9e8e7855"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <link rel="prev" title="Incomplete beta functions" href="C04_Incomplete_Beta.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 18, 2026"/>
+    <meta name="docbuild:last-update" content="Nov 21, 2026"/>
   </head>
   
   
@@ -901,34 +901,77 @@ document.write(`
 <p>See also: <a class="reference external" href="https://functions.wolfram.com/HypergeometricFunctions/Hypergeometric1F2/17/01/01/">https://functions.wolfram.com/HypergeometricFunctions/Hypergeometric1F2/17/01/01/</a></p>
 <p>See also: <a class="reference external" href="https://functions.wolfram.com/HypergeometricFunctions/Hypergeometric1F2/06/02/03/">https://functions.wolfram.com/HypergeometricFunctions/Hypergeometric1F2/06/02/03/</a></p>
 <p>See also: <a class="reference external" href="https://functions.wolfram.com/HypergeometricFunctions/Hypergeometric1F2/25/01/">https://functions.wolfram.com/HypergeometricFunctions/Hypergeometric1F2/25/01/</a></p>
-<p>An example with real input:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">dec</span><span class="p">,</span> <span class="n">mpm</span><span class="p">,</span> <span class="n">gmp</span><span class="p">,</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">apm</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">40</span><span class="p">;</span> <span class="n">a1</span> <span class="o">=</span> <span class="s1">&#39;11.0&#39;</span><span class="p">;</span> <span class="n">b1</span> <span class="o">=</span> <span class="s1">&#39;12.0&#39;</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="s1">&#39;32.0&#39;</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="s1">&#39;0.3&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">x</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">);</span> <span class="n">mx</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">);</span> <span class="n">gx</span> <span class="o">=</span> <span class="n">gmp</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fx</span> <span class="o">=</span> <span class="n">fpm</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">);</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">apm</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">show</span><span class="p">([</span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">x</span><span class="p">,</span> <span class="n">mx</span><span class="p">,</span> <span class="n">gx</span><span class="p">,</span> <span class="n">fx</span><span class="p">,</span> <span class="n">ax</span><span class="p">])</span>
-<span class="go">dec:  1.008629906366460362226305867117802783739E+0</span>
-<span class="go">mpm:  1.008629906366460362226305867117802783739e+0</span>
-<span class="go">gmp:  1.008629906366460362226305867117802783739E+00</span>
-<span class="go">fpm:  1.00862990636646E+00</span>
-<span class="go">apm:  1.008629906366460362226305867117802783739e+0 (1.138e-39%)</span>
-</pre></div>
-</div>
-<p>An example with complex input:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">dec</span><span class="p">,</span> <span class="n">mpm</span><span class="p">,</span> <span class="n">gmp</span><span class="p">,</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">apm</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span> <span class="n">a1</span> <span class="o">=</span> <span class="s1">&#39;11.0 + 2.0j&#39;</span><span class="p">;</span> <span class="n">b1</span> <span class="o">=</span> <span class="s1">&#39;12.0 + 3.0j&#39;</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="s1">&#39;42.0 + 3.0j&#39;</span><span class="p">;</span><span class="n">z</span> <span class="o">=</span> <span class="s1">&#39;3.0 + 4.0j&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">z</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">);</span> <span class="n">mz</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">);</span> <span class="n">gz</span> <span class="o">=</span> <span class="n">gmp</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fz</span> <span class="o">=</span> <span class="n">fpm</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">);</span> <span class="n">az</span> <span class="o">=</span> <span class="n">apm</span><span class="o">.</span><span class="n">hyp1f2</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">show</span><span class="p">([</span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">z</span><span class="p">,</span> <span class="n">mz</span><span class="p">,</span> <span class="n">gz</span><span class="p">,</span> <span class="n">fz</span><span class="p">,</span> <span class="n">az</span><span class="p">],</span> <span class="n">aligned</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">dec: 1.0752386838476564793E+0              + 8.2118112439611053461E-2j</span>
-<span class="go">mpm: 1.0752386838476564793e+0              + 8.2118112439611053461e-2j</span>
-<span class="go">gmp: 1.0752386838476564793E+00             + 8.2118112439611053461E-02j</span>
-<span class="go">fpm: 1.07523868384766E+00                  + 8.21181124396110E-02j</span>
-<span class="go">apm: 1.0752386838476564793e+0 (7.878e-20%) + 8.2118112439611053461e-2 (6.447e-20%)j</span>
-</pre></div>
-</div>
 </dd></dl>
 
+<p>An example with real input:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span> <span class="n">b1</span> <span class="o">=</span> <span class="mf">7.1</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">5.1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_noboost_real</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.940157879363911</span>
+<span class="go">    mpm:  0.940157879363911319248634462721423307466248375998118047093399791481685406365481123698665693</span>
+<span class="go">    dpm:  0.940157879363911319248634462721423307466248375998118047093399791481685406365481123698665693</span>
+<span class="go">    gpm:  0.940157879363911319248634462721423307466248375998118047093399791481685406365481123698665693</span>
+<span class="go">    apm: [0.9401578793639113192486344627214233074662483759981180470933997914816854063654811236986657 +/- 5.75e-89]</span>
+<span class="go"> math53:  0.940157879383149</span>
+<span class="go"> sflint:  0.9401579</span>
+<span class="go"> dflint:  0.940157879363911</span>
+<span class="go"> eflint:  0.94015787936391131925</span>
+<span class="go"> qflint:  0.940157879363911319248634462721423</span>
+<span class="go"> oflint:  0.94015787936391131924863446272142330746624837599811804709339979148168541</span>
+<span class="go"> mflint:  0.940157879363911319248634462721423307466248375998118047093399791481685406365481123698665691</span>
+<span class="go"> aflint: [0.940157879363911319248634462721423307466248375998118047093399791481685406365481123698666 +/- 5.49e-88]</span>
+</pre></div>
+</div>
+<p>An example with complex input, using C#-style formatting for complex numbers for the result</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span>  <span class="n">b1</span> <span class="o">=</span> <span class="mf">5.7</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">15.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">6.4</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="p">[</span><span class="n">fpm</span><span class="p">,</span> <span class="n">mpm</span><span class="p">,</span> <span class="n">cmath53</span><span class="p">]:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  (1.11768358896714, 0.039873513071479)</span>
+<span class="go">    mpm:  (1.117683588967142892126858027477339176677, 0.03987351307147904758927565138723162972634)</span>
+<span class="go">cmath53:  (1.11768358896715, 0.0398735130714792)</span>
+</pre></div>
+</div>
+<p>An example with the same complex input as above, showing only the real part of the result:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span>  <span class="n">b1</span> <span class="o">=</span> <span class="mf">5.7</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">15.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">6.4</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_noboost_cplx</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span>  <span class="n">ctx</span><span class="o">.</span><span class="n">realctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">))))</span>
+<span class="go">    fpm:  1.11768358896714</span>
+<span class="go">    mpm:  1.11768358896714289212685802747733917667702525258706637467415244714315461745806065418509114</span>
+<span class="go">    dpm:  1.11768358896714289212685802747733917667702525258706637467415244714315461745806065418509114</span>
+<span class="go">    gpm:  1.1176835889671428921268580274773391766770252525870663746741524471431546174580606541850911399</span>
+<span class="go">    apm: [1.117683588967142892126858027477339176677025252587066374674152447143154617458060654185091 +/- 2.40e-88]</span>
+<span class="go">cmath53:  1.11768358896715</span>
+<span class="go">sflintc:  1.117684</span>
+<span class="go">dflintc:  1.11768358896714</span>
+<span class="go">eflintc:  1.1176835889671428921</span>
+<span class="go">qflintc:  1.11768358896714289212685802747734</span>
+<span class="go">oflintc:  1.1176835889671428921268580274773391766770252525870663746741524471431546</span>
+<span class="go">mflintc:  1.11768358896714289212685802747733917667702525258706637467415244714315461745806065418509114</span>
+<span class="go">aflintc: [1.117683588967142892126858027477339176677025252587066374674152447143154617458060654185091 +/- 4.77e-88]</span>
+</pre></div>
+</div>
+<p>An example with the same complex input as above, showing only the imaginary part of the result:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span>  <span class="n">b1</span> <span class="o">=</span> <span class="mf">5.7</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">15.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">6.4</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_noboost_cplx</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span>  <span class="n">ctx</span><span class="o">.</span><span class="n">realctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">))))</span>
+<span class="go">    fpm:  0.039873513071479</span>
+<span class="go">    mpm:  0.039873513071479047589275651387231629726337415588243110865179560962429030443424143805594284</span>
+<span class="go">    dpm:  0.039873513071479047589275651387231629726337415588243110865179560962429030443424143805594284</span>
+<span class="go">    gpm:  0.039873513071479047589275651387231629726337415588243110865179560962429030443424143805594284001</span>
+<span class="go">    apm: [0.03987351307147904758927565138723162972633741558824311086517956096242903044342414380559428 +/- 7.42e-90]</span>
+<span class="go">cmath53:  0.0398735130714792</span>
+<span class="go">sflintc:  0.03987351</span>
+<span class="go">dflintc:  0.039873513071479</span>
+<span class="go">eflintc:  0.039873513071479047591</span>
+<span class="go">qflintc:  0.0398735130714790475892756513872316</span>
+<span class="go">oflintc:  0.03987351307147904758927565138723162972633741558824311086517956096242903</span>
+<span class="go">mflintc:  0.0398735130714790475892756513872316297263374155882431108651795609624290304434241438055942839</span>
+<span class="go">aflintc: [0.0398735130714790475892756513872316297263374155882431108651795609624290304434241438055943 +/- 2.80e-89]</span>
+</pre></div>
+</div>
+<p>The above and additional examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C05_Hyper1F2/D01a_Hyperg1F2Real.py">Python (real input)</a>, <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C05_Hyper1F2/D01b_Hyperg1F2Cplx.py">Python (complex input)</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C05_Hyper1F2/D01_Hyperg1F2.cs">C# (real or complex input)</a>.</p>
 <p></p>
 </section>
 <section id="regularized-hypergeometric-function-1-widetilde-f-2">
@@ -938,34 +981,77 @@ document.write(`
 <span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">hyperg_1f2r</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.hyperg_1f2r" title="Link to this definition">#</a></dt>
 <dd><p>Returns the regularized generalized hypergeometric function  <span class="math notranslate nohighlight">\({}_1\widetilde{F}_2(a, b1, b2; z)\)</span>.</p>
 <p>See also  MathWorld <span id="id8">[<a class="reference internal" href="../99BackMatter/index.html#id1724" title="E. W. Weisstein. Generalized Hypergeometric Function 1F2. From MathWorld - A Wolfram Web Resource, 2016. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/GeneralizedHypergeometricFunction.html.">1026</a>]</span>, MathWorld <span id="id9">[<a class="reference internal" href="../99BackMatter/index.html#id1725" title="Wolfram Language Documentation. Regularized Generalized Hypergeometric Function Function 1F2. Wolfram Research, 2016. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/HypergeometricPFQRegularized.html.">284</a>]</span>, Wikipedia <span id="id10">[<a class="reference internal" href="../99BackMatter/index.html#id1211" title="Wikipedia. Generalized hypergeometric function. Wikimedia Foundation, 2018. [Online; accessed 22-Dec-2024]. URL: https://en.wikipedia.org/wiki/Generalized_hypergeometric_function.">1369</a>]</span>, NIST <span id="id11">[<a class="reference internal" href="../99BackMatter/index.html#id524" title="R. A. Askey and A.B.O. Daalhuis. Generalized Hypergeometric Functions. NIST Digital Library of Mathematical Functions, 2010. URL: https://dlmf.nist.gov/16.2.">24</a>]</span>, <span id="id12">Nijimbere [<a class="reference internal" href="../99BackMatter/index.html#id189" title="V. Nijimbere. Evaluation of some non-elementary integrals involving sine, cosine, exponential and logarithmic integrals: part 1. Ural Mathematical Journal, 2017.">421</a>]</span>, <span id="id13">Tarasov [<a class="reference internal" href="../99BackMatter/index.html#id250" title="V. E. Tarasov. Some identities with generalized hypergeometric functions. Appl. Math. Inf. Sci., 10:1729–1734, 2016.">512</a>]</span>, Mpmath <span id="id14">[<a class="reference internal" href="../99BackMatter/index.html#id844" title="The Mpmath Development Team. Generalized hypergeometric function 1F2. mpmath - a Python library for arbitrary-precision floating-point arithmetic, 2018. [Online; accessed 22-July-2024]. URL: https://mpmath.readthedocs.io/en/latest/functions/hypergeometric.html#hyp1f2.">712</a>]</span>.</p>
-<p>An example with real input:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">dec</span><span class="p">,</span> <span class="n">mpm</span><span class="p">,</span> <span class="n">gmp</span><span class="p">,</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">apm</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">40</span><span class="p">;</span> <span class="n">a1</span> <span class="o">=</span> <span class="s1">&#39;11.0&#39;</span><span class="p">;</span> <span class="n">b1</span> <span class="o">=</span> <span class="s1">&#39;12.0&#39;</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="s1">&#39;32.0&#39;</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="s1">&#39;0.3&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">x</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">);</span> <span class="n">mx</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">);</span> <span class="n">gx</span> <span class="o">=</span> <span class="n">gmp</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fx</span> <span class="o">=</span> <span class="n">fpm</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">);</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">apm</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">show</span><span class="p">([</span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">x</span><span class="p">,</span> <span class="n">mx</span><span class="p">,</span> <span class="n">gx</span><span class="p">,</span> <span class="n">fx</span><span class="p">,</span> <span class="n">ax</span><span class="p">])</span>
-<span class="go">dec:  3.072941936207392693664766625229320203604E-42</span>
-<span class="go">mpm:  3.072941936207392693664766625229320203604e-42</span>
-<span class="go">gmp:  3.072941936207392693664766625229320203604E-42</span>
-<span class="go">fpm:  3.07294193620739E-42</span>
-<span class="go">apm:  3.072941936207392693664766625229320203604e-42 (1.072e-39%)</span>
-</pre></div>
-</div>
-<p>An example with complex input:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">dec</span><span class="p">,</span> <span class="n">mpm</span><span class="p">,</span> <span class="n">gmp</span><span class="p">,</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">apm</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span> <span class="n">a1</span> <span class="o">=</span> <span class="s1">&#39;11.0 + 2.0j&#39;</span><span class="p">;</span> <span class="n">b1</span> <span class="o">=</span> <span class="s1">&#39;12.0 + 3.0j&#39;</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="s1">&#39;42.0 + 3.0j&#39;</span><span class="p">;</span><span class="n">z</span> <span class="o">=</span> <span class="s1">&#39;3.0 + 4.0j&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">z</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">);</span> <span class="n">mz</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">);</span> <span class="n">gz</span> <span class="o">=</span> <span class="n">gmp</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fz</span> <span class="o">=</span> <span class="n">fpm</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">);</span> <span class="n">az</span> <span class="o">=</span> <span class="n">apm</span><span class="o">.</span><span class="n">hyp1f2r</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mpm</span><span class="o">.</span><span class="n">show</span><span class="p">([</span>\<span class="n">mathrm</span><span class="p">{</span><span class="n">d</span><span class="p">}</span><span class="n">z</span><span class="p">,</span> <span class="n">mz</span><span class="p">,</span> <span class="n">gz</span><span class="p">,</span> <span class="n">fz</span><span class="p">,</span> <span class="n">az</span><span class="p">],</span> <span class="n">aligned</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">dec: 1.2280824173267661851E-57              + 4.9727461410239566810E-58j</span>
-<span class="go">mpm: 1.2280824173267661851e-57              + 4.9727461410239566810e-58j</span>
-<span class="go">gmp: 1.2280824173267661851E-57              + 4.9727461410239566810E-58j</span>
-<span class="go">fpm: 1.22808241732677E-57                   + 4.97274614102396E-58j</span>
-<span class="go">apm: 1.2280824173267661851e-57 (1.319e-19%) + 4.9727461410239566810e-58 (1.085e-19%)j</span>
-</pre></div>
-</div>
 </dd></dl>
 
+<p>An example with real input:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span> <span class="n">b1</span> <span class="o">=</span> <span class="mf">7.1</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">5.1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_noboost_real</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2r</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  3.87350722396526E-05</span>
+<span class="go">    mpm:  0.0000387350722396525823864152589815173851786191135841656631898318980656128291696293612272588823</span>
+<span class="go">    dpm:  0.0000387350722396525823864152589815173851786191135841656631898318980656128291696293612272588823</span>
+<span class="go">    gpm:  3.8735072239652582386415258981517385178619113584165663189831898065612829169629361227258882301e-05</span>
+<span class="go">    apm: [3.873507223965258238641525898151738517861911358416566318983189806561282916962936122725888e-5 +/- 4.63e-93]</span>
+<span class="go"> math53:  3.87350722404452E-05</span>
+<span class="go"> sflint:  3.873508E-05</span>
+<span class="go"> dflint:  3.87350722396526E-05</span>
+<span class="go"> eflint:  3.8735072239652582397e-05</span>
+<span class="go"> qflint:  3.87350722396525823864152589815174e-05</span>
+<span class="go"> oflint:  3.8735072239652582386415258981517385178619113584165663189831898065612831e-05</span>
+<span class="go"> mflint:  3.87350722396525823864152589815173851786191135841656631898318980656128291696293612272588823E-05</span>
+<span class="go"> aflint: [3.87350722396525823864152589815173851786191135841656631898318980656128291696293612272589e-5 +/- 2.79e-92]</span>
+</pre></div>
+</div>
+<p>An example with complex input, using C#-style formatting for complex numbers for the result</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span>  <span class="n">b1</span> <span class="o">=</span> <span class="mf">5.7</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">15.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">6.4</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="p">[</span><span class="n">fpm</span><span class="p">,</span> <span class="n">mpm</span><span class="p">,</span> <span class="n">cmath53</span><span class="p">]:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2r</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  (7.90010242328962E-14, 2.81837221509318E-15)</span>
+<span class="go">    mpm:  (7.900102423289618861571275826443965138646e-14, 2.818372215093177622975515412638300600108e-15)</span>
+<span class="go">cmath53:  (7.90010242328969E-14, 2.81837221509321E-15)</span>
+</pre></div>
+</div>
+<p>An example with the same complex input as above, showing only the real part of the result:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span>  <span class="n">b1</span> <span class="o">=</span> <span class="mf">5.7</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">15.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">6.4</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_noboost_cplx</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span>  <span class="n">ctx</span><span class="o">.</span><span class="n">realctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2r</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">))))</span>
+<span class="go">    fpm:  7.90010242328962E-14</span>
+<span class="go">    mpm:  0.0000000000000790010242328961886157127582644396513864612787038255102507376948800329965926574294662769108</span>
+<span class="go">    dpm:  7.90010242328961886157127582644396513864612787038255102507376948800329965926574294662769108E-14</span>
+<span class="go">    gpm:  7.9001024232896188615712758264439651386461278703825510250737694880032996592657429466276910806e-14</span>
+<span class="go">    apm: [7.900102423289618861571275826443965138646127870382551025073769488003299659265742946627691e-14 +/- 8.16e-102]</span>
+<span class="go">cmath53:  7.90010242328969E-14</span>
+<span class="go">sflintc:  7.900101E-14</span>
+<span class="go">dflintc:  7.9001024232896E-14</span>
+<span class="go">eflintc:  7.90010242328961886e-14</span>
+<span class="go">qflintc:  7.90010242328961886157127582644395e-14</span>
+<span class="go">oflintc:  7.9001024232896188615712758264439651386461278703825510250737694880032989e-14</span>
+<span class="go">mflintc:  7.90010242328961886157127582644396513864612787038255102507376948800329965926574294662769103E-14</span>
+<span class="go">aflintc: [7.90010242328961886157127582644396513864612787038255102507376948800329965926574294662769e-14 +/- 3.48e-101]</span>
+</pre></div>
+</div>
+<p>An example with the same complex input as above, showing only the imaginary part of the result:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">;</span>  <span class="n">b1</span> <span class="o">=</span> <span class="mf">5.7</span><span class="p">;</span> <span class="n">b2</span> <span class="o">=</span> <span class="mf">15.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">6.4</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_noboost_cplx</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span>  <span class="n">ctx</span><span class="o">.</span><span class="n">realctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">hyperg_1f2r</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">x</span><span class="p">))))</span>
+<span class="go">    fpm:  2.81837221509318E-15</span>
+<span class="go">    mpm:  0.00000000000000281837221509317762297551541263830060010817510903912932034830413210769385103589197821561594</span>
+<span class="go">    dpm:  2.81837221509317762297551541263830060010817510903912932034830413210769385103589197821561594E-15</span>
+<span class="go">    gpm:  2.8183722150931776229755154126383006001081751090391293203483041321076938510358919782156159402e-15</span>
+<span class="go">    apm: [2.818372215093177622975515412638300600108175109039129320348304132107693851035891978215616e-15 +/- 3.16e-103]</span>
+<span class="go">cmath53:  2.81837221509321E-15</span>
+<span class="go">sflintc:  2.818372E-15</span>
+<span class="go">dflintc:  2.81837221509317E-15</span>
+<span class="go">eflintc:  2.8183722150931776226e-15</span>
+<span class="go">qflintc:  2.8183722150931776229755154126383e-15</span>
+<span class="go">oflintc:  2.8183722150931776229755154126383006001081751090391293203483041321076936e-15</span>
+<span class="go">mflintc:  2.81837221509317762297551541263830060010817510903912932034830413210769385103589197821561592E-15</span>
+<span class="go">aflintc: [2.818372215093177622975515412638300600108175109039129320348304132107693851035891978215616e-15 +/- 9.46e-103]</span>
+</pre></div>
+</div>
+<p>The above and additional examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C05_Hyper1F2/D02a_Hyperg1F2rReal.py">Python (real input)</a>, <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C05_Hyper1F2/D02b_Hyperg1F2rCplx.py">Python (complex input)</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C05_Hyper1F2/D02_Hyperg1F2.cs">C# (real or complex input)</a>.</p>
 </section>
 </section>
 
@@ -1055,7 +1141,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 18, 2026.
+  Last updated on Nov 21, 2026.
   <br/>
 </p>
   </div>

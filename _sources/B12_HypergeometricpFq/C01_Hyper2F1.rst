@@ -75,51 +75,92 @@ Gauss Hypergeometric Function, `{}_2F_1(a,b;c;x)`
 
 
 
+An example with real input:
 
-    An example in Python
+.. code-block:: pycon
 
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import math53
-        >>> math53.Hyperg2F1(3,4,5,0.5)
-        ereal('5.2359877559829887307E-1')
-        >>> math53.Hyperg2F1(13,14,15,0.5)
-        ereal('5.3518479027559984754E-1')
-
-
-
-
-
-    An example with real input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; a = '11.0'; b = '12.0'; c = '32.0'; x = '0.3'
-        >>> \mathrm{d}x = dec.hyp2f1(a, b, c, x); mx = mpm.hyp2f1(a, b, c, x); gx = gmp.hyp2f1(a, b, c, x)
-        >>> fx = fpm.hyp2f1(a, b, c, x); ax = apm.hyp2f1(a, b, c, x)
-        >>> mpm.show([\mathrm{d}x, mx, gx, fx, ax])
-        dec:  3.927580225263206566696488844725497448841E+0
-        mpm:  3.927580225263206566696488844725497448841e+0
-        gmp:  3.927580225263206566696488844725497448841E+00
-        fpm:  3.92758022526321E+00
-        apm:  3.927580225263206566696488844725497448841e+0 (2.338e-39%)
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; c = 1.3; x = 0.4; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.hyperg_2f1(a, b, c, x)))
+        fpm:  77.1895292524782
+        mpm:  77.1895292524782335908748867844514841439952026059873202962916946684790137882736476466479687
+        dpm:  77.1895292524782335908748867844514841439952026059873202962916946684790137882736476466479687
+        gpm:  77.189529252478233590874886784451484143995202605987320296291694668479013788273647646647968702
+        apm: [77.1895292524782335908748867844514841439952026059873202962916946684790137882736476466480 +/- 5.22e-86]
+     math53:  77.1895292524783
+     sflint:  77.18954
+     dflint:  77.1895292524783
+     eflint:  77.189529252478233601
+     qflint:  77.1895292524782335908748867844515
+     oflint:  77.189529252478233590874886784451484143995202605987320296291694668479014
+     mflint:  77.1895292524782335908748867844514841439952026059873202962916946684790137882736476466479683
+     aflint: [77.189529252478233590874886784451484143995202605987320296291694668479013788273647646648 +/- 1.13e-85]
 
 
-    An example with complex input:
 
-    .. code-block:: pycon
+An example with complex input, using C\#-style formatting for complex numbers for the result 
 
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; a = '11.0 + 2.0j'; b = '12.0 + 3.0j'; c = '42.0 + 3.0j';z = '3.0 + 4.0j'
-        >>> \mathrm{d}z = dec.hyp2f1(a, b, c, z); mz = mpm.hyp2f1(a, b, c, z); gz = gmp.hyp2f1(a, b, c, z)
-        >>> fz = fpm.hyp2f1(a, b, c, z); az = apm.hyp2f1(a, b, c, z)
-        >>> mpm.show([\mathrm{d}z, mz, gz, fz, az], aligned=True)
-        dec: -1.0355451917135984282E-3              - 1.4654778601071805787E-3j
-        mpm: -1.0355451917135984282e-3              - 1.4654778601071805787e-3j
-        gmp: -1.0355451917135984282E-03             - 1.4654778601071805787E-03j
-        fpm: -1.03554519171360E-03                  - 1.46547786010718E-03j
-        apm: -1.0355451917135951286e-3 (-1.197e-9%) - 1.4654778601071774453e-3 (-8.461e-10%)j
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1;  b = 2.7; c = 1.3; x = 6.4+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.hyperg_2f1(a, b, c, x)))
+        fpm:  (0.00059695079724092, -0.000151875587006689)
+        mpm:  (0.0005969507972409198444571617338319322294025, -0.00015187558700668913840969962058787540775)
+    cmath53:  (0.00059695079724092, -0.000151875587006689)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1;  b = 2.7; c = 1.3; x = 6.4+2j;  gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.hyperg_2f1(a, b, c, x))))
+        fpm:  0.00059695079724092
+        mpm:  0.000596950797240919844457161733831932229402499792162290053490039876653338204576936536146900574
+        dpm:  0.000596950797240919844457161733831932229402499792162290053490039876653338204576936536146900574
+        gpm:  0.00059695079724091984445716173383193222940249979216229005349003987665333820457693653614690057395
+        apm: [0.000596950797240919844457161733831932229402499792162290053490039876653338204576936536146901 +/- 5.78e-91]
+    cmath53:  0.00059695079724092
+    sflintc:  0.0005969509
+    dflintc:  0.00059695079724092
+    eflintc:  0.00059695079724091984457
+    qflintc:  0.000596950797240919844457161733831932
+    oflintc:  0.0005969507972409198444571617338319322294024997921622900534900398766533382
+    mflintc:  0.000596950797240919844457161733831932229402499792162290053490039876653338204576936536146900568
+    aflintc: [0.000596950797240919844457161733831932229402499792162290053490039876653338204576936536146901 +/- 9.29e-91]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1;  b = 2.7; c = 1.3; x = 6.4+2j;  gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.hyperg_2f1(a, b, c, x))))
+        fpm:  -0.000151875587006689
+        mpm:  -0.000151875587006689138409699620587875407750013355132163739262061380432791008213715940786406136
+        dpm:  -0.000151875587006689138409699620587875407750013355132163739262061380432791008213715940786406136
+        gpm:  -0.00015187558700668913840969962058787540775001335513216373926206138043279100821371594078640613601
+        apm: [-0.000151875587006689138409699620587875407750013355132163739262061380432791008213715940786406 +/- 2.85e-91]
+    cmath53:  -0.000151875587006689
+    sflintc:  -0.0001518756
+    dflintc:  -0.000151875587006689
+    eflintc:  -0.0001518755870066891384
+    qflintc:  -0.000151875587006689138409699620587876
+    oflintc:  -0.00015187558700668913840969962058787540775001335513216373926206138043279102
+    mflintc:  -0.000151875587006689138409699620587875407750013355132163739262061380432791008213715940786406139
+    aflintc: [-0.000151875587006689138409699620587875407750013355132163739262061380432791008213715940786406 +/- 6.19e-91]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C01_Hyper2F1/D01a_Hyperg2F1Real.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C01_Hyper2F1/D01b_Hyperg2F1Cplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C01_Hyper2F1/D01_Hyperg2F1.cs>`__. 
+
+
+
 
 
 
@@ -156,49 +197,92 @@ Regularized Hypergeometric Function, `{}_2\widetilde{F}_1(a,b;c;x)`
 
 
 
-    An example in Python
 
-    .. code-block:: pycon
+An example with real input:
 
-        >>> from xlcalcnet import math53
-        >>> math53.Hyperg2F1r(3,4,5,0.5)
-        ereal('5.2359877559829887307E-1')
-        >>> math53.Hyperg2F1r(13,14,15,0.5)
-        ereal('5.3518479027559984754E-1')
+.. code-block:: pycon
 
-
-
-
-    An example with real input:
-
-    .. code-block:: pycon
-
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 40; a = '11.0'; b = '12.0'; c = '32.0'; x = '0.3'
-        >>> \mathrm{d}x = dec.hyp2f1r(a, b, c, x); mx = mpm.hyp2f1r(a, b, c, x); gx = gmp.hyp2f1r(a, b, c, x)
-        >>> fx = fpm.hyp2f1r(a, b, c, x); ax = apm.hyp2f1r(a, b, c, x)
-        >>> mpm.show([\mathrm{d}x, mx, gx, fx, ax])
-        dec:  4.776428664652992475010160932750460985859E-34
-        mpm:  4.776428664652992475010160932750460985859e-34
-        gmp:  4.776428664652992475010160932750460985859E-34
-        fpm:  4.77642866465299E-34
-        apm:  4.776428664652992475010160932750460985859e-34 (1.851e-39%)
+    >>> from xlcalcnet import *
+    >>> a = 5.1; b = 2.7; c = 1.3; x = 0.4; gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.hyperg_2f1r(a, b, c, x)))
+        fpm:  86.0078547078667
+        mpm:  86.007854707866684109059882758968657350407464123717580968012042839826501885325237412344905
+        dpm:  86.007854707866684109059882758968657350407464123717580968012042839826501885325237412344905
+        gpm:  86.007854707866684109059882758968657350407464123717580968012042839826501885325237412344905
+        apm: [86.0078547078666841090598827589686573504074641237175809680120428398265018853252374123449 +/- 2.80e-86]
+     math53:  86.0078547078667
+     sflint:  86.00787
+     dflint:  86.0078547078667
+     eflint:  86.007854707866684123
+     qflint:  86.0078547078666841090598827589687
+     oflint:  86.007854707866684109059882758968657350407464123717580968012042839826502
+     mflint:  86.0078547078666841090598827589686573504074641237175809680120428398265018853252374123449046
+     aflint: [86.007854707866684109059882758968657350407464123717580968012042839826501885325237412345 +/- 1.87e-85]
 
 
-    An example with complex input:
 
-    .. code-block:: pycon
+An example with complex input, using C\#-style formatting for complex numbers for the result 
 
-        >>> from xlcalcnet import dec, mpm, gmp, fpm, apm
-        >>> mpm.dps = 20; a = '11.0 + 2.0j'; b = '12.0 + 3.0j'; c = '42.0 + 3.0j';z = '3.0 + 4.0j'
-        >>> \mathrm{d}z = dec.hyp2f1r(a, b, c, z); mz = mpm.hyp2f1r(a, b, c, z); gz = gmp.hyp2f1r(a, b, c, z)
-        >>> fz = fpm.hyp2f1r(a, b, c, z); az = apm.hyp2f1r(a, b, c, z)
-        >>> mpm.show([\mathrm{d}z, mz, gz, fz, az], aligned=True)
-        dec: 4.1676257256292296278E-53             - 4.2855390713740090672E-53j
-        mpm: 4.1676257256292296278e-53             - 4.2855390713740090672e-53j
-        gmp: 4.1676257256292296278E-53             - 4.2855390713740090672E-53j
-        fpm: 4.16762572562923E-53                  - 4.28553907137401E-53j
-        apm: 4.1676257256292213791e-53 (8.47e-10%) - 4.2855390713739963494e-53 (-8.237e-10%)j
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1;  b = 2.7; c = 1.3; x = 6.4+2j;  gui.setdps(40)
+    >>> for ctx in [fpm, mpm, cmath53]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.hyperg_2f1r(a, b, c, x)))
+        fpm:  (0.000665147953797034, -0.000169226235053427)
+        mpm:  (0.0006651479537970342813687056067971385396485, -0.0001692262350534273075788009718205630450129)
+    cmath53:  (0.000665147953797034, -0.000169226235053427)
+
+
+
+An example with the same complex input as above, showing only the real part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1;  b = 2.7; c = 1.3; x = 6.4+2j;  gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.real(ctx.hyperg_2f1r(a, b, c, x))))
+        fpm:  0.000665147953797034
+        mpm:  0.000665147953797034281368705606797138539648461762047646141073611370489507444942482719119703969
+        dpm:  0.000665147953797034281368705606797138539648461762047646141073611370489507444942482719119703969
+        gpm:  0.000665147953797034281368705606797138539648461762047646141073611370489507444942482719119703969
+        apm: [0.000665147953797034281368705606797138539648461762047646141073611370489507444942482719119704 +/- 2.00e-91]
+    cmath53:  0.000665147953797034
+    sflintc:  0.0006651481
+    dflintc:  0.000665147953797034
+    eflintc:  0.00066514795379703428147
+    qflintc:  0.000665147953797034281368705606797139
+    oflintc:  0.00066514795379703428136870560679713853964846176204764614107361137048950744
+    mflintc:  0.000665147953797034281368705606797138539648461762047646141073611370489507444942482719119703962
+    aflintc: [0.000665147953797034281368705606797138539648461762047646141073611370489507444942482719119704 +/- 5.90e-91]
+
+
+An example with the same complex input as above, showing only the imaginary part of the result:
+
+.. code-block:: pycon
+
+    >>> from xlcalcnet import *
+    >>> a = 5.1;  b = 2.7; c = 1.3; x = 6.4+2j;  gui.setdps(90)
+    >>> for ctx in gui.ctxlist_noboost_cplx: 
+    ...     print(ctx.fmtname + ': ' +  ctx.realctx.fmt(ctx.imag(ctx.hyperg_2f1r(a, b, c, x))))
+        fpm:  -0.000169226235053427
+        mpm:  -0.000169226235053427307578800971820563045012948815668543167300370353889524857670281322459649365
+        dpm:  -0.000169226235053427307578800971820563045012948815668543167300370353889524857670281322459649365
+        gpm:  -0.000169226235053427307578800971820563045012948815668543167300370353889524857670281322459649365
+        apm: [-0.000169226235053427307578800971820563045012948815668543167300370353889524857670281322459649 +/- 5.31e-91]
+    cmath53:  -0.000169226235053427
+    sflintc:  -0.0001692262
+    dflintc:  -0.000169226235053428
+    eflintc:  -0.00016922623505342730758
+    qflintc:  -0.000169226235053427307578800971820563
+    oflintc:  -0.00016922623505342730757880097182056304501294881566854316730037035388952487
+    mflintc:  -0.000169226235053427307578800971820563045012948815668543167300370353889524857670281322459649369
+    aflintc: [-0.000169226235053427307578800971820563045012948815668543167300370353889524857670281322459649 +/- 9.04e-91]
+
+
+The above and additional examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python (real input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C01_Hyper2F1/D01a_Hyperg2F1Real.py>`__, `Python (complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B12_HypergeometricpFq/C01_Hyper2F1/D01b_Hyperg2F1Cplx.py>`__, and `C\# (real or complex input) <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B12_HypergeometricpFq/C01_Hyper2F1/D01_Hyperg2F1.cs>`__. 
+
+
 
 
 
