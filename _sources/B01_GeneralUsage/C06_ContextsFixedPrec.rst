@@ -574,7 +574,7 @@ The C\# modules ``sreal`` and ``scplx`` provide support for real and complex flo
 
 The C\# modules ``sreal`` and ``scplx`` fully support Boost.Math and Eigen.
 
-TODO: python code showing larget, lowest, machine epsilon etc.
+TODO: python code showing largest, lowest, machine epsilon etc.
 
 
 

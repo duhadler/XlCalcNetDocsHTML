@@ -20,28 +20,28 @@ Noncentral distributions
 
 
 
-	D01_noncentral_chi_squared.rst
+	D01_Chi2Nc.rst
 
-	D02_noncentral_student_t.rst
+	D02_StudentTNc.rst
 
-	D03_noncentral_fisher_f.rst
+	D03_FisherFNc.rst
 
-	D04_noncentral_beta_type_I.rst
+	D04_BetaNc.rst
 
-	D05_noncentral_chi.rst
+	D05_ChiNc.rst
 
-	D06_rice.rst
+	D06_Rice.rst
 
-	D07_noncentral_pearson_rho.rst
+	D07_PearsonRhoNc.rst
 
-	D08_noncentral_beta_type_II.rst
+	D08_LogrvBetaNcType2.rst
 
-	D09_noncentral_R2_type_I.rst
+	D09_FisherR2Type1.rst
 
-	D10_noncentral_R2_type_II.rst
+	D10_FisherR2Type2.rst
 
-	D11_doubly_noncentral_student_t.rst
+	D11_StudentTNc2.rst
 
-	D12_doubly_noncentral_fisher_f.rst
+	D12_FisherFNc2.rst
 
 

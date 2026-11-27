@@ -21,9 +21,9 @@ Discrete (non-lattice) distributions related to rank tests
 
 
 
-	D01_friedman.rst
+	D01_Friedman.rst
 
-	D02_kruskal_wallis.rst
+	D02_KruskalWallis.rst
 
 
 

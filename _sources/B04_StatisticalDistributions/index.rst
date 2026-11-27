@@ -66,7 +66,7 @@ The source code for the C\# tests in Visual Studio  can be found online in the `
 
 
 
-    C05_ElementaryPart/index.rst
+    C05_ElementaryContinuous/index.rst
 
 
     C06_ErrorFunction/index.rst

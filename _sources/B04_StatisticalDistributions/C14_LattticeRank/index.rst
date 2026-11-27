@@ -21,24 +21,24 @@ Discrete (lattice) distributions related to (stratified) rank tests
 
 
 
-	D01_wilcoxon_signed_rank_t.rst
+	D01_WilcoxonSignedRank_t.rst
 
-	D02_wilcoxon_bennett.rst
+	D02_WilcoxonBennett.rst
 
-	D03_mann_whitney_u.rst
+	D03_MannWhitneyU.rst
 
-	D04_mann_whitney_u_lehmann.rst
+	D04_MannWhitneyULehmann.rst
 
-	D05_mann_whitney_u_milton.rst
-
-
-	D06_kendalls_tau.rst
+	D05_MannWhitneyUMilton.rst
 
 
-	D07_jonckheere_terpsta_s.rst
+	D06_KendallsTau.rst
 
-	D08_page_l.rst
 
-	D09_page_l_milton.rst
+	D07_JonckheereTerpstaS.rst
+
+	D08_PageL.rst
+
+	D09_PageLMilton.rst
 
 

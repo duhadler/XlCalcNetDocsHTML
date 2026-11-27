@@ -144,7 +144,7 @@ Cumulative Hazard Function
     See also Wikipedia :cite:p:`WikipediaDef25`, BoostMath :cite:p:`BoostDef26`.
 
 
-    .. math:: \text{chf}_X(x) =  = \int_{-\infty}^{x} \text{hazard}_X(x) \mathrm{d} t = -\log(1-\text{cdf}_X(x)).
+    .. math:: \text{chf}_X(x) =  = \int_{-\infty}^{x} \text{hazard}_X(x) \mathrm{d} t = -\log(1-\text{cdf}_X(x)) = -\log \left( \text{sf}_X(x) \right).
 
 
 

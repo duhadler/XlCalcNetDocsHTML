@@ -54,6 +54,8 @@ Calculating the cumulants from the factorial moments
 
 
 
+.. _cumulants_from_rawmoments:
+
 Calculating the cumulants from the raw moments
 ----------------------------------------------------------------------------------------
 

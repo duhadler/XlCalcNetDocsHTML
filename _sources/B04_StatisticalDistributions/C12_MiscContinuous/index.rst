@@ -22,7 +22,7 @@ Miscellaneous continuous distributions
 
 	D01_KolmogorovSmirnov.rst
 
-	D02_landau.rst
+	D02_Landau.rst
 
 	D03_Holtsmark.rst
 

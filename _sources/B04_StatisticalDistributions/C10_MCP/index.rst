@@ -19,33 +19,33 @@ Distributions related to multiple comparisons of means
 	:maxdepth: 5
 
 
-	D01_MCP_introduction.rst
+	D01_MCPIntroduction.rst
 
-	D02_nmax_rho.rst
+	D02_NmaxRho.rst
 
-	D03_nmm_rho.rst
+	D03_NmmRho.rst
 
-	D04_nmax_rhoij.rst
+	D04_NmaxRhoij.rst
 
-	D05_nmm_rhoij.rst
+	D05_NmmRhoij.rst
 
-	D06_normal_range.rst
+	D06_NormalRange.rst
 
-	D07_studentized_maximum.rst
+	D07_StudentizedMaximum.rst
 
-	D08_studentized_maxmod.rst
+	D08_StudentizedMaxmod.rst
 
-	D09_dunnett1_t.rst
+	D09_Dunnett1T.rst
 
-	D10_dunnett2_t.rst
+	D10_Dunnett2T.rst
 
-	D11_nair_t.rst
+	D11_NairT.rst
 
-	D12_halperin_t.rst
+	D12_HalperinT.rst
 
-	D13_nelson_h.rst
+	D13_NelsonH.rst
 
-	D14_studentized_range.rst
+	D14_StudentizedRange.rst
 
 
 

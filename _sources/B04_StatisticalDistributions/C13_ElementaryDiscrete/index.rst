@@ -21,15 +21,15 @@ Elementary discrete (lattice) distributions
 
 	D01_Bernoulli.rst
 
-	D02_geometric.rst
+	D02_Geometric.rst
 
-	D03_poisson.rst
+	D03_Poisson.rst
 
-	D04_binomial.rst
+	D04_Binomial.rst
 
-	D05_negative_binomial.rst
+	D05_Negbinomial.rst
 
-	D06_hypergeometric.rst
+	D06_Hypergeometric.rst
 
 
 
