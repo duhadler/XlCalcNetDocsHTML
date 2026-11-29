@@ -25,11 +25,8 @@ Boost: Chi2 distribution
 ===============================================================================
 
 
-The following functions return the pdf, cdf, qtf or boost class of the chi-squared distribution with `n > 0` degrees of freedom and the support interval `(0,+\infty)`.
-
-
-See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`,  BoostMath :cite:p:`BoostDis06`, :cite:t:`Ehrhardt2018` (3.9.6)
-
+The chi-squared distribution is a continuous probability distribution with `n > 0` degrees of freedom and the support interval `(0,+\infty)`.
+See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, BoostMath :cite:p:`BoostDis06`, :cite:t:`CharfunDis06`, R (Statistical System) :cite:p:`RDis06`, :cite:t:`Ehrhardt2018` (3.9.6)
 
 
 |cr|
@@ -42,15 +39,18 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
 
     .. math:: \text{pdf}(x) = f_{\chi^2}\left(x, n\right) = \frac{1}{2^{n/2} \Gamma(n/2)} x^{(n-2)/2}e^{-x/2}.
 
-    The following example shows both forms of the syntax: 
+    The following example shows the ``math53`` form of the syntax and the corresponding class-based form:
 
     .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> a = 0; b = 1; t = 0.3; x = 0.6;
-        >>> print ("ChiSquaredPdf(x, a, b): ", ChiSquaredPdf(x, a, b))
-        >>> print ("dist_chi_squared(a, b).pdf(x): ", dist_chi_squared(a, b).pdf(x))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; x = 8.6
+        >>> print('math53:', math53.chi2_pdf(nu, x))
+        >>> print(' dreal:', dreal.dist_chi2(nu).pdf(x))
+        >>> print('   fpm:', fpm.dist_chi2(nu).pdf(x))
+            math53: 0.09664208983223242
+             dreal: 0.09664208983223248
+               fpm: 0.09664208983223241
 
 
 
@@ -64,17 +64,21 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
 
     .. math:: \text{cdf}(x) =  F_{\chi^2}\left(x, n\right) = P(n/2, x/2).
 
-    Here `P(\cdot)` denotes the lower regularized incomplete gamma function (:ref:`RealGammaP <rst_mpm_gamma_p>`).
+    Here `P(\cdot)` denotes the lower regularized incomplete gamma function.
 
-    The following example shows both forms of the syntax:
+
+    The following example shows the ``math53`` form of the syntax and the corresponding class-based form:
 
     .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> a = 0; b = 1; t = 0.3; x = 0.6;
-        >>> print ("ChiSquaredCdf(x, a, b): ", ChiSquaredCdf(x, a, b))
-        >>> print ("dist_chi_squared(a, b).cdf(x): ", dist_chi_squared(a, b).cdf(x))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; x = 8.6
+        >>> print('math53:', math53.arcsine_cdf(a,b,x))
+        >>> print('math53:', math53.chi2_cdf(nu, x))
+        >>> print(' dreal:', dreal.dist_chi2(nu).cdf(x))
+            math53: 0.42956189260589595
+             dreal: 0.42956189260589595
+               fpm: 0.42956189260589606
 
 
 
@@ -88,17 +92,20 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
 
     .. math:: \text{qtf}(q) = 2 P^{-1}(n/2, q).
 
-    Here `P^{-1}(\cdot)` denotes the inverse of the lower regularized incomplete gamma function (:ref:`RealGammaPInv <rst_mpm_real_gamma_p_inv>`).
+    Here `P^{-1}(\cdot)` denotes the inverse of the lower regularized incomplete gamma function.
 
-    The following example shows both forms of the syntax:
+    The following example shows the ``math53`` form of the syntax and the corresponding class-based form:
 
     .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> a = 0; b = 1; t = 0.3; q = 0.6;
-        >>> print ("ChiSquaredQtf(q, a, b): ", ChiSquaredQtf(q, a, b))
-        >>> print ("dist_chi_squared(a, b).qtf(q): ", dist_chi_squared(a, b).qtf(q))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; q = 0.9;
+        >>> print('math53:', math53.chi2_qtf(nu, q))
+        >>> print(' dreal:', dreal.dist_chi2(nu).qtf(q))
+        >>> print('   fpm:', fpm.dist_chi2(nu).qtf(q))
+            math53: 15.987179172105265
+             dreal: 15.987179172105261
+               fpm: 15.987179172105261
 
 
 
@@ -109,10 +116,7 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
 
 .. py:class:: ctx.dist_chi2(n)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
-
-    The chi-squared distribution is a continuous probability distribution with `n > 0` degrees of freedom and the support interval `(0,+\infty)`.
-    See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, BoostMath :cite:p:`BoostDis06`, :cite:t:`CharfunDis06`, R (Statistical System) :cite:p:`RDis06`.
+    Returns an instance of the ``dist_chi2`` class.
 
 
 
@@ -120,27 +124,45 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
 
 |cr|
 
-.. method:: dist_chi_squared.pdf(x)
+.. method:: dist_chi2.pdf(x)
 
     Returns `\text{pdf}_X(x)`, the probability density function (pdf) of a random variable `X`, following a chi-squared distribution:
 
     .. math:: \text{pdf}_X(x) = f_{\chi^2}\left(n, x\right) = \frac{1}{2^{n/2} \Gamma(n/2)} x^{(n-2)/2}e^{-x/2}.
 
 
-    .. code-block:: python
+
+    |pic_dist_chi_squared_pdf|
+
+    .. |pic_dist_chi_squared_pdf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_pdf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; x = 3; 
-        >>> print ("pdf: ", chi_squared(mu, sigma).pdf(x))
-        6.3563523462564525615615615614561356E-20
+        >>> nu = 10; x = 0.6; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).pdf(x)))
+            fpm:  0.00012501307474004
+            mpm:  0.000125013074740039889898784950259881597180754895399832321274833573773866579160553617608675604
+            dpm:  0.000125013074740039889898784950259881597180754895399832321274833573773866579160553617608675604
+            gpm:  0.00012501307474003988989878495025988159718075489539983232127483357377386657916055361760867560421
+            apm: [0.00012501307474003988989878495025988159718075489539983232127483357377386657916055361760867560 +/- 5.03e-93]
+          sreal:  0.0001250131
+          dreal:  0.00012501307474004
+          ereal:  0.00012501307474003988993
+          qreal:  0.000125013074740039889898784950259882
+          oreal:  0.00012501307474003988989878495025988159718075489539983232127483357377386657
+          mreal:  0.000125013074740039889898784950259881597180754895399832321274833573773866579160553617608675599
 
 
 
-|cr|
+|newpage|
 
 
-.. method:: dist_chi_squared.cdf(x)
+.. method:: dist_chi2.cdf(x)
 
     Returns `\text{cdf}_X(x)`, the cumulative distribution function (cdf) of a random variable `X`, following a chi-squared distribution:
 
@@ -149,39 +171,149 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
 
-    .. code-block:: python
+    |pic_dist_chi_squared_cdf|
+
+    .. |pic_dist_chi_squared_cdf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_cdf.*
+        :width: 80 %
+
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; x = 3; 
-        >>> print ("cdf: ", chi_squared(mu, sigma).pdf(x))
-        6.3563523462564525615615615614561356E-20
+        >>> nu = 10; x = 0.6; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).cdf(x)))
+            fpm:  1.578504054166E-05
+            mpm:  0.000015785040541659962956264910086367795690452626541268332929397694923682680688629280885001904
+            dpm:  0.000015785040541659962956264910086367795690452626541268332929397694923682680688629280885001904
+            gpm:  1.5785040541659962956264910086367795690452626541268332929397694923682680688629280885001904e-05
+            apm: [1.57850405416599629562649100863677956904526265412683329293976949236826806886292808850019040e-5 +/- 5.24e-95]
+          sreal:  1.578504E-05
+          dreal:  1.578504054166E-05
+          ereal:  1.5785040541659962962e-05
+          qreal:  1.57850405416599629562649100863678e-05
+          oreal:  1.578504054165996295626491008636779569045262654126833292939769492368268e-05
+          mreal:  1.57850405416599629562649100863677956904526265412683329293976949236826806886292808850019034E-05
 
 
 
 
-|cr|
+|newpage|
 
-.. method:: dist_chi_squared.sf(x)
+.. method:: dist_chi2.sf(x)
 
     Returns `\text{sf}_X(x)`, the survival function (sf) of a random variable `X`, following a chi-squared distribution:
 
     .. math:: \text{sf}_X(x)  =  1-F_{\chi^2}\left(x, n\right) = Q(n/2, x/2).
 
 
-    .. code-block:: python
+    |pic_dist_chi_squared_sf|
+
+    .. |pic_dist_chi_squared_sf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_sf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; x = 3; 
-        >>> print (" sf: ", chi_squared(mu, sigma).pdf(x))
-        sf: 6.3563523462564525615615615614561356E-20
+        >>> nu = 10; x = 0.6; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).sf(x)))
+            fpm:  0.999984214959458
+            mpm:  0.999984214959458340037043735089913632204309547373458731667070602305076317319311370719114998
+            dpm:  0.999984214959458340037043735089913632204309547373458731667070602305076317319311370719114998
+            gpm:  0.99998421495945834003704373508991363220430954737345873166707060230507631731931137071911499798
+            apm: [0.999984214959458340037043735089913632204309547373458731667070602305076317319311370719114998 +/- 1.44e-91]
+          sreal:  0.9999842
+          dreal:  0.999984214959458
+          ereal:  0.99998421495945834025
+          qreal:  0.999984214959458340037043735089913
+          oreal:  0.9999842149594583400370437350899136322043095473734587316670706023050763
+          mreal:  0.999984214959458340037043735089913632204309547373458731667070602305076317319311370719114999
 
 
 
-|cr|
 
-.. method:: dist_chi_squared.qtf(q)
+|newpage|
+
+.. method:: dist_chi2.hf(x)
+
+    Returns `\text{hf}_X(x)`, the hazard function (hf) of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
+
+
+    |pic_dist_chi_squared_hf|
+
+    .. |pic_dist_chi_squared_hf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_hf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; x = 0.6; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).hf(x)))
+            fpm:  0.000125015048107643
+            mpm:  0.000125015048107642586607647216794614166520044079379925361386092770426069804698713734060581366
+            dpm:  0.000125015048107642586607647216794614166520044079379925361386092770426069804698713734060581366
+            gpm:  0.00012501504810764258660764721679461416652004407937992536138609277042606980469871373406058136627
+            apm: [0.00012501504810764258660764721679461416652004407937992536138609277042606980469871373406058137 +/- 4.14e-93]
+          sreal:  0.0001250151
+          dreal:  0.000125015048107643
+          ereal:  0.00012501504810764258661
+          qreal:  0.000125015048107642586607647216794614
+          oreal:  0.0001250150481076425866076472167946141665200440793799253613860927704260698
+          mreal:  0.000125015048107642586607647216794614166520044079379925361386092770426069804698713734060581361
+
+
+
+|newpage|
+
+.. method:: dist_chi2.chf(x)
+
+    Returns `\text{chf}_X(x)`, the cumulative hazard function (chf) of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
+
+    |pic_dist_chi_squared_chf|
+
+    .. |pic_dist_chi_squared_chf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_chf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; x = 0.6; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).chf(x)))
+            fpm:  0.830329152675018
+            mpm:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352744
+            dpm:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352747
+            gpm:  0.83032915267501785514612861513236752734573501044826019409277221670504573016933691261735274369
+            apm: [0.83032915267501785514612861513236752734573501044826019409277221670504573016933691261735274 +/- 5.02e-90]
+          sreal:  0.8303293
+          dreal:  0.830329152675018
+          ereal:  0.83032915267501785527
+          qreal:  0.830329152675017855146128615132367
+          oreal:  0.83032915267501785514612861513236752734573501044826019409277221670504571
+          mreal:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352745
+
+
+
+
+
+
+|newpage|
+
+.. method:: dist_chi2.qtf(q)
 
     Returns `\text{qtf}_X(x)`, the quantile function (qtf) of a random variable `X`, following a chi-squared distribution:
 
@@ -189,80 +321,497 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
 
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
-    .. code-block:: python
+
+    |pic_dist_chi_squared_qtf|
+
+    .. |pic_dist_chi_squared_qtf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_qtf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; q = 0.3; 
-        >>> print ("qtf: ", chi_squared(mu, sigma).qtf(q))
-        qtf: 6.3563523462564525615615615614561356E+00
+        >>> nu = 10; q = 0.9; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).qtf(q)))
+            fpm:  15.9871791721053
+            mpm:  15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006
+            dpm:  15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006
+            gpm:  15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006
+            apm: [15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006 +/- 2.18e-90]
+          sreal:  15.98718
+          dreal:  15.9871791721053
+          ereal:  15.987179172105260874
+          qreal:  15.9871791721052608750711644214519
+          oreal:  15.987179172105260875071164421451919417090295629042982511156200707582779
+          mreal:  15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006
 
 
 
 
-|cr|
+|newpage|
 
-.. method:: dist_chi_squared.isf(q)
+.. method:: dist_chi2.isf(q)
 
     Returns `\text{isf}_X(q)`, the inverse survival function (isf) of a random variable `X`, following a chi-squared distribution:
 
     .. math:: \text{isf}_X(q) = 2 Q^{-1}(n/2, q).
 
+    |pic_dist_chi_squared_isf|
 
-    .. code-block:: python
+    .. |pic_dist_chi_squared_isf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_isf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; q = 0.3; 
-        >>> print ("isf: ", chi_squared(mu, sigma).isf(q))
-        6.3563523462564525615615615614561356E+00
-
+        >>> nu = 10; q = 0.9; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).isf(q)))
+            fpm:  4.86518205192533
+            mpm:  4.86518205192532900277497737635182234915465637368650788583150634982011024994414444614301109
+            dpm:  4.86518205192532900277497737635182234915465637368650788583150634982011024994414444614301110
+            gpm:  4.8651820519253290027749773763518223491546563736865078858315063498201102499441444461430111003
+            apm: [4.86518205192532900277497737635182234915465637368650788583150634982011024994414444614301110 +/- 1.68e-90]
+          sreal:  4.865182
+          dreal:  4.86518205192533
+          ereal:  4.8651820519253290015
+          qreal:  4.86518205192532900277497737635182
+          oreal:  4.8651820519253290027749773763518223491546563736865078858315063498201104
+          mreal:  4.8651820519253290027749773763518223491546563736865078858315063498201102499441444461430111
 
 
 
 |cr|
 
-.. method:: dist_chi_squared.c_x(t)
+.. method:: dist_chi2.mode()
+
+    Returns the mode of a random variable `X`, following a chi-squared distribution. Since the chi-squared distribution is skewed, the mode is unique:
+
+    .. math:: \text{mode}_X = n - 2 \quad \text{for } n > 2
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).mode()))
+            fpm:  8
+            mpm:  8.0
+            dpm:  8
+            gpm:  8.0
+            apm:  8.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          sreal:  8
+          dreal:  8
+          ereal:  8
+          qreal:  8
+          oreal:  8
+          mreal:  8
+
+
+
+|cr|
+
+.. method:: dist_chi2.median()
+
+    Returns the median of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{median}_X = \text{qtf}_X(0.5)
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).median()))
+            fpm:  9.34181776559197
+            mpm:  9.34181776559196744062535011615030294243997103270835353383915664508178891561410469993382009
+            dpm:  9.34181776559196744062535011615030294243997103270835353383915664508178891561410469993382010
+            gpm:  9.3418177655919674406253501161503029424399710327083535338391566450817889156141046999338201009
+            apm: [9.34181776559196744062535011615030294243997103270835353383915664508178891561410469993382010 +/- 3.00e-90]
+          sreal:  9.341818
+          dreal:  9.34181776559197
+          ereal:  9.3418177655919674403
+          qreal:  9.3418177655919674406253501161503
+          oreal:  9.341817765591967440625350116150302942439971032708353533839156645081789
+          mreal:  9.34181776559196744062535011615030294243997103270835353383915664508178891561410469993382009
+
+
+
+|cr|
+
+.. method:: dist_chi2.mean()
+
+    Returns the mean of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{mean}_X = n
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> ffor ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).mean()))
+            fpm:  10
+            mpm:  10.0
+            dpm:  10
+            gpm:  10.0
+            apm:  10.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          sreal:  10
+          dreal:  10
+          ereal:  10
+          qreal:  10
+          oreal:  10
+          mreal:  10
+
+
+
+|cr|
+
+.. method:: dist_chi2.variance()
+
+    Returns the variance of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{variance}_X = 2n
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).variance()))
+        fpm:  20
+        mpm:  20.0
+        dpm:  20
+        gpm:  20.0
+        apm:  20.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      sreal:  20
+      dreal:  20
+      ereal:  20
+      qreal:  20
+      oreal:  20
+      mreal:  20
+
+
+
+|cr|
+
+.. method:: dist_chi2.stdev()
+
+    Returns the standard deviation of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{stdev}_X = \sqrt{2n}
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).stdev()))
+            fpm:  4.47213595499958
+            mpm:  4.47213595499957939281834733746255247088123671922305144854179449082104185127560979882882882
+            dpm:  4.47213595499957939281834733746255247088123671922305144854179449082104185127560979882882882
+            gpm:  4.4721359549995793928183473374625524708812367192230514485417944908210418512756097988288288165
+            apm: [4.47213595499957939281834733746255247088123671922305144854179449082104185127560979882882882 +/- 4.53e-90]
+          sreal:  4.472136
+          dreal:  4.47213595499958
+          ereal:  4.4721359549995793928
+          qreal:  4.47213595499957939281834733746255
+          oreal:  4.4721359549995793928183473374625524708812367192230514485417944908210418
+          mreal:  4.47213595499957939281834733746255247088123671922305144854179449082104185127560979882882881
+
+
+
+|cr|
+
+.. method:: dist_chi2.skewness()
+
+    Returns the skewness of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{skewness}_X = \sqrt{\frac{8}{n}}
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).skewness()))
+            fpm:  0.894427190999916
+            mpm:  0.894427190999915878563669467492510494176247343844610289708358898164208370255121959765765763
+            dpm:  0.894427190999915878563669467492510494176247343844610289708358898164208370255121959765765763
+            gpm:  0.89442719099991587856366946749251049417624734384461028970835889816420837025512195976576576332
+            apm: [0.894427190999915878563669467492510494176247343844610289708358898164208370255121959765765763 +/- 5.07e-91]
+          sreal:  0.8944272
+          dreal:  0.894427190999916
+          ereal:  0.89442719099991587855
+          qreal:  0.894427190999915878563669467492511
+          oreal:  0.89442719099991587856366946749251049417624734384461028970835889816420837
+          mreal:  0.894427190999915878563669467492510494176247343844610289708358898164208370255121959765765764
+
+
+|cr|
+
+.. method:: dist_chi2.kurtosis()
+
+    Returns the kurtosis of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{kurtosis}_X = 3 + \frac{12}{n}
+
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).kurtosis()))
+            fpm:  4.2
+            mpm:  4.2
+            dpm:  4.2
+            gpm:  4.2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004
+            apm: [4.20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 1.82e-90]
+          sreal:  4.2
+          dreal:  4.2
+          ereal:  4.1999999999999999998
+          qreal:  4.2
+          oreal:  4.2
+          mreal:  4.2
+
+
+|cr|
+
+.. method:: dist_chi2.kurtosis_excess()
+
+    Returns the excess kurtosis of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{KurtosisExcess}_X =  \frac{12}{n}
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).kurtosis_excess()))
+            fpm:  1.2
+            mpm:  1.2
+            dpm:  1.2
+            gpm:  1.1999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+            apm: [1.20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 3.44e-91]
+          sreal:  1.2
+          dreal:  1.2
+          ereal:  1.2
+          qreal:  1.2
+          oreal:  1.2
+          mreal:  1.2
+
+
+|cr|
+
+.. method:: dist_chi2.support_lower_endpoint()
+
+    Returns the lower endpoint of the support of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{SupportLowerEndpoint}_X = a
+
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_lower_endpoint()))
+            fpm:  0
+            mpm:  0.0
+            dpm:  0
+            gpm:  0.0
+            apm:  0
+          sreal:  0
+          dreal:  0
+          ereal:  0
+          qreal:  0
+          oreal:  0
+          mreal:  0
+
+
+|cr|
+
+.. method:: dist_chi2.support_upper_endpoint()
+
+    Returns the upper endpoint of the support of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{SupportUpperEndpoint}_X = b
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_upper_endpoint()))
+            fpm:  1.79769313486232E+308
+            mpm:  2.09857871646738769240435811688383907063809796547335262778664622571024044777576820818355304e+323228496
+            dpm:  9E+999999999999999999
+            gpm:  2.09857871646738769240435811688383907063809796547335262778664622571024044777576820818355304e+323228496
+            apm: [2.09857871646738769240435811688383907063809796547335262778664622571024044777576820818355304e+323228496 +/- 4.76e+323228405]
+          sreal:  3.402823E+38
+          dreal:  1.79769313486232E+308
+          ereal:  1.189731495357231765e+4932
+          qreal:  1.18973149535723176508575932662801e+4932
+          oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913
+          mreal:  1.04928935823369384620217905844191953531904898273667631389332311285512022388788410409177652E+323228496
+
+
+|cr|
+
+.. method:: dist_chi2.range_lower_endpoint()
+
+    Returns the lower endpoint of the range of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{RangeLowerEndpoint}_X = a
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_lower_endpoint()))
+            fpm:  0
+            mpm:  0.0
+            dpm:  0
+            gpm:  0.0
+            apm:  0
+          sreal:  0
+          dreal:  0
+          ereal:  0
+          qreal:  0
+          oreal:  0
+          mreal:  0
+
+
+|cr|
+
+.. method:: dist_chi2.range_upper_endpoint()
+
+    Returns the upper endpoint of the range of a random variable `X`, following a chi-squared distribution:
+
+    .. math:: \text{RangeUpperEndpoint}_X = b
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
+
+        >>> from xlcalcnet import *
+        >>> nu = 10; gui.setdps(90)
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_upper_endpoint()))
+            fpm:  INF
+            mpm:  inf
+            dpm:  Infinity
+            gpm:  inf
+            apm: [+/- inf]
+          sreal:  ∞
+          dreal:  ∞
+          ereal:  inf
+          qreal:  inf
+          oreal:  inf
+          mreal:  INF
+
+
+
+
+
+
+
+
+|newpage|
+
+.. method:: dist_chi2.c_x(t)
 
     Returns `C_X(t)`, the characteristic function of a random variable `X`, following a chi-squared distribution:
 
     .. math:: C_X(t) = (1-2it)^{-n/2}.
 
 
-    .. code-block:: python
+
+    |pic_dist_chi_squared_c_x|
+
+    .. |pic_dist_chi_squared_c_x| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_c_x.*
+
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; t = 0.3; 
-        >>> print ("c_x: ", chi_squared(mu, sigma).c_x(t))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; t = 0.9; gui.setdps(40)
+        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_chi2(nu).c_x(t)))
+            fpm:  (0.0153888479974604, -0.0222019743885666)
+            mpm:  (0.01538884799746036478685818835450720651358, -0.02220197438856664100873033559928872786776)
+            dpm:  (0.01538884799746036478685818835450720651364, -0.02220197438856664100873033559928872786774)
+            gpm:  (0.0153888479974603647868581883545072065135815, -0.0222019743885666410087303355992887278677588)
+            apm: ([0.01538884799746036478685818835450720651358 +/- 4.56e-42], [-0.02220197438856664100873033559928872786776 +/- 4.41e-42])
 
 
 
 
-|cr|
 
-.. method:: dist_chi_squared.m_x(t)
+|newpage|
+
+.. method:: dist_chi2.m_x(t)
 
     Returns `M_X(t)`, the moment generating function of a random variable `X`, following a chi-squared distribution:
 
     .. math:: M_X(t) = (1-2t)^{-n/2}, \quad t \in \left(-\infty, \tfrac{1}{2}\right).
 
 
-    .. code-block:: python
+    |pic_dist_chi_squared_m_x|
+
+    .. |pic_dist_chi_squared_m_x| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_m_x.*
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; t = 0.3; 
-        >>> print ("c_x: ", chi_squared(mu, sigma).c_x(t))
-        6.3563523462564525615615615614561356E+00
+        >>> a = 0; b = 1; t = 0.9; gui.setdps(90)
+        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(a, b).m_x(t)))
+        fpm:  -3.0517578125
+        mpm:  -3.0517578125
+        dpm:  -3.0517578125
+        gpm:  -3.051757812499999999999999999999999999999999999999999999999999999999999999999999999999999998
+        apm: [-3.05175781250000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.74e-90]
 
 
 
 
-|cr|
+|newpage|
 
-.. method:: dist_chi_squared.k_x(t, k = 0)
+.. method:: dist_chi2.k_x(t, k = 0)
 
     Returns `K_X(t)`, the cumulant generating function, and its `j^{\text{th}}` derivatives, `K_X^{(j)}(t), j = 1 \ldots k`, of a random variable `X`, following a chi-squared distribution:
 
@@ -271,52 +820,129 @@ See also  Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, 
     .. math:: K_X^{(j)}(t) = \frac{2^{j-1}(j-1)!}{(1-2t)^j} n .
 
 
-    .. code-block:: python
+    |pic_dist_chi_squared_k_x|
+
+    .. |pic_dist_chi_squared_k_x| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_k_x.*
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; t = 0.3; k = 6;
-        >>> print ("c_x: ", chi_squared(mu, sigma).k_x(t, k))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; t = -0.9; gui.setdps(90)
+        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).k_x(t)))
+            fpm:  -5.14809708590579
+            mpm:  -5.14809708590579119960912765837584329093491754836799360333711133978397248507053109381693974
+            dpm:  -5.14809708590579119960912765837584329093491754836799360333711133978397248507053109381693975
+            gpm:  -5.1480970859057911996091276583758432909349175483679936033371113397839724850705310938169397373
+            apm: [-5.14809708590579119960912765837584329093491754836799360333711133978397248507053109381693974 +/- 6.21e-90]
 
 
 
 
 
 
-|cr|
+|newpage|
 
-.. method:: dist_chi_squared.moments(k)
+.. method:: dist_chi2.moments(k)
 
     Returns the first `j` raw moments, `\mu_j, j = 1 \ldots k`, of a random variable `X`, following a chi-squared distribution: the moments are calculated from the cumulants.
 
 
-    .. code-block:: python
+    .. math:: \mu'_{r} = 2^{r} \frac{\Gamma(r+n/2)}{\Gamma(n/2)}
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; k = 6;
-        >>> print ("saddlepoint: ", chi_squared(mu, sigma).moments(k))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; k=4; gui.setdps(90)
+        >>> for i in range(1, k+1):
+        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...         mu = ctx.dist_chi2(nu).moments(k)
+        ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
+        ...     print()
+            fpm, mu[1]: 10.0
+            mpm, mu[1]: 10.0
+            dpm, mu[1]: 10
+            gpm, mu[1]: 10.0
+            apm, mu[1]: 10.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+            fpm, mu[2]: 120.0
+            mpm, mu[2]: 120.0
+            dpm, mu[2]: 120
+            gpm, mu[2]: 120.0
+            apm, mu[2]: 120.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+            fpm, mu[3]: 1680.0
+            mpm, mu[3]: 1680.0
+            dpm, mu[3]: 1680
+            gpm, mu[3]: 1680.0
+            apm, mu[3]: 1680.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+            fpm, mu[4]: 26880.0
+            mpm, mu[4]: 26880.0
+            dpm, mu[4]: 26880
+            gpm, mu[4]: 26880.0
+            apm, mu[4]: 26880.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
 
 
-|cr|
 
-.. method:: dist_chi_squared.cumulants(k)
+
+|newpage|
+
+.. method:: dist_chi2.cumulants(k)
 
     Returns the first `j` cumulants, `\kappa_j, j = 1 \ldots k`, of a random variable `X`, following a chi-squared distribution:
 
-    .. math:: \kappa_{r+1} = 2^r r! n.
+    .. math:: \kappa_{r} = 2^{r-1} \cdot (r-1)! \cdot n.
 
 
-    .. code-block:: python
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; k = 6;
-        >>> print ("saddlepoint: ", chi_squared(mu, sigma).cumulants(k))
-        6.3563523462564525615615615614561356E+00
+        >>> nu = 10; k=4; gui.setdps(90)
+        >>> for i in range(1, k+1):
+        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...         kappa = ctx.dist_chi2(nu).cumulants(k)
+        ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
+        ...     print()
+            fpm, kappa[1]: 10.0
+            mpm, kappa[1]: 10.0
+            dpm, kappa[1]: 10
+            gpm, kappa[1]: 10.0
+            apm, kappa[1]: 10.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+            fpm, kappa[2]: 20.0
+            mpm, kappa[2]: 20.0
+            dpm, kappa[2]: 20.0
+            gpm, kappa[2]: 20.0
+            apm, kappa[2]: 20.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+            fpm, kappa[3]: 80.0
+            mpm, kappa[3]: 80.0
+            dpm, kappa[3]: 80.0
+            gpm, kappa[3]: 80.0
+            apm, kappa[3]: 80.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+            fpm, kappa[4]: 480.0
+            mpm, kappa[4]: 480.0
+            dpm, kappa[4]: 480.0
+            gpm, kappa[4]: 480.0
+            apm, kappa[4]: 480.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+
+
+
+
+
+
+
 
 
 

@@ -18,11 +18,9 @@
 Boost: Arcsine Distribution 
 -------------------------------------------------------------------------------
 
-The following functions return the pdf, cdf, qtf or boost class of the arcsine distribution with endpoints `a \in \mathbb{R}` and `b \in \mathbb{R}`, and the support interval `(a, b)`.
+The arcsine distribution is a continuous probability distribution with endpoints `a \in \mathbb{R}` and `b \in \mathbb{R}`, `a<b`, and the support interval `(a, b)`.
 
-
-See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
-
+See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, BoostMath :cite:p:`BoostDis10`, :cite:t:`CharfunDis10`.
 
 
 |cr|
@@ -104,11 +102,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 .. py:class:: ctx.dist_arcsine(a, b)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
-
-    The arcsine distribution is a continuous probability distribution with endpoints `a \in \mathbb{R}` and `b \in \mathbb{R}`, `a<b`, and the support interval `(a, b)`.
-
-    See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, BoostMath :cite:p:`BoostDis10`, :cite:t:`CharfunDis10`.
+    Returns an instance of the ``dist_arcsine`` class.
 
 
 |cr|
@@ -119,7 +113,15 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{pdf}_X(x) = \frac{1}{\pi \sqrt{(x-a)(b-x)}}.
 
-    An example:
+
+
+    |pic_dist_arcsine_pdf|
+
+    .. |pic_dist_arcsine_pdf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_pdf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -142,7 +144,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.cdf(x)
 
@@ -150,7 +152,15 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{cdf}_X(x) = \frac{2}{\pi} \arcsin \left(\sqrt{\frac{x-a}{b-a}} \right).
 
-    An example:
+
+    |pic_dist_arcsine_cdf|
+
+    .. |pic_dist_arcsine_cdf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_cdf.*
+        :width: 80 %
+
+
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -174,7 +184,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.sf(x)
 
@@ -182,7 +192,15 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{sf}_X(x) = \frac{2}{\pi} \arccos \left(\sqrt{\frac{x-a}{b-a}} \right).
 
-    An example:
+
+
+    |pic_dist_arcsine_sf|
+
+    .. |pic_dist_arcsine_sf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_sf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
@@ -202,7 +220,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.hf(x)
 
@@ -210,7 +228,16 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
-    An example:
+
+    |pic_dist_arcsine_hf|
+
+    .. |pic_dist_arcsine_hf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_hf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
@@ -229,7 +256,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.chf(x)
 
@@ -237,7 +264,16 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
-    An example:
+
+    |pic_dist_arcsine_chf|
+
+    .. |pic_dist_arcsine_chf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_chf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
+
+    .. code-block:: pycon
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
@@ -257,13 +293,22 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.qtf(q)
 
     Returns `\text{qtf}_X(x)`, the quantile function (qtf) of a random variable `X`, following an arcsine distribution:
 
     .. math:: \text{qtf}_X(q) = a + (b-a) \left( \sin \left( \tfrac{1}{2} \pi \cdot q\right) \right)^2
+
+
+    |pic_dist_arcsine_qtf|
+
+    .. |pic_dist_arcsine_qtf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_qtf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
 
 
     .. code-block:: python
@@ -288,7 +333,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.isf(q)
 
@@ -296,6 +341,13 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{isf}_X(q) = a + (b-a) \left( \cos \left( \tfrac{1}{2} \pi \cdot q\right) \right)^2
 
+    |pic_dist_arcsine_isf|
+
+    .. |pic_dist_arcsine_isf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_isf.*
+        :width: 80 %
+
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -317,11 +369,13 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.mode()
 
-    Returns the mode of a random variable `X`, following an arcsine distribution. Since the arcsine distribution is U-shaped, the mode is not unique. Therefore Nan is returned:
+    Returns the mode of a random variable `X`, following an arcsine distribution. Since the arcsine distribution is U-shaped, the mode is not unique. Therefore NaN is returned:
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -350,6 +404,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{median}_X = \frac{a + b}{2}
 
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -372,11 +427,42 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 |cr|
 
+.. method:: dist_arcsine.mean()
+
+    Returns the mean of a random variable `X`, following an arcsine distribution:
+
+    .. math:: \text{mean}_X = \frac{a + b}{2}
+
+    An example with all supported contexts:
+
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> a = 0; b = 1; gui.setdps(90)
+        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).mean()))
+            fpm:  0.5
+            mpm:  0.5
+            dpm:  0.5
+            gpm:  0.5
+            apm: 0.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          sreal:  0.5
+          dreal:  0.5
+          ereal:  0.5
+          qreal:  0.5
+          oreal:  0.5
+          mreal:  0.5
+
+
+
+|cr|
+
 .. method:: dist_arcsine.variance()
 
     Returns the variance of a random variable `X`, following an arcsine distribution:
 
     .. math:: \text{variance}_X = \frac{(b - a)^2}{8}
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -405,6 +491,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{stdev}_X = \sqrt{\frac{(b - a)^2}{8}}
 
+    An example with all supported contexts:
+
     .. code-block:: python
 
         >>> from xlcalcnet import *
@@ -432,6 +520,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{skewness}_X = 0
 
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -459,6 +548,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{kurtosis}_X = \frac{3}{2}
 
+    An example with all supported contexts:
+
     .. code-block:: python
 
         >>> from xlcalcnet import *
@@ -484,6 +575,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
     Returns the excess kurtosis of a random variable `X`, following an arcsine distribution:
 
     .. math:: \text{KurtosisExcess}_X =  -\frac{3}{2}
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -511,6 +604,7 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{SupportLowerEndpoint}_X = a
 
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -538,6 +632,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{SupportUpperEndpoint}_X = b
 
+    An example with all supported contexts:
+
     .. code-block:: python
 
         >>> from xlcalcnet import *
@@ -563,6 +659,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
     Returns the lower endpoint of the range of a random variable `X`, following an arcsine distribution:
 
     .. math:: \text{RangeLowerEndpoint}_X = a
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -590,6 +688,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     .. math:: \text{RangeUpperEndpoint}_X = b
 
+    An example with all supported contexts:
+
     .. code-block:: python
 
         >>> from xlcalcnet import *
@@ -611,14 +711,20 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.c_x(t)
 
     Returns `C_X(t)`, the characteristic function of a random variable `X`, following an arcsine distribution:
 
-    .. math:: C_X(t) = {}_1F_1\left( \frac{1}{2}; 1; it \right).
+    .. math:: C_X(t) =  \exp(i t (b+a)/2) \cdot J_0(t (b-a)/2).
 
+    |pic_dist_arcsine_c_x|
+
+    .. |pic_dist_arcsine_c_x| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_c_x.*
+
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -635,14 +741,20 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.m_x(t)
 
     Returns `M_X(t)`, the moment generating function of a random variable `X`, following an arcsine distribution:
 
-    .. math:: M_X(t) =  {}_1F_1\left( \frac{1}{2}; 1; t \right).
+    .. math:: M_X(t) =  C_X(-i t).
 
+    |pic_dist_arcsine_m_x|
+
+    .. |pic_dist_arcsine_m_x| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_m_x.*
+
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -659,14 +771,21 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_arcsine.k_x(t)
 
     Returns `K_X(t)`, the cumulant generating function of a random variable `X`, following an arcsine distribution:
 
-    .. math:: K_X(t) = \log \left[ {}_1F_1\left( \frac{1}{2}; 1; t \right) \right].
+    .. math:: K_X(t) = \log \left( M_X(t) \right).
 
+
+    |pic_dist_arcsine_k_x|
+
+    .. |pic_dist_arcsine_k_x| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_k_x.*
+
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -688,7 +807,9 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 
     Returns the first `j` raw moments, `\mu_j, j = 1 \ldots k`, of a random variable `X`, following an arcsine distribution: 
 
-    .. math:: \mu'_{X}(r) = \prod_{j=0}^{n-1} \frac{2j+1}{2j+2}.
+    .. math:: \mu'_{X}(r) = \frac{(r-0.5) (a+b) \mu'_{X}(r-1) - (r-1) a b \mu'_{X}(r-2)}{r}, \quad \mu'_{X}(0) = 1, \mu'_{X}(1) = \frac{a+b}{2}.
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -705,23 +826,23 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
             gpm, mu[1]: 0.5
             apm, mu[1]: 0.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
-            fpm, mu[2]: 0.1875
-            mpm, mu[2]: 0.1875
-            dpm, mu[2]: 0.1875
-            gpm, mu[2]: 0.1875
-            apm, mu[2]: 0.187500000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            fpm, mu[2]: 0.375
+            mpm, mu[2]: 0.375
+            dpm, mu[2]: 0.375
+            gpm, mu[2]: 0.375
+            apm, mu[2]: 0.375000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
-            fpm, mu[3]: 0.05859375
-            mpm, mu[3]: 0.05859375
-            dpm, mu[3]: 0.05859375
-            gpm, mu[3]: 0.05859375
-            apm, mu[3]: 0.0585937500000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            fpm, mu[3]: 0.3125
+            mpm, mu[3]: 0.3125
+            dpm, mu[3]: 0.3125
+            gpm, mu[3]: 0.3125
+            apm, mu[3]: 0.312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
-            fpm, mu[4]: 0.016021728515625
-            mpm, mu[4]: 0.016021728515625
-            dpm, mu[4]: 0.016021728515625
-            gpm, mu[4]: 0.016021728515625
-            apm, mu[4]: 0.0160217285156250000000000000000000000000000000000000000000000000000000000000000000000000000
+            fpm, mu[4]: 0.2734375
+            mpm, mu[4]: 0.2734375
+            dpm, mu[4]: 0.2734375
+            gpm, mu[4]: 0.2734375
+            apm, mu[4]: 0.273437500000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
 
 
@@ -731,6 +852,8 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
 .. method:: dist_arcsine.cumulants(k)
 
     Returns the first `j` cumulants, `\kappa_j, j = 1 \ldots k`, of a random variable `X`, following an arcsine distribution. The cumulants are calculated from the moments (see :ref:`here <cumulants_from_rawmoments>` for the formula and examples).
+
+    An example with all supported contexts:
 
     .. code-block:: python
 
@@ -747,23 +870,23 @@ See also  Wikipedia :cite:p:`WikipediaDis10`,  BoostMath :cite:p:`BoostDis10`.
             gpm, kappa[1]: 0.5
             apm, kappa[1]: 0.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
-            fpm, kappa[2]: -0.0625
-            mpm, kappa[2]: -0.0625
-            dpm, kappa[2]: -0.0625
-            gpm, kappa[2]: -0.0625
-            apm, kappa[2]: -0.0625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            fpm, kappa[2]: 0.125
+            mpm, kappa[2]: 0.125
+            dpm, kappa[2]: 0.125
+            gpm, kappa[2]: 0.125
+            apm, kappa[2]: 0.125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
-            fpm, kappa[3]: 0.02734375
-            mpm, kappa[3]: 0.02734375
-            dpm, kappa[3]: 0.02734375
-            gpm, kappa[3]: 0.02734375
-            apm, kappa[3]: 0.0273437500000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            fpm, kappa[3]: 0.0
+            mpm, kappa[3]: 0.0
+            dpm, kappa[3]: 0.0000
+            gpm, kappa[3]: 0.0
+            apm, kappa[3]: 0
 
-            fpm, kappa[4]: -0.019134521484375
-            mpm, kappa[4]: -0.019134521484375
-            dpm, kappa[4]: -0.019134521484375
-            gpm, kappa[4]: -0.019134521484375
-            apm, kappa[4]: -0.0191345214843750000000000000000000000000000000000000000000000000000000000000000000000000000
+            fpm, kappa[4]: -0.0234375
+            mpm, kappa[4]: -0.0234375
+            dpm, kappa[4]: -0.0234375
+            gpm, kappa[4]: -0.0234375
+            apm, kappa[4]: -0.0234375000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
 
 
