@@ -102,7 +102,14 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
 .. py:class:: ctx.dist_arcsine(a, b)
 
-    Returns an instance of the ``dist_arcsine`` class.
+    Returns an instance of the ``dist_arcsine`` class. An example:
+
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> dist_arcsine = mpm.dist_arcsine(a=0, b=1) # create an arcsine distribution with parameters a=0 and b=1
+        >>> dist_arcsine.pdf(x=0.6) # evaluate the pdf at x=0.6
+            mpf('0.6497473343613969')
 
 
 |cr|
@@ -115,9 +122,8 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
 
 
-    |pic_dist_arcsine_pdf|
 
-    .. |pic_dist_arcsine_pdf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_pdf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_pdf.*
         :width: 80 %
 
 
@@ -127,7 +133,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).pdf(x)))
             fpm:  0.649747334361397
             mpm:  0.649747334361396756588223375227713967452889138777661022590820751381010615159509441943498682
             dpm:  0.649747334361396756588223375227713967452889138777661022590820751381010615159509441943498679
@@ -153,9 +159,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
     .. math:: \text{cdf}_X(x) = \frac{2}{\pi} \arcsin \left(\sqrt{\frac{x-a}{b-a}} \right).
 
 
-    |pic_dist_arcsine_cdf|
-
-    .. |pic_dist_arcsine_cdf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_cdf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_cdf.*
         :width: 80 %
 
 
@@ -167,7 +171,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).cdf(x)))
             fpm:  0.564094216848975
             mpm:  0.564094216848974931611874286169514935785795773486243735098407655584842973794315428275625237
             dpm:  0.564094216848974931611874286169514935785795773486243735098407655584842973794315428275625235
@@ -193,10 +197,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
     .. math:: \text{sf}_X(x) = \frac{2}{\pi} \arccos \left(\sqrt{\frac{x-a}{b-a}} \right).
 
 
-
-    |pic_dist_arcsine_sf|
-
-    .. |pic_dist_arcsine_sf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_sf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_sf.*
         :width: 80 %
 
 
@@ -204,7 +205,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).sf(x)))
             fpm:  0.435905783151025
             mpm:  0.435905783151025068388125713830485064214204226513756264901592344415157026205684571724374763
             dpm:  0.435905783151025068388125713830485064214204226513756264901592344415157026205684571724374762
@@ -229,9 +230,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
-    |pic_dist_arcsine_hf|
-
-    .. |pic_dist_arcsine_hf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_hf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_hf.*
         :width: 80 %
 
 
@@ -241,7 +240,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).hf(x)))
             fpm:  1.49056828212872
             mpm:  1.49056828212871766338223305206373624641237775483588502580539536178245402353626252897139313
             dpm:  1.49056828212871766338223305206373624641237775483588502580539536178245402353626252897139313
@@ -265,9 +264,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
-    |pic_dist_arcsine_chf|
-
-    .. |pic_dist_arcsine_chf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_chf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_chf.*
         :width: 80 %
 
 
@@ -277,7 +274,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).chf(x)))
             fpm:  0.830329152675018
             mpm:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352744
             dpm:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352747
@@ -302,9 +299,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
     .. math:: \text{qtf}_X(q) = a + (b-a) \left( \sin \left( \tfrac{1}{2} \pi \cdot q\right) \right)^2
 
 
-    |pic_dist_arcsine_qtf|
-
-    .. |pic_dist_arcsine_qtf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_qtf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_qtf.*
         :width: 80 %
 
 
@@ -315,7 +310,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; q = 0.9; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).qtf(q)))
             fpm:  0.975528258147577
             mpm:  0.975528258147576786058219666689691071702849317062875111223652822215076585042596750859396405
             dpm:  0.975528258147576786058219666689691071702849317062875111223652822215076585042596750859396407
@@ -341,9 +336,8 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
     .. math:: \text{isf}_X(q) = a + (b-a) \left( \cos \left( \tfrac{1}{2} \pi \cdot q\right) \right)^2
 
-    |pic_dist_arcsine_isf|
 
-    .. |pic_dist_arcsine_isf| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_isf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/dreal_dist_arcsine_isf.*
         :width: 80 %
 
 
@@ -353,7 +347,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; q = 0.9; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).isf(q)))
             fpm:  0.0244717418524232
             mpm:  0.0244717418524232139417803333103089282971506829371248887763471777849234149574032491406035945
             dpm:  0.0244717418524232139417803333103089282971506829371248887763471777849234149574032491406035918
@@ -381,7 +375,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).mode()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).mode()))
             fpm:  0.5
             mpm:  0.5
             dpm:  0.5
@@ -410,7 +404,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).median()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).median()))
             fpm:  0.5
             mpm:  0.5
             dpm:  0.5
@@ -439,7 +433,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).mean()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).mean()))
             fpm:  0.5
             mpm:  0.5
             dpm:  0.5
@@ -468,7 +462,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).variance()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).variance()))
             fpm:  0.125
             mpm:  0.125
             dpm:  0.125
@@ -497,7 +491,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).stdev()))
             fpm:  0.353553390593274
             mpm:  0.353553390593273762200422181052424519642417968844237018294169934497683119615526759712596884
             dpm:  0.353553390593273762200422181052424519642417968844237018294169934497683119615526759712596884
@@ -526,7 +520,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).skewness()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -554,7 +548,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).kurtosis()))
             fpm:  1.5
             mpm:  1.5
             dpm:  1.5
@@ -582,7 +576,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).kurtosis_excess()))
             fpm:  -1.5
             mpm:  -1.5
             dpm:  -1.5
@@ -610,7 +604,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = -10.1; b = 20.1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).support_lower_endpoint()))
             fpm:  -10.1
             mpm:  -10.1
             dpm:  -10.1
@@ -638,7 +632,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = -10.1; b = 20.1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).support_upper_endpoint()))
             fpm:  20.1
             mpm:  20.1
             dpm:  20.1
@@ -666,7 +660,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = -10.1; b = 20.1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).range_lower_endpoint()))
             fpm:  -10.1
             mpm:  -10.1
             dpm:  -10.1
@@ -694,7 +688,7 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
         >>> from xlcalcnet import *
         >>> a = -10.1; b = 20.1; gui.setdps(90)
-        >>> for ctx in ctxlist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_arcsine(a, b).range_upper_endpoint()))
             fpm:  20.1
             mpm:  20.1
             dpm:  20.1
@@ -719,10 +713,9 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
     .. math:: C_X(t) =  \exp(i t (b+a)/2) \cdot J_0(t (b-a)/2).
 
-    |pic_dist_arcsine_c_x|
 
-    .. |pic_dist_arcsine_c_x| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_c_x.*
-
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_c_x.*
+        :width: 80 %
 
     An example with all supported contexts:
 
@@ -749,10 +742,9 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
 
     .. math:: M_X(t) =  C_X(-i t).
 
-    |pic_dist_arcsine_m_x|
 
-    .. |pic_dist_arcsine_m_x| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_m_x.*
-
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_m_x.*
+        :width: 80 %
 
     An example with all supported contexts:
 
@@ -780,10 +772,9 @@ See also Wikipedia :cite:p:`WikipediaDis10`, MathWorld :cite:p:`WolframDis10`, B
     .. math:: K_X(t) = \log \left( M_X(t) \right).
 
 
-    |pic_dist_arcsine_k_x|
 
-    .. |pic_dist_arcsine_k_x| image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_k_x.*
-
+    .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D01_Arcsine/fpm_dist_arcsine_k_x.*
+        :width: 80 %
 
     An example with all supported contexts:
 

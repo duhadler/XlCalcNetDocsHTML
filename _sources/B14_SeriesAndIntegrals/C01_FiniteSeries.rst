@@ -592,7 +592,7 @@ Roy's largest root distribution, pdf, cdf and sf
 
     Let `X`, `Y` denote two independent real Gaussian `p \times n_1` and `p \times n_2` matrices with `n_1, n_2 \geq p`, each constituted by zero mean independent, identically distributed columns with common covariance. Then Roy's largest root criterion, used in multivariate analysis of variance (MANOVA), is based on the statistic of the largest eigenvalue, `\Theta_1`, of `(X + Y)^{-1}Y`, where `X` and `Y` are independent central Wishart matrices. 
 
-    See also :cite:t:`Anderson2003`, :cite:t:`Muirhead1982`, :cite:t:`Butler2007`, :cite:t:`Chiani2012`, :cite:t:`Chiani2014`, and  :ref:`dist_roy() <rst_dist_roy_largest_root>`.
+    See also :cite:t:`Anderson2003`, :cite:t:`Muirhead1982`, :cite:t:`Butler2007`, :cite:t:`Chiani2012`, :cite:t:`Chiani2014`.
 
     See also Chen 2002 (Tables), Turgeon (2018), R Package rootWishart.
 

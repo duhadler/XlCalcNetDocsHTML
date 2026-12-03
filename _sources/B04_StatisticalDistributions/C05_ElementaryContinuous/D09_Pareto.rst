@@ -24,6 +24,10 @@ The following functions return pdf, cdf, qtf or boost class of the Pareto distri
 
 See also  Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`,  BoostMath :cite:p:`BoostDis21`, :cite:t:`Ehrhardt2018` (3.9.25).
 
+The Pareto distribution is a continuous probability distribution  with minimum (real) value `k > 0`, shape `a > 0`, and the support interval `(k, +\infty)`.
+See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, BoostMath :cite:p:`BoostDis21`, :cite:t:`CharfunDis21`.
+
+
 
 
 |cr|
@@ -97,11 +101,14 @@ See also  Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, 
 
 .. py:class:: ctx.dist_pareto(k, a)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_pareto`` class. An example:
 
-    The Pareto distribution is a continuous probability distribution  with minimum (real) value `k > 0`, shape `a > 0`, and the support interval `(k, +\infty)`.
-    See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, BoostMath :cite:p:`BoostDis21`, :cite:t:`CharfunDis21`.
+    .. code-block:: python
 
+        >>> from xlcalcnet import *
+        >>> dist_pareto = mpm.dist_pareto(k=1, a=2) # create a Pareto distribution with minimum value k=1 and shape parameter a=2
+        >>> dist_pareto.pdf(x=3) # evaluate the pdf at x=3
+            mpf('0.0001234098040806756')
 
 
 
@@ -228,25 +235,11 @@ See also  Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, 
 
 
 
-
 |cr|
 
 .. method:: dist_pareto.m_x(t)
 
-    Returns `M_X(t)`, the moment generating function of a random variable `X`, following an Pareto distribution:
-
-    .. math:: M_X(t) = a(-kt)^a \Gamma(-a, -kt), \quad \text{for } t<0.
-
-
-
-    .. code-block:: python
-
-        >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; t = 0.3; 
-        >>> print ("m_x: ", pareto(mu, sigma).c_x(t))
-        6.3563523462564525615615615614561356E+00
-
+    Returns ``NaN``, since the moment generating function does not exist.
 
 
 
@@ -254,19 +247,8 @@ See also  Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, 
 
 .. method:: dist_pareto.k_x(t, k = 0)
 
-    Returns `K_X(t)`, the cumulant generating function of a random variable `X`, following an Pareto distribution:
+    Returns ``NaN``, since the cumulant generating function does not exist.
 
-    .. math:: K_X(t) = K_X(t) = \log(M_X(t)), \quad \text{for } t<0.
-
-
-
-    .. code-block:: python
-
-        >>> from xlcalcnet import *
-        >>> mp.dps = 30
-        >>> mu = 0; sigma = 1; t = 0.3; k = 6;
-        >>> print ("c_x: ", pareto(mu, sigma).k_x(t, k))
-        6.3563523462564525615615615614561356E+00
 
 
 
@@ -277,9 +259,9 @@ See also  Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, 
 
 .. method:: dist_pareto.moments(k)
 
-    Returns the first `j` raw moments, `\mu_j, j = 1 \ldots k`, of a random variable `X`, following an Pareto distribution. The rth moments only exists for `n_2 > 2r`.
+    Returns the first `j` raw moments, `\mu_j, j = 1 \ldots k`, of a random variable `X`, following an Pareto distribution. The rth moments only exists for `a > r`.
 
-    .. math:: \mu'_{X}(r) = \frac{a k}{a - n} \quad \text{for } a>n.
+    .. math:: \mu'_{X}(r) = \frac{a k^r}{a - r} \quad \text{for } a>r.
 
 
     .. code-block:: python

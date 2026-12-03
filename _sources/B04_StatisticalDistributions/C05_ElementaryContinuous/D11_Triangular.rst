@@ -26,6 +26,10 @@ The following functions return the pdf, cdf, qtf or boost class of the triangula
 See also  Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`,  BoostMath :cite:p:`BoostDis23`, :cite:t:`Ehrhardt2018` (3.9.30).
 
 
+The triangular distribution is a continuous probability distribution  with finite `a<b`, mode `c, a \le c \le b`, and the support interval `[a, b]`.
+See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, BoostMath :cite:p:`BoostDis23`, :cite:t:`CharfunDis23`.
+
+
 
 |cr|
 
@@ -116,10 +120,14 @@ See also  Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, 
 
 .. py:class:: ctx.dist_triangular(lower, mode, upper)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_triangular`` class. An example:
 
-    The triangular distribution is a continuous probability distribution  with finite `a<b`, mode `c, a \le c \le b`, and the support interval `[a, b]`.
-    See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, BoostMath :cite:p:`BoostDis23`, :cite:t:`CharfunDis23`.
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> dist_triangular = mpm.dist_triangular(lower=0, mode=0.5, upper=1) # create a triangular distribution with lower=0, mode=0.5, and upper=1
+        >>> dist_triangular.pdf(x=0.6) # evaluate the pdf at x=0.6
+            mpf('0.0001234098040806756')
 
 
 

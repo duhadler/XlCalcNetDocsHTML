@@ -12,8 +12,6 @@
 
 
 
-|newpage|
-
 .. _rst_dist_levy: 
 
 !!!Boost: Lévy distribution

@@ -33,16 +33,4 @@ Closed form distributions, based on the incomplete gamma function
 
 	D07_Nakagami.rst
 
-	D08_Amoroso.rst
-
-	D09_LogChiSquared.rst
-
-	D10_Hypoexponential.rst
-
-	D11_Lindley.rst
-
-	D12_SkewExpPower.rst
-
-	D13_Stacy.rst
-
 

@@ -52,7 +52,7 @@ Sign test distribution (under `H_0`), pmf vector
 
     Returns the vector of all pmf values of the Sign test distribution under `H_0`. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. 
 
-    See also Wikipedia :cite:p:`WikipediaDis26`, :cite:t:`vandeWiel2000`, :cite:t:`Bennett1972` and :cite:t:`Zimmermann1985a`, and  :ref:`dist_wilcoxon() <rst_dist_wilcoxon_continuous>`.
+    See also Wikipedia :cite:p:`WikipediaDis26`, :cite:t:`vandeWiel2000`, :cite:t:`Bennett1972` and :cite:t:`Zimmermann1985a`.
 
     Returns `\text{pmf}_X(x)`, the probability mass function (pmf) of a random variable `X`, following a Wilcoxon signed rank T distribution. The null distribution can be calculated as follows: Let `p_N(w)` denote the probability `\text{Pr}[W_N=w]` in a sample of size `N`. Then the following recurrence relation holds (see :cite:t:`Zimmermann1985a`) :
 
@@ -70,7 +70,7 @@ Wilcoxon `T` distribution (under `H_0`), pmf vector
 
     Returns the vector of all pmf values of the Wilcoxon distribution under `H_0`. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. 
 
-    See also Wikipedia :cite:p:`WikipediaDis26`, :cite:t:`Fellingham1964`, :cite:t:`vandeWiel2000`, :cite:t:`Bennett1972` and :cite:t:`Zimmermann1985a`, and  :ref:`dist_wilcoxon() <rst_dist_wilcoxon_continuous>`.
+    See also Wikipedia :cite:p:`WikipediaDis26`, :cite:t:`Fellingham1964`, :cite:t:`vandeWiel2000`, :cite:t:`Bennett1972` and :cite:t:`Zimmermann1985a`.
 
     Returns `\text{pmf}_X(x)`, the probability mass function (pmf) of a random variable `X`, following a Wilcoxon signed rank T distribution. The null distribution can be calculated as follows: Let `p_N(w)` denote the probability `\text{Pr}[W_N=w]` in a sample of size `N`. Then the following recurrence relation holds (see :cite:t:`Zimmermann1985a`) :
 
@@ -87,7 +87,7 @@ Wilcoxon `T` distribution (under Bennett alternatives), pmf vector
 
     Returns the vector of all pmf values of the Wilcoxon `T` distribution under Bennett alternatives. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. 
 
-    See also Wikipedia :cite:p:`WikipediaDis26`, :cite:t:`Fellingham1964`,  :cite:t:`vandeWiel2000`, :cite:t:`Bennett1972` and :cite:t:`Zimmermann1985a`, and  :ref:`dist_wilcoxon() <rst_dist_wilcoxon_continuous>`.
+    See also Wikipedia :cite:p:`WikipediaDis26`, :cite:t:`Fellingham1964`,  :cite:t:`vandeWiel2000`, :cite:t:`Bennett1972` and :cite:t:`Zimmermann1985a`, and.
 
     Returns `\text{pmf}_X(x)`, the probability mass function (pmf) of a random variable `X`, following a Wilcoxon signed rank T distribution. The null distribution can be calculated as follows: Let `p_N(w)` denote the probability `\text{Pr}[W_N=w]` in a sample of size `N`. Then the following recurrence relation holds (see :cite:t:`Zimmermann1985a`) :
 
@@ -105,7 +105,7 @@ Kendall `S` (or \tau) distribution (under `H_0`), pmf vector
 
     where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
 
-    Returns the vector of all pmf values of the Kendall  `S` (or \tau)  distribution under `H_0`. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. See also Wikipedia :cite:p:`WikipediaDis27`, :cite:t:`Noether1967`,  :cite:t:`vandeWiel2000`, and :ref:`dist_kendall() <rst_dist_kendall_continuous>`.
+    Returns the vector of all pmf values of the Kendall  `S` (or \tau)  distribution under `H_0`. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. See also Wikipedia :cite:p:`WikipediaDis27`, :cite:t:`Noether1967`,  :cite:t:`vandeWiel2000`.
 
     Returns `\text{pmf}_X(x)`, the probability mass function (pmf) of a random variable `X`, following a Kendall tau distribution.
 
@@ -128,7 +128,7 @@ Mann-Whitney `U` distribution (under `H_0`), pmf vector
 
     Returns the vector of all pmf values of the Mann-Whitney `U` distribution under `H_0`. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. 
 
-    See also Wikipedia :cite:p:`WikipediaDis28`, :cite:t:`Murakami2009`, :cite:t:`Robillard1972`, :cite:t:`vandeWiel2000` and :cite:t:`Zimmermann1985b`, and  :ref:`dist_mann_whitney() <rst_dist_mann_whitney_continuous>`.
+    See also Wikipedia :cite:p:`WikipediaDis28`, :cite:t:`Murakami2009`, :cite:t:`Robillard1972`, :cite:t:`vandeWiel2000` and :cite:t:`Zimmermann1985b`.
 
 
     Returns `\text{pmf}_X(x)`, the probability mass function (pmf) of a random variable `X`, following a Mann-Whitney U distribution. The null distribution of the MW test can be calculated as follows: Let `p_{n,m}(u)` denote the probability that `U=u` in samples of size `n` and `m`. Then (see :cite:t:`Zimmermann1985b`)
@@ -148,7 +148,7 @@ Jonckheere-Terpsta `S` distribution (under `H_0`), pmf vector
     Returns the vector of all pmf values of the Jonckheere-Terpsta `S` distribution under `H_0`. The vector is returned as a nested list of Decimals or as a mp.matrix or as a iv.matrix. 
 
 
-    See also Wikipedia :cite:p:`WikipediaDis29`, :cite:t:`Murakami2009`, :cite:t:`Robillard1972`,  :cite:t:`vandeWiel2000`, and :cite:t:`Skillings1980` and  :ref:`dist_jterpsta() <rst_dist_jterpsta_continuous>`.
+    See also Wikipedia :cite:p:`WikipediaDis29`, :cite:t:`Murakami2009`, :cite:t:`Robillard1972`,  :cite:t:`vandeWiel2000`, and :cite:t:`Skillings1980`.
 
 
     Returns `\text{pmf}_X(x)`, the probability mass function (pmf) of a random variable `X`, following a Jonckheere-Terpsta S distribution. Let `p(n_1,\ldots,n_k; t) = \text{Pr}[J_N=t]`. If `J_N` is based on `k` independent samples of sizes `n_1,\ldots,n_k`,  then (Skillings 1980):

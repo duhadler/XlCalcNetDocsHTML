@@ -25,6 +25,9 @@ Returns the pdf, cdf, qtf or boost class of a random variable `X`, following a u
 See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`,  BoostMath :cite:p:`BoostDis24`, :cite:t:`RDis24`, :cite:t:`Ehrhardt2018` (3.9.31).
 
 
+The uniform distribution is a continuous probability distribution  on the support interval `[a, b]` with finite `a < b`.
+See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, BoostMath :cite:p:`BoostDis24`, :cite:t:`CharfunDis24`, R (Statistical System) :cite:p:`RDis24`.
+
 
 
 |cr|
@@ -97,10 +100,14 @@ See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, 
 
 .. py:class:: ctx.dist_uniform(lower, upper)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_uniform`` class. An example:
 
-    The uniform distribution is a continuous probability distribution  on the support interval `[a, b]` with finite `a < b`.
-    See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, BoostMath :cite:p:`BoostDis24`, :cite:t:`CharfunDis24`, R (Statistical System) :cite:p:`RDis24`.
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> dist_uniform = mpm.dist_uniform(lower=0, upper=1) # create a uniform distribution on [0, 1]
+        >>> dist_uniform.pdf(x=0.5) # evaluate the pdf at x=0.5
+            mpf('1.0')
 
 
 
@@ -201,11 +208,11 @@ See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, 
 
     .. code-block:: python
 
-    >>> from xlcalcnet import *
-    >>> mp.dps = 30
-    >>> mu = 0; sigma = 1; q = 0.3; 
-    >>> print ("isf: ", uniform(mu, sigma).isf(q))
-    6.3563523462564525615615615614561356E+00
+        >>> from xlcalcnet import *
+        >>> mp.dps = 30
+        >>> mu = 0; sigma = 1; q = 0.3; 
+        >>> print ("isf: ", uniform(mu, sigma).isf(q))
+        6.3563523462564525615615615614561356E+00
 
 
 
@@ -216,17 +223,17 @@ See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, 
 
     Returns `C_X(t)`, the characteristic function of a random variable `X`, following a uniform distribution:
 
-    .. math:: C_X(t) =  \frac{e^{itb} - e^{ita}}{it(b-a)}, \quad \text{for } t\ne 0, 0  \text{ otherwise}.
+    .. math:: C_X(t) =  \frac{e^{itb} - e^{ita}}{it(b-a)}, \quad \text{for } t\ne 0, 1  \text{ otherwise}.
 
 
 
     .. code-block:: python
 
-    >>> from xlcalcnet import *
-    >>> mp.dps = 30
-    >>> mu = 0; sigma = 1; t = 0.3; 
-    >>> print ("c_x: ", uniform(mu, sigma).c_x(t))
-    6.3563523462564525615615615614561356E+00
+        >>> from xlcalcnet import *
+        >>> mp.dps = 30
+        >>> mu = 0; sigma = 1; t = 0.3; 
+        >>> print ("c_x: ", uniform(mu, sigma).c_x(t))
+        6.3563523462564525615615615614561356E+00
 
 
 
@@ -243,11 +250,11 @@ See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, 
 
     .. code-block:: python
 
-    >>> from xlcalcnet import *
-    >>> mp.dps = 30
-    >>> mu = 0; sigma = 1; t = 0.3; 
-    >>> print ("m_x: ", uniform(mu, sigma).c_x(t))
-    6.3563523462564525615615615614561356E+00
+        >>> from xlcalcnet import *
+        >>> mp.dps = 30
+        >>> mu = 0; sigma = 1; t = 0.3; 
+        >>> print ("m_x: ", uniform(mu, sigma).c_x(t))
+        6.3563523462564525615615615614561356E+00
 
 
 
@@ -258,7 +265,7 @@ See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, 
 
     Returns `K_X(t)`, the cumulant generating function of a random variable `X`, following a uniform distribution:
 
-    .. math:: K_X(t) = K_X(t) =  \log(M_X(t)).
+    .. math:: K_X(t) = \log(M_X(t)).
 
 
 
@@ -284,7 +291,7 @@ See also  Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, 
 
     Returns the first `j` raw moments, `\mu_j, j = 1 \ldots k`, of a random variable `X`, following a uniform distribution. 
 
-    .. math:: \mu'_{X}(n) = \frac{1}{n+1} \sum_{k=0}^{n} a^k b^{n-k}.
+    .. math:: \mu'_{X}(n) = \frac{b^{n+1} - a^{n+1}}{(n+1)(b-a)}.
 
 
     .. code-block:: python

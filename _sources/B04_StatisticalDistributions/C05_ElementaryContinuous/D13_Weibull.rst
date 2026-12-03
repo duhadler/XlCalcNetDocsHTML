@@ -20,9 +20,12 @@ Boost: Weibull (Minimum-Type-III) distribution
 -------------------------------------------------------------------------------
 
 
-The following functions return the pdf, cdf, qtf or boost class of the Weibull distribution with shape `a > 0`, scale `b > 0`, and the support interval `(0, +\infty)`.
+The following functions return the pdf, cdf, qtf or boost class of the Weibull distribution with shape `a = k > 0`, scale `b = \lambda> 0`, and the support interval `(0, +\infty)`.
 
 See also  Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`,  BoostMath :cite:p:`BoostDis25`, :cite:t:`Ehrhardt2018` (3.9.33).
+
+The Weibull distribution is a continuous probability distribution  with shape `a > 0`, scale `b > 0`, and the support interval `(0, +\infty)`.
+See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, BoostMath :cite:p:`BoostDis25`, :cite:t:`CharfunDis25`, R (Statistical System) :cite:p:`RDis25`.
 
 
 
@@ -34,7 +37,7 @@ See also  Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, 
 
     Returns `\text{pdf}(x)`, the value of the probability density function (:ref:`Pdf <Dist_Pdf>`) of the Weibull distribution:
 
-    .. math:: \text{pdf}(x) = \frac{a}{x} \left(- \frac{x}{b}\right)^a \exp(-(x/b)^a).
+    .. math:: \text{pdf}(x) = \frac{a}{b} \left(- \frac{x}{b}\right)^a \exp(-(x/b)^a).
 
     The following example shows both forms of the syntax: 
 
@@ -96,11 +99,15 @@ See also  Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, 
 
 .. py:class:: ctx.dist_weibull(a, b)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_weibull`` class. An example:
 
+    .. code-block:: python
 
-    The Weibull distribution is a continuous probability distribution  with shape `a > 0`, scale `b > 0`, and the support interval `(0, +\infty)`.
-    See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, BoostMath :cite:p:`BoostDis25`, :cite:t:`CharfunDis25`, R (Statistical System) :cite:p:`RDis25`.
+        >>> from xlcalcnet import *
+        >>> dist_weibull = mpm.dist_weibull(a=2, b=3) # create a Weibull distribution with a=2 and b=3
+        >>> dist_weibull.pdf(x=4) # evaluate the pdf at x=4
+            mpf('0.0001234098040806756')
+
 
 
 
@@ -281,7 +288,7 @@ See also  Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, 
     Returns the first `j` raw moments, `\mu_j, j = 1 \ldots k`, of a random variable `X`, 
     following a Weibull distribution. 
 
-    .. math:: \mu'_{X}(r) = \sum_{j=0}^{r} \binom{r}{j} \Gamma \left( \frac{r-j}{k} +1 \right) \lambda^{r-j}.
+    .. math:: \mu'_{X}(r) = b^r \Gamma \left( 1 + \frac{r}{a} \right).
 
 
     .. code-block:: python

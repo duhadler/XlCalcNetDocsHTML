@@ -81,24 +81,11 @@ The source code for the C\# tests in Visual Studio  can be found online in the `
     C09_Noncentral/index.rst
 
 
-    C10_MCP/index.rst
+
+    C10_MiscContinuous/index.rst
 
 
-    C11_Multivariate/index.rst
-
-
-
-    C12_MiscContinuous/index.rst
-
-
-    C13_ElementaryDiscrete/index.rst
-
-
-    C14_LattticeRank/index.rst
-
-
-    C15_NonLatticeRank/index.rst
-
+    C11_ElementaryDiscrete/index.rst
 
 
 

@@ -24,6 +24,15 @@ The following functions return pdf, cdf, qtf or boost class of the hyperexponent
 See also  Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`,  BoostMath :cite:p:`BoostDis44`.
 
 
+The hyperexponential distribution is a continuous probability mixture distribution with weights `w_j > 0`, 
+rate parameters `\lambda_j > 0`, `j=1 \ldots k`, and the support interval `(0, +\infty)`. 
+The weights are interpreted as relative weights, to ensure that `\sum_{j=1}^{k} w_j = 1`.
+
+It is called the hyperexponential distribution as it has a coefficient of variation greater than one, compared to the hypoexponential distribution which has coefficient of variation less than one and the exponential distribution which has coefficient of variation of one. 
+
+See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, BoostMath :cite:p:`BoostDis44`.
+
+
 
 |cr|
 
@@ -95,15 +104,14 @@ See also  Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, 
 
 .. py:class:: ctx.dist_hyperexponential(wj, lambdaj)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_hyperexponential`` class. An example:
 
-    The hyperexponential distribution is a continuous probability mixture distribution with weights `w_j > 0`, 
-    rate parameters `\lambda_j > 0`, `j=1 \ldots k`, and the support interval `(0, +\infty)`. 
-    The weights are interpreted as relative weights, to ensure that `\sum_{j=1}^{k} w_j = 1`.
+    .. code-block:: python
 
-    It is called the hyperexponential distribution as it has a coefficient of variation greater than one, compared to the hypoexponential distribution which has coefficient of variation less than one and the exponential distribution which has coefficient of variation of one. 
-
-    See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, BoostMath :cite:p:`BoostDis44`.
+        >>> from xlcalcnet import *
+        >>> dist_hyperexponential = mpm.dist_hyperexponential(wj=[0.5, 0.5], lambdaj=[1, 2]) # create a hyperexponential distribution
+        >>> dist_hyperexponential.pdf(x=3) # evaluate the pdf at x=3
+            mpf('0.0001234098040806756')
 
 
 

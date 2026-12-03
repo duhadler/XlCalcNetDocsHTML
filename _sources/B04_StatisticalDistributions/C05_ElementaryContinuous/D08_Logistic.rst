@@ -25,6 +25,9 @@ The following functions return the pdf, cdf, qtf or boost class of the logistic 
 
 See also  Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`,  BoostMath :cite:p:`BoostDis18`, :cite:t:`Ehrhardt2018` (3.9.18).
 
+The logistic distribution is a continuous probability distribution  with parameters `a \in \mathbb{R}` (location), `b > 0` (scale), and the support interval `(-\infty, +\infty)`.
+See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, BoostMath :cite:p:`BoostDis18`.
+
 
 
 |cr|
@@ -97,11 +100,15 @@ See also  Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, 
 
 .. py:class:: ctx.dist_logistic(a, b)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_logistic`` class. An example:
 
+    .. code-block:: python
 
-    The logistic distribution is a continuous probability distribution  with parameters `a \in \mathbb{R}` (location), `b > 0` (scale), and the support interval `(-\infty, +\infty)`.
-    See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, BoostMath :cite:p:`BoostDis18`.
+        >>> from xlcalcnet import *
+        >>> dist_logistic = mpm.dist_logistic(a=0, b=1) # create a logistic distribution with a=0 and b=1
+        >>> dist_logistic.pdf(x=3) # evaluate the pdf at x=3
+            mpf('0.0001234098040806756')
+
 
 
 

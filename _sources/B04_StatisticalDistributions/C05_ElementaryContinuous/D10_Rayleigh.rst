@@ -24,6 +24,9 @@ The following functions return the pdf, cdf, qtf or boost class of the Rayleigh 
 
 See also  Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`,  BoostMath :cite:p:`BoostDis22`, :cite:t:`Ehrhardt2018` (3.9.27).
 
+The Rayleigh distribution is a continuous probability distribution  with scale `b > 0` and the support interval `(0, +\infty)`.
+See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, BoostMath :cite:p:`BoostDis22`, :cite:t:`CharfunDis22`.
+
 
 
 |cr|
@@ -96,10 +99,14 @@ See also  Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, 
 
 .. py:class:: ctx.dist_rayleigh(b)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_rayleigh`` class. An example:
 
-    The Rayleigh distribution is a continuous probability distribution  with scale `b > 0` and the support interval `(0, +\infty)`.
-    See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, BoostMath :cite:p:`BoostDis22`, :cite:t:`CharfunDis22`.
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> dist_rayleigh = mpm.dist_rayleigh(b=1) # create a Rayleigh distribution with scale parameter b=1
+        >>> dist_rayleigh.pdf(x=0.5) # evaluate the pdf at x=0.5
+            mpf('0.886226925452758')
 
 
 
@@ -234,8 +241,7 @@ See also  Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, 
 
     Returns `M_X(t)`, the moment generating function of a random variable `X`, following an Rayleigh distribution:
 
-    .. math:: M_X(t) = 1 + b t e^{b^2 t^2 /2} \sqrt{\frac{\pi}{2}} \left(\text{erf} \left( \frac{bt}{\sqrt{2}} \right) +1  \right).
-
+    .. math:: M_X(t) = 1 + b t e^{b^2 t^2 /2} \sqrt{\frac{\pi}{2}} \left(\text{erfi} \left( \frac{bt}{\sqrt{2}} \right) -i  \right).
 
 
     .. code-block:: python
@@ -243,7 +249,7 @@ See also  Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, 
         >>> from xlcalcnet import *
         >>> mp.dps = 30
         >>> mu = 0; sigma = 1; t = 0.3; 
-        >>> print ("m_x: ", rayleigh(mu, sigma).c_x(t))
+        >>> print ("m_x: ", rayleigh(mu, sigma).m_x(t))
         6.3563523462564525615615615614561356E+00
 
 
@@ -264,7 +270,7 @@ See also  Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, 
         >>> from xlcalcnet import *
         >>> mp.dps = 30
         >>> mu = 0; sigma = 1; t = 0.3; k = 6;
-        >>> print ("c_x: ", rayleigh(mu, sigma).k_x(t, k))
+        >>> print ("c_x: ", pareto(mu, sigma).k_x(t, k))
         6.3563523462564525615615615614561356E+00
 
 

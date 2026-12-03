@@ -49,22 +49,4 @@ Closed form distributions, based on elementary functions
 
     D13_Weibull.rst
 
-    D14_Dagum.rst
-
-    D15_Fisk.rst
-
-    D16_Frechet.rst
-
-    D17_GEV.rst
-
-    D18_GeneralizedPareto.rst
-
-    D19_GompertzMakeham.rst
-
-    D20_Lomax.rst
-
-    D21_ShiftedGompertz.rst
-
-    D22_SinghMaddala.rst
-
 

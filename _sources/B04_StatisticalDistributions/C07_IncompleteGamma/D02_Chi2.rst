@@ -132,9 +132,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
 
 
-    |pic_dist_chi_squared_pdf|
-
-    .. |pic_dist_chi_squared_pdf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_pdf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_pdf.*
         :width: 80 %
 
 
@@ -171,9 +169,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
 
-    |pic_dist_chi_squared_cdf|
-
-    .. |pic_dist_chi_squared_cdf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_cdf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_cdf.*
         :width: 80 %
 
 
@@ -209,9 +205,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: \text{sf}_X(x)  =  1-F_{\chi^2}\left(x, n\right) = Q(n/2, x/2).
 
 
-    |pic_dist_chi_squared_sf|
-
-    .. |pic_dist_chi_squared_sf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_sf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_sf.*
         :width: 80 %
 
 
@@ -246,9 +240,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
-    |pic_dist_chi_squared_hf|
-
-    .. |pic_dist_chi_squared_hf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_hf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_hf.*
         :width: 80 %
 
 
@@ -281,9 +273,8 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
-    |pic_dist_chi_squared_chf|
 
-    .. |pic_dist_chi_squared_chf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_chf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_chf.*
         :width: 80 %
 
 
@@ -322,9 +313,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
 
-    |pic_dist_chi_squared_qtf|
-
-    .. |pic_dist_chi_squared_qtf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_qtf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_qtf.*
         :width: 80 %
 
 
@@ -358,9 +347,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     .. math:: \text{isf}_X(q) = 2 Q^{-1}(n/2, q).
 
-    |pic_dist_chi_squared_isf|
-
-    .. |pic_dist_chi_squared_isf| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_isf.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_isf.*
         :width: 80 %
 
 
@@ -629,7 +616,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     Returns the lower endpoint of the support of a random variable `X`, following a chi-squared distribution:
 
-    .. math:: \text{SupportLowerEndpoint}_X = a
+    .. math:: \text{SupportLowerEndpoint}_X = 0
 
 
 
@@ -659,7 +646,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     Returns the upper endpoint of the support of a random variable `X`, following a chi-squared distribution:
 
-    .. math:: \text{SupportUpperEndpoint}_X = b
+    .. math:: \text{SupportUpperEndpoint}_X = \text{ctx.maxvalue()}
 
 
     An example with all supported contexts:
@@ -667,19 +654,19 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> nu = 10; gui.setdps(90)
+        >>> nu = 10; gui.setdps(60)
         >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
-            mpm:  2.09857871646738769240435811688383907063809796547335262778664622571024044777576820818355304e+323228496
+            mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
-            gpm:  2.09857871646738769240435811688383907063809796547335262778664622571024044777576820818355304e+323228496
-            apm: [2.09857871646738769240435811688383907063809796547335262778664622571024044777576820818355304e+323228496 +/- 4.76e+323228405]
+            gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496
+            apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]
           sreal:  3.402823E+38
           dreal:  1.79769313486232E+308
           ereal:  1.189731495357231765e+4932
           qreal:  1.18973149535723176508575932662801e+4932
           oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913
-          mreal:  1.04928935823369384620217905844191953531904898273667631389332311285512022388788410409177652E+323228496
+          mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496
 
 
 |cr|
@@ -688,7 +675,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     Returns the lower endpoint of the range of a random variable `X`, following a chi-squared distribution:
 
-    .. math:: \text{RangeLowerEndpoint}_X = a
+    .. math:: \text{RangeLowerEndpoint}_X = 0
 
 
     An example with all supported contexts:
@@ -696,7 +683,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> nu = 10; gui.setdps(90)
+        >>> nu = 10; gui.setdps(60)
         >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_lower_endpoint()))
             fpm:  0
             mpm:  0.0
@@ -717,7 +704,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     Returns the upper endpoint of the range of a random variable `X`, following a chi-squared distribution:
 
-    .. math:: \text{RangeUpperEndpoint}_X = b
+    .. math:: \text{RangeUpperEndpoint}_X =  +\infty
 
 
     An example with all supported contexts:
@@ -725,7 +712,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. code-block:: pycon
 
         >>> from xlcalcnet import *
-        >>> nu = 10; gui.setdps(90)
+        >>> nu = 10; gui.setdps(60)
         >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
@@ -755,11 +742,8 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: C_X(t) = (1-2it)^{-n/2}.
 
 
-
-    |pic_dist_chi_squared_c_x|
-
-    .. |pic_dist_chi_squared_c_x| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_c_x.*
-
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_c_x.*
+        :width: 80 %
 
 
     An example with all supported contexts:
@@ -788,10 +772,8 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: M_X(t) = (1-2t)^{-n/2}, \quad t \in \left(-\infty, \tfrac{1}{2}\right).
 
 
-    |pic_dist_chi_squared_m_x|
-
-    .. |pic_dist_chi_squared_m_x| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_m_x.*
-
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_m_x.*
+        :width: 80 %
 
     An example with all supported contexts:
 
@@ -811,7 +793,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
 |newpage|
 
-.. method:: dist_chi2.k_x(t, k = 0)
+.. method:: dist_chi2.k_x(t)
 
     Returns `K_X(t)`, the cumulant generating function, and its `j^{\text{th}}` derivatives, `K_X^{(j)}(t), j = 1 \ldots k`, of a random variable `X`, following a chi-squared distribution:
 
@@ -820,9 +802,8 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: K_X^{(j)}(t) = \frac{2^{j-1}(j-1)!}{(1-2t)^j} n .
 
 
-    |pic_dist_chi_squared_k_x|
-
-    .. |pic_dist_chi_squared_k_x| image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_k_x.*
+    .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_k_x.*
+        :width: 80 %
 
 
     An example with all supported contexts:

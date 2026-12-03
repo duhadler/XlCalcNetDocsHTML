@@ -25,6 +25,9 @@ The following functions return the pdf, cdf, qtf or boost class of the Laplace d
 See also  Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`,  BoostMath :cite:p:`BoostDis17`, :cite:t:`Ehrhardt2018` (3.9.15).
 
 
+The Laplace distribution is a continuous probability distribution  with parameters `a \in \mathbb{R}` (location), `b > 0` (scale), and the support interval `(-\infty, +\infty)`.
+See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, BoostMath :cite:p:`BoostDis17`, :cite:t:`CharfunDis17`.
+
 
 
 |cr|
@@ -105,10 +108,14 @@ See also  Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, 
 
 .. py:class:: ctx.dist_laplace(a, b)
 
-    where ``ctx`` is ``fpm``, ``mpm``, ``ipm``, ``dec``, ``gmp`` or ``apm``.
+    Returns an instance of the ``dist_laplace`` class. An example:
 
-    The Laplace distribution is a continuous probability distribution  with parameters `a \in \mathbb{R}` (location), `b > 0` (scale), and the support interval `(-\infty, +\infty)`.
-    See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, BoostMath :cite:p:`BoostDis17`, :cite:t:`CharfunDis17`.
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> dist_laplace = mpm.dist_laplace(a=0, b=1) # create a laplace distribution with a=0 and b=1
+        >>> dist_laplace.pdf(x=3) # evaluate the pdf at x=3
+            mpf('0.0001234098040806756')
 
 
 

@@ -24,7 +24,7 @@ Calculating the characteristic function from the pdf (continuous distribution)
 -------------------------------------------------------------------------------
 
 
-.. method:: ctx.cf_from pdf(x, cf)
+.. method:: ctx.cf_from_pdf(x, cf)
 
     where ``ctx`` is ``dec``, ``mpm``, or ``gmp``.
 
@@ -41,7 +41,7 @@ Calculating the characteristic function from the pdf (continuous distribution)
 Calculating the characteristic function from the pmf (lattice distribution)
 -------------------------------------------------------------------------------
 
-.. method:: ctx.cf_from pmf(x, cf)
+.. method:: ctx.cf_from_pmf(x, cf)
 
     where ``ctx`` is ``dec``, ``mpm``, or ``gmp``.
 
@@ -57,7 +57,7 @@ Calculating the characteristic function from the pmf (lattice distribution)
 Calculating the characteristic function from the quantile function
 -------------------------------------------------------------------------------
 
-.. method:: ctx.cf_from qtf(x, cf)
+.. method:: ctx.cf_from_qtf(x, cf)
 
     where ``ctx`` is ``dec``, ``mpm``, or ``gmp``.
 
