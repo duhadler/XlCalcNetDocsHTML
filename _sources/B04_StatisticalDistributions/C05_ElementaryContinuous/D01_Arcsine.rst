@@ -15,7 +15,7 @@
 
 .. _rst_dist_arcsine: 
 
-Boost: Arcsine Distribution 
+Arcsine Distribution 
 -------------------------------------------------------------------------------
 
 The arcsine distribution is a continuous probability distribution with endpoints `a \in \mathbb{R}` and `b \in \mathbb{R}`, `a<b`, and the support interval `(a, b)`.

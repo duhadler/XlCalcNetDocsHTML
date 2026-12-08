@@ -16,7 +16,7 @@
 
 .. _rst_dist_kumaraswamy: 
 
-Boost: Kumaraswamy distribution
+Kumaraswamy distribution
 -------------------------------------------------------------------------------
 
 The Kumaraswamy distribution is a continuous probability distribution with shape parameters `a > 0`, `b > 0`, and the support interval `(0, 1)`.
@@ -427,9 +427,9 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
     Returns the mean of a random variable `X`, following an Kumaraswamy distribution:
 
-    .. math:: \text{mean}_X = \mu_1
+    .. math:: \text{mean}_X = \mu'_1
 
-    where `\mu_1` is the first raw moment of the distribution (see below).
+    where `\mu'_1` is the first raw moment of the distribution (see below).
 
     An example with all supported contexts:
 
@@ -458,9 +458,9 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
     Returns the variance of a random variable `X`, following an Kumaraswamy distribution:
 
-    .. math:: \text{variance}_X = \mu_2 - (\mu_1)^2
+    .. math:: \text{variance}_X = \mu'_2 - (\mu'_1)^2
 
-    where `\mu_1` and `\mu_2` are the first and second raw moments of the distribution (see below).
+    where `\mu'_1` and `\mu'_2` are the first and second raw moments of the distribution (see below).
 
     An example with all supported contexts:
 
@@ -518,9 +518,9 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
     Returns the skewness of a random variable `X`, following an Kumaraswamy distribution:
 
-    .. math:: \text{skewness}_X = \frac{\mu_3 - 3\mu_1\mu_2 + 2\mu_1^3}{\sigma^3}
+    .. math:: \text{skewness}_X = \frac{\mu'_3 - 3\mu'_1\mu'_2 + 2{\mu'_1}^3}{\sigma_X^3}
 
-    where `\mu_1`, `\mu_2`, and `\mu_3` are the first, second, and third raw moments of the distribution (see below).
+    where `\mu'_1`, `\mu'_2`, and `\mu'_3` are the first, second, and third raw moments of the distribution (see below).
     
     An example with all supported contexts:
 
@@ -548,9 +548,9 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
     Returns the kurtosis of a random variable `X`, following an Kumaraswamy distribution:
 
-    .. math:: \text{kurtosis}_X = \frac{\mu_4 - 4\mu_1\mu_3 + 6\mu_1^2\mu_2 - 3\mu_1^4}{\sigma^4}
+    .. math:: \text{kurtosis}_X = \frac{\mu'_4 - 4\mu'_1\mu'_3 + 6{\mu'_1}^2\mu'_2 - 3{\mu'_1}^4}{\sigma_X^4}
 
-    where `\mu_1`, `\mu_2`, `\mu_3`, and `\mu_4` are the first, second, third, and fourth raw moments of the distribution (see below).
+    where `\mu'_1`, `\mu'_2`, `\mu'_3`, and `\mu'_4` are the first, second, third, and fourth raw moments of the distribution (see below).
 
     An example with all supported contexts:
 

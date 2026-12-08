@@ -16,7 +16,7 @@
 
 .. _rst_dist_exponential: 
 
-Boost: Exponential distribution 
+Exponential distribution 
 -------------------------------------------------------------------------------
 
 

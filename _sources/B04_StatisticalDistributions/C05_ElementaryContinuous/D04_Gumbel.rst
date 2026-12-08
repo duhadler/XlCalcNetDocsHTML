@@ -16,7 +16,7 @@
 
 .. _rst_dist_gumbel: 
 
-Boost: Gumbel (Generalized Extreme Value distribution Type-I) distribution
+Gumbel (Generalized Extreme Value distribution Type-I) distribution
 -------------------------------------------------------------------------------
 
 
@@ -167,7 +167,6 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_cdf.*
         :width: 80 %
-
 
 
     An example with all supported contexts:
@@ -760,7 +759,6 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     Returns `M_X(t)`, the moment generating function of a random variable `X`, following an Gumbel distribution:
 
     .. math:: M_X(t) =  \Gamma(1 - b t) e^{a t}.
-
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/fpm_dist_gumbel_m_x.*

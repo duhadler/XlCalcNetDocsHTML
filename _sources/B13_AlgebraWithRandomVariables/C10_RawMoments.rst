@@ -85,7 +85,9 @@ Calculating the raw moments from the central moments
 
     Calculates the raw moments `\mu_r'` from the central moments `\mu_r` (see :cite:t:`Lee1992`, :cite:t:`Rinne2008`, p. 36): 
 
-    .. math:: \mu_r' = \sum_{j=0}^r \binom{r}{j} \mu_{r-j} (\mu'_1)^{r}
+    .. math:: \mu_r' = \sum_{j=0}^r \binom{r}{j} \mu_{j} (\mu'_1)^{r-j},
+
+    where \mu_0 = 1, \mu_1 = 0, and `\mu'_1` is the mean of the distribution.
 
     .. code-block:: pycon
 

@@ -16,7 +16,7 @@
 
 .. _rst_dist_cauchy: 
 
-Boost: Cauchy distribution 
+Cauchy distribution 
 -------------------------------------------------------------------------------
 
 

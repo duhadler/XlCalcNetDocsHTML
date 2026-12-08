@@ -13,7 +13,7 @@
 
 
 
-|newpage|
+
 
 Root, exponential, logarithmic and power functions
 ===============================================================================
