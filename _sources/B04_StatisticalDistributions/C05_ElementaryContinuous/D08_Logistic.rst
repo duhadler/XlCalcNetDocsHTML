@@ -24,6 +24,8 @@ The logistic distribution is a continuous probability distribution  with paramet
 
 See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, BoostMath :cite:p:`BoostDis18`, :cite:t:`Ehrhardt2018` (3.9.18).
 
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.cs>`__. 
+
 
 
 
@@ -129,6 +131,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{pdf}_X(x) = \frac{1}{b} \frac{\exp \left(-\frac{x-a}{b}\right)}{\left(1+\exp \left(-\frac{x-a}{b}\right)\right)^2}.
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [-1, 1.5, 5], b = [2, 3, 4],  xlim = [-15.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_pdf.*
         :width: 80 %
 
@@ -139,7 +151,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).pdf(x)))
             fpm:  0.228784240456657
             mpm:  0.22878424045665730078434039535544166693674599545543819731356120264591535594448141
             dpm:  0.22878424045665730078434039535544166693674599545543819731356120264591535594448140
@@ -164,6 +176,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{cdf}_X(x) = \frac{1}{1+\exp \left(-\frac{x-a}{b}\right)}.
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [-1, 1.5, 5], b = [2, 3, 4],  xlim = [-15.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_cdf.*
         :width: 80 %
 
@@ -175,7 +197,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).cdf(x)))
             fpm:  0.645656306225795
             mpm:  0.6456563062257954529091106364118829640767984024588060872071562097990958292039168
             dpm:  0.64565630622579545290911063641188296407679840245880608720715620979909582920391679
@@ -201,6 +223,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{sf}_X(x) = \frac{1}{1+\exp \left(\frac{x-a}{b}\right)}.
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [-1, 1.5, 5], b = [2, 3, 4],  xlim = [-15.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_sf.*
         :width: 80 %
 
@@ -209,7 +241,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).sf(x)))
             fpm:  0.354343693774205
             mpm:  0.3543436937742045470908893635881170359232015975411939127928437902009041707960832
             dpm:  0.35434369377420454709088936358811703592320159754119391279284379020090417079608321
@@ -235,6 +267,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [-1, 1.5, 5], b = [2, 3, 4],  xlim = [-15.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_hf.*
         :width: 80 %
 
@@ -245,7 +287,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).hf(x)))
             fpm:  0.645656306225795
             mpm:  0.6456563062257954529091106364118829640767984024588060872071562097990958292039168
             dpm:  0.64565630622579545290911063641188296407679840245880608720715620979909582920391676
@@ -270,6 +312,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [-1, 1.5, 5], b = [2, 3, 4],  xlim = [-15.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_chf.*
         :width: 80 %
 
@@ -280,7 +332,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).chf(x)))
             fpm:  1.03748795048589
             mpm:  1.0374879504858856264513401532202476931981130233116905194522353644985003406896155
             dpm:  1.0374879504858856264513401532202476931981130233116905194522353644985003406896155
@@ -308,6 +360,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{qtf}_X(q) =  a + b \: \log\left( \frac{q}{1-q} \right).
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [-1, 1.5, 5], b = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_qtf.*
         :width: 80 %
 
@@ -319,7 +381,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).qtf(q)))
             fpm:  2.19722457733622
             mpm:  2.1972245773362193827904904738450514092949811156454989034693886672749885864372179
             dpm:  2.1972245773362193827904904738450514092949811156454989034693886672749885864372179
@@ -344,6 +406,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: \text{isf}_X(q) =  a - b \: \log\left( \frac{q}{1-q} \right).
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [-1, 1.5, 5], b = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/dreal_dist_logistic_isf.*
         :width: 80 %
 
@@ -354,7 +426,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).isf(q)))
             fpm:  -2.19722457733622
             mpm:  -2.1972245773362193827904904738450514092949811156454989034693886672749885864372179
             dpm:  -2.1972245773362193827904904738450514092949811156454989034693886672749885864372179
@@ -388,7 +460,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).mode()))
             fpm:  5
             mpm:  5.0
             dpm:  5
@@ -417,7 +489,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).median()))
             fpm:  5
             mpm:  5.0
             dpm:  5
@@ -446,7 +518,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).mean()))
             fpm:  5
             mpm:  5.0
             dpm:  5
@@ -475,7 +547,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).variance()))
             fpm:  3.28986813369645
             mpm:  3.2898681336964528729448303332920503784378998024135968754711164587400149408064017
             dpm:  3.2898681336964528729448303332920503784378998024135968754711164587400149408064019
@@ -504,7 +576,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).stdev()))
             fpm:  1.81379936423422
             mpm:  1.8137993642342178505940782576421557322840662480927405755698849353881231811263539
             dpm:  1.8137993642342178505940782576421557322840662480927405755698849353881231811263539
@@ -533,7 +605,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).skewness()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -561,7 +633,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).kurtosis()))
             fpm:  4.2
             mpm:  4.2
             dpm:  4.1999999999999999999999999999999999999999999999999999999999999999999999999999996
@@ -589,7 +661,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).kurtosis_excess()))
             fpm:  1.2
             mpm:  1.2
             dpm:  1.1999999999999999999999999999999999999999999999999999999999999999999999999999996
@@ -617,7 +689,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).support_lower_endpoint()))
             fpm:  -1.79769313486232E+308
             mpm:  -2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  -9E+999999999999999999
@@ -645,7 +717,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -673,7 +745,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).range_lower_endpoint()))
             fpm:  -INF
             mpm:  -inf
             dpm:  -Infinity
@@ -701,7 +773,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = -1; b = 2; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -729,6 +801,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math::  C_X(t) = e^{ita} \frac{\pi b t}{\sinh(\pi b t)}.
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [15], b = [2.0], tlim = [-1.2, 1.2])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/fpm_dist_logistic_c_x.*
         :width: 80 %
 
@@ -738,7 +820,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_logistic(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_logistic(a, b).c_x(t)))
             fpm:  (-0.0707731458227468, -0.328198577725249)
             mpm:  (-0.070773145822746796167982528614506801, -0.32819857772524897894716963279305447)
             dpm:  (-0.070773145822746796167982528614506798, -0.32819857772524897894716963279305446)
@@ -759,6 +841,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     where `B(x, y)` is the beta function.
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [0.5, 1.5, 3], b = [2, 3, 4], tlim = [-.24, 0.24], ylim = [0.5, 4])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/fpm_dist_logistic_m_x.*
         :width: 80 %
 
@@ -768,7 +860,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; t = 0.9; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).m_x(t)))
             fpm:  823.635745557192
             mpm:  823.63574555719205111637374201872077443323727549034377527383208883902595324322836
             dpm:  823.63574555719205111637374201872077443323727549034377527383208883902595324322836
@@ -788,6 +880,16 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
     .. math:: K_X(t) = \log(M_X(t)), \quad t \in (-1/b, 1/b).
 
 
+    The following function from `D08_Logistic.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [0.5, 1.5, 3], b = [2, 3, 4], tlim = [-.24, 0.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D08_Logistic/fpm_dist_logistic_k_x.*
         :width: 80 %
 
@@ -797,7 +899,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
 
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; t = 0.9; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_logistic(a, b).k_x(t)))
             fpm:  6.71372837581112
             mpm:  6.71372837581112262983091740539629090455185890867795327273138201611311123622260802331273033
             dpm:  6.71372837581112262983091740539629090455185890867795327273138201611311123622260802331273033
@@ -828,7 +930,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; k=4; gui.setdps(80)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_logistic(a, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -880,7 +982,7 @@ See also Wikipedia :cite:p:`WikipediaDis18`, MathWorld :cite:p:`WolframDis18`, B
         >>> from xlcalcnet import *
         >>> a = 5; b = 1; k=4; gui.setdps(80)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_logistic(a, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

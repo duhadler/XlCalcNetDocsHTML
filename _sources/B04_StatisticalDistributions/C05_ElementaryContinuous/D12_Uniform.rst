@@ -23,6 +23,8 @@ The uniform distribution is a continuous probability distribution on the support
 
 See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, BoostMath :cite:p:`BoostDis24`, :cite:t:`CharfunDis24`, R (Statistical System) :cite:p:`RDis24`, :cite:t:`Ehrhardt2018` (3.9.31).
 
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.cs>`__. 
+
 
 
 |cr|
@@ -129,6 +131,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     Returns `\text{pdf}_X(x)`, the probability density function (pdf) of a random variable `X`, following a uniform distribution:
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [1, 1.5, 3], b = [1.9, 3.2, 4],  xlim = [0.9, 4.1])
+            print('</H2>')
+
+
     .. math:: \text{pdf}(x) = \frac{1}{b-a} \quad \text{for } x \in [a, b], \text{ otherwise } \text{pdf}(x) = 0.
 
 
@@ -142,7 +154,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).pdf(x)))
             fpm:  0.0909090909090909
             mpm:  0.090909090909090909090909090909090909090909090909090909090909090909090909090909091
             dpm:  0.090909090909090909090909090909090909090909090909090909090909090909090909090909091
@@ -168,6 +180,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: \text{cdf}(x) = \frac{x-a}{b-a}\quad \text{for } x \in [a, b], \text{ otherwise } \text{cdf}(x) = 0 \text{ for } x < a, \text{cdf}(x) = 1 \text{ for } x > b.
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [1, 1.5, 3], b = [1.9, 3.2, 4],  xlim = [0.9, 4.1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/dreal_dist_uniform_cdf.*
         :width: 80 %
 
@@ -179,7 +201,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).cdf(x)))
             fpm:  0.509090909090909
             mpm:  0.50909090909090909090909090909090909090909090909090909090909090909090909090909091
             dpm:  0.50909090909090909090909090909090909090909090909090909090909090909090909090909091
@@ -206,6 +228,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: \text{sf}(x) = 1 - \text{cdf}(x) = \frac{b-x}{b-a}\quad \text{for } x \in [a, b], \text{ otherwise } \text{sf}(x) = 0 \text{ for } x > b, \text{sf}(x) = 1 \text{ for } x < a.
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [1, 1.5, 3], b = [1.9, 3.2, 4],  xlim = [0.9, 4.1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/dreal_dist_uniform_sf.*
         :width: 80 %
 
@@ -214,7 +246,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).sf(x)))
             fpm:  0.490909090909091
             mpm:  0.49090909090909090909090909090909090909090909090909090909090909090909090909090909
             dpm:  0.49090909090909090909090909090909090909090909090909090909090909090909090909090909
@@ -241,6 +273,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [1, 1.5, 3], b = [1.9, 3.2, 4],  xlim = [0.9, 4.1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/dreal_dist_uniform_hf.*
         :width: 80 %
 
@@ -251,7 +293,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).hf(x)))
             fpm:  0.185185185185185
             mpm:  0.18518518518518518518518518518518518518518518518518518518518518518518518518518519
             dpm:  0.18518518518518518518518518518518518518518518518518518518518518518518518518518519
@@ -276,6 +318,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [1, 1.5, 3], b = [1.9, 3.2, 4],  xlim = [0.9, 4.1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/dreal_dist_uniform_chf.*
         :width: 80 %
 
@@ -286,7 +338,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).chf(x)))
             fpm:  0.711496319228142
             mpm:  0.71149631922814184447696720042373982540483653473768654192713259969226973196506758
             dpm:  0.71149631922814184447696720042373982540483653473768654192713259969226973196506756
@@ -314,6 +366,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: \text{qtf}(q) =  q(b-a) + a \quad \text{for } q \in [0, 1], \text{ otherwise } \text{qtf}(q) = a \text{ for } q < 0, \text{qtf}(q) = b \text{ for } q > 1.
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [1, 1.5, 3], b = [1.9, 3.2, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/dreal_dist_uniform_qtf.*
         :width: 80 %
 
@@ -325,7 +387,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).qtf(q)))
             fpm:  4.9
             mpm:  4.9
             dpm:  4.9
@@ -350,6 +412,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: \text{isf}_X(q) = (1-q)(b-a) + a \quad \text{for } q \in [0, 1], \text{ otherwise } \text{isf}(q) = b \text{ for } q < 0, \text{isf}(q) = a \text{ for } q > 1.
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [1, 1.5, 3], b = [1.9, 3.2, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/dreal_dist_uniform_isf.*
         :width: 80 %
 
@@ -360,7 +432,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).isf(q)))
             fpm:  -3.9
             mpm:  -3.9
             dpm:  -3.9
@@ -391,7 +463,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).mode()))
             fpm:  -5
             mpm:  -5.0
             dpm:  -5
@@ -420,7 +492,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).median()))
             fpm:  0.5
             mpm:  0.5
             dpm:  0.5
@@ -449,7 +521,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).mean()))
             fpm:  0.5
             mpm:  0.5
             dpm:  0.5
@@ -478,7 +550,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).variance()))
             fpm:  10.0833333333333
             mpm:  10.083333333333333333333333333333333333333333333333333333333333333333333333333333
             dpm:  10.083333333333333333333333333333333333333333333333333333333333333333333333333333
@@ -507,7 +579,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).stdev()))
             fpm:  3.17542648054294
             mpm:  3.1754264805429417048003182927607660060618096319856978181023127956618771976661334
             dpm:  3.1754264805429417048003182927607660060618096319856978181023127956618771976661333
@@ -536,7 +608,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).skewness()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -564,7 +636,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).kurtosis()))
             fpm:  1.8
             mpm:  1.8
             dpm:  1.8000000000000000000000000000000000000000000000000000000000000000000000000000001
@@ -592,7 +664,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).kurtosis_excess()))
             fpm:  -1.2
             mpm:  -1.2
             dpm:  -1.1999999999999999999999999999999999999999999999999999999999999999999999999999999
@@ -620,7 +692,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).support_lower_endpoint()))
             fpm:  -5
             mpm:  -5.0
             dpm:  -5
@@ -648,7 +720,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).support_upper_endpoint()))
             fpm:  6
             mpm:  6.0
             dpm:  6
@@ -676,7 +748,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).range_lower_endpoint()))
             fpm:  -1.79769313486232E+308
             mpm:  -2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  -9E+999999999999999999
@@ -704,7 +776,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).range_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -733,6 +805,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: C_X(t) =  \frac{e^{itb} - e^{ita}}{it(b-a)}, \quad \text{for } t\ne 0, 1  \text{ otherwise}.
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [-3], b = [2.0], tlim = [-5.5, 5.5])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/fpm_dist_uniform_c_x.*
         :width: 80 %
 
@@ -742,7 +824,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_uniform(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_uniform(a, b).c_x(t)))
             fpm:  (-0.176797434870817, -0.0854028965023651)
             mpm:  (-0.17679743487081660785329341386190526, -0.085402896502365057412851885229754681)
             dpm:  (-0.17679743487081660785329341386190526, -0.085402896502365057412851885229754680)
@@ -762,6 +844,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: M_X(t) =  \frac{e^{tb} - e^{ta}}{t(b-a)}, \quad \text{for } t\ne 0, 1  \text{ otherwise}.
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [0.5, 1.5, 3], b = [2, 3, 4], tlim = [-1, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/fpm_dist_uniform_m_x.*
         :width: 80 %
 
@@ -771,7 +863,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; t = 0.9; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).m_x(t)))
             fpm:  22.363162344207
             mpm:  22.363162344206954011979650199999199991900516114145654321550827460756055540739116
             dpm:  22.363162344206954011979650199999199991900516114145654321550827460756055540739116
@@ -791,6 +883,16 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
     .. math:: K_X(t) = \log(M_X(t)).
 
 
+    The following function from `D12_Uniform.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [0.5, 1.5, 3], b = [2, 3, 4], tlim = [-1, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D12_Uniform/fpm_dist_uniform_k_x.*
         :width: 80 %
 
@@ -800,7 +902,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
 
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; t = 0.9; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_uniform(a, b).k_x(t)))
             fpm:  3.10741506691861
             mpm:  3.10741506691860811566044321008381275554561708713314199917973938068906606937981165561441016
             dpm:  3.10741506691860811566044321008381275554561708713314199917973938068906606937981165561441016
@@ -831,7 +933,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_uniform(a, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -876,7 +978,7 @@ See also Wikipedia :cite:p:`WikipediaDis24`, MathWorld :cite:p:`WolframDis24`, B
         >>> from xlcalcnet import *
         >>> a = -5; b = 6; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_uniform(a, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

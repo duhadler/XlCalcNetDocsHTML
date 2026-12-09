@@ -27,6 +27,9 @@ It is called the hyperexponential distribution as it has a coefficient of variat
 
 See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, BoostMath :cite:p:`BoostDis44`.
 
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.cs>`__. 
+
+
 
 
 |cr|
@@ -129,6 +132,16 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
 
     .. math:: \text{pdf}_X(x) = \sum_{j=1}^{k} w_j \cdot \lambda_j e^{-\lambda_j x}.
 
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        print('<H2 Title="demo_manual_plot_pdf()">')
+        gui_plot(ctx = dreal, target = 'pdf', xlim = [0.0, 2], \
+            wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+            llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+        print('</H2>')
+
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_pdf.*
@@ -164,6 +177,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     Returns `\text{cdf}_X(x)`, the cumulative distribution function (cdf) of a random variable `X`, following a hyperexponential distribution:
 
     .. math:: \text{cdf}_X(x) = \sum_{j=1}^{k} w_j (1-e^{-\lambda_j x}) =  -\sum_{j=1}^{k} w_j \cdot \mathrm{expm1}(-\lambda_j x).
+
+
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', xlim = [0.0, 2], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_cdf.*
@@ -202,6 +227,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     .. math:: \text{sf}_X(x) = 1 - \sum_{j=1}^{k} w_j (1-e^{-\lambda_j x}) = \sum_{j=1}^{k} w_j \cdot \exp(-\lambda_j x).
 
 
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', xlim = [0.0, 2], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_sf.*
         :width: 80 %
 
@@ -233,6 +270,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     Returns `\text{hf}_X(x)`, the hazard function (hf) of a random variable `X`, following an hyperexponential distribution:
 
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
+
+
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', xlim = [0.0, 2], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_hf.*
@@ -268,6 +317,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     Returns `\text{chf}_X(x)`, the cumulative hazard function (chf) of a random variable `X`, following an hyperexponential distribution:
 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
+
+
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', xlim = [0.0, 2], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_chf.*
@@ -309,6 +370,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     There is no known closed form for `\text{qtf}_X(q)`. The function is computed  with the starting value `x_0 = -\mathrm{log1p}(-q) \sum_{j=1}^{k} (w_j/\lambda_j)` using Newton iterations.
 
 
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', xlim = [0.0, 1], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_qtf.*
         :width: 80 %
 
@@ -343,6 +416,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     Returns `\text{isf}_X(q)`, the inverse survival function function (isf) of a random variable `X`, following a hyperexponential distribution.
 
     There is no known closed form for `\text{isf}_X(q)`. The function is computed  with the starting value `x_0 = -\log(q) \sum_{j=1}^{k} (w_j/\lambda_j)` using Newton iterations.
+
+
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', xlim = [0.0, 1], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[0.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/dreal_dist_hyperexponential_isf.*
@@ -747,6 +832,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     .. math:: C_X(t) = \sum_{j=1}^{k} w_j \frac{\lambda_j}{\lambda_j - it}.
 
 
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', tlim = [-3, 3], \
+                wlist = [[0.2, 0.3, 0.5]], \
+                llist = [[0.5, 1.0, 1.5]])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/fpm_dist_hyperexponential_c_x.*
         :width: 80 %
 
@@ -756,7 +853,7 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
 
         >>> from xlcalcnet import *
         >>> wj = [0.2, 0.3, 0.5]; lj = [0.5, 1.0, 1.5]; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_hyperexponential(wj, lj).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_hyperexponential(wj, lj).c_x(t)))
             fpm:  (0.580562726497875, 0.454665166389708)
             mpm:  (0.58056272649787528896683243296276084, 0.4546651663897081818237562928851307)
             dpm:  (0.58056272649787528896683243296276084, 0.45466516638970818182375629288513070)
@@ -775,6 +872,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     .. math:: M_X(t) =  \sum_{j=1}^{k} w_j \frac{\lambda_j}{\lambda_j - t}, \quad \text{for } \min(\lambda_j)>t.
 
 
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', xlim = [-2, 0.9], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[1.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/fpm_dist_hyperexponential_m_x.*
         :width: 80 %
 
@@ -784,7 +893,7 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
 
         >>> from xlcalcnet import *
         >>> wj = [0.2, 0.3, 0.5]; lj = [0.5, 1.0, 1.5]; t = 0.1; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_hyperexponential(wj, lj).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_hyperexponential(wj, lj).m_x(t)))
             fpm:  1.11904761904762
             mpm:  1.1190476190476190476190476190476190476190476190476190476190476190476190476190476
             dpm:  1.1190476190476190476190476190476190476190476190476190476190476190476190476190476
@@ -804,6 +913,18 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
     .. math:: K_X(t) = \log \left[ \sum_{j=1}^{k} w_j \frac{\lambda_j}{\lambda_j - t}  \right], \quad \text{for } \min(\lambda_j)>t.
 
 
+    The following function from `D05_Hyperexponential.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', xlim = [-2, 0.9], \
+                wlist = [[0.2, 0.3, 0.5], [0.3, 0.3, 0.4], [0.6, 0.3, 0.1]], \
+                llist = [[1.5, 1.0, 1.5], [1.5, 2.0, 3.5], [2.5, 4.0, 6.5]])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D05_Hyperexponential/fpm_dist_hyperexponential_k_x.*
         :width: 80 %
 
@@ -813,7 +934,7 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
 
         >>> from xlcalcnet import *
         >>> wj = [0.2, 0.3, 0.5]; lj = [0.5, 1.0, 1.5]; t = 0.1; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_hyperexponential(wj, lj).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_hyperexponential(wj, lj).k_x(t)))
             fpm:  0.11247798342669
             mpm:  0.11247798342669028090312056794829170653597508025535813888574385373835043556542812
             dpm:  0.11247798342669028090312056794829170653597508025535813888574385373835043556542811
@@ -841,7 +962,7 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
         >>> from xlcalcnet import *
         >>> wj = [0.2, 0.3, 0.5]; lj = [0.5, 1.0, 1.5]; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
                 mu = ctx.dist_hyperexponential(wj, lj).moments(i)
                 print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -887,7 +1008,7 @@ See also Wikipedia :cite:p:`WikipediaDis44`, MathWorld :cite:p:`WolframDis44`, B
         >>> from xlcalcnet import *
         >>> wj = [0.2, 0.3, 0.5]; lj = [0.5, 1.0, 1.5]; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
                 kappa = ctx.dist_hyperexponential(wj, lj).cumulants(i)
                 print(ctx.fmtname + ', mu['+ str(i) + ']:', kappa[i])
         ...     print()

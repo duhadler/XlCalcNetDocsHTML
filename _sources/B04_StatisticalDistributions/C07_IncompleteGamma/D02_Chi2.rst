@@ -142,7 +142,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; x = 0.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).pdf(x)))
             fpm:  0.00012501307474004
             mpm:  0.000125013074740039889898784950259881597180754895399832321274833573773866579160553617608675604
             dpm:  0.000125013074740039889898784950259881597180754895399832321274833573773866579160553617608675604
@@ -180,7 +180,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; x = 0.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).cdf(x)))
             fpm:  1.578504054166E-05
             mpm:  0.000015785040541659962956264910086367795690452626541268332929397694923682680688629280885001904
             dpm:  0.000015785040541659962956264910086367795690452626541268332929397694923682680688629280885001904
@@ -215,7 +215,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; x = 0.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).sf(x)))
             fpm:  0.999984214959458
             mpm:  0.999984214959458340037043735089913632204309547373458731667070602305076317319311370719114998
             dpm:  0.999984214959458340037043735089913632204309547373458731667070602305076317319311370719114998
@@ -250,7 +250,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; x = 0.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).hf(x)))
             fpm:  0.000125015048107643
             mpm:  0.000125015048107642586607647216794614166520044079379925361386092770426069804698713734060581366
             dpm:  0.000125015048107642586607647216794614166520044079379925361386092770426069804698713734060581366
@@ -284,7 +284,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; x = 0.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).chf(x)))
             fpm:  0.830329152675018
             mpm:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352744
             dpm:  0.830329152675017855146128615132367527345735010448260194092772216705045730169336912617352747
@@ -323,7 +323,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; q = 0.9; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).qtf(q)))
             fpm:  15.9871791721053
             mpm:  15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006
             dpm:  15.9871791721052608750711644214519194170902956290429825111562007075827789544262884625822006
@@ -357,7 +357,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; q = 0.9; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).isf(q)))
             fpm:  4.86518205192533
             mpm:  4.86518205192532900277497737635182234915465637368650788583150634982011024994414444614301109
             dpm:  4.86518205192532900277497737635182234915465637368650788583150634982011024994414444614301110
@@ -387,7 +387,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).mode()))
             fpm:  8
             mpm:  8.0
             dpm:  8
@@ -417,7 +417,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).median()))
             fpm:  9.34181776559197
             mpm:  9.34181776559196744062535011615030294243997103270835353383915664508178891561410469993382009
             dpm:  9.34181776559196744062535011615030294243997103270835353383915664508178891561410469993382010
@@ -447,7 +447,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> ffor ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).mean()))
+        >>> ffor ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).mean()))
             fpm:  10
             mpm:  10.0
             dpm:  10
@@ -477,7 +477,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).variance()))
         fpm:  20
         mpm:  20.0
         dpm:  20
@@ -507,7 +507,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).stdev()))
             fpm:  4.47213595499958
             mpm:  4.47213595499957939281834733746255247088123671922305144854179449082104185127560979882882882
             dpm:  4.47213595499957939281834733746255247088123671922305144854179449082104185127560979882882882
@@ -537,7 +537,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).skewness()))
             fpm:  0.894427190999916
             mpm:  0.894427190999915878563669467492510494176247343844610289708358898164208370255121959765765763
             dpm:  0.894427190999915878563669467492510494176247343844610289708358898164208370255121959765765763
@@ -567,7 +567,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).kurtosis()))
             fpm:  4.2
             mpm:  4.2
             dpm:  4.2
@@ -596,7 +596,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).kurtosis_excess()))
             fpm:  1.2
             mpm:  1.2
             dpm:  1.2
@@ -626,7 +626,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -655,7 +655,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -684,7 +684,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -713,7 +713,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -752,7 +752,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; t = 0.9; gui.setdps(40)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_chi2(nu).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_chi2(nu).c_x(t)))
             fpm:  (0.0153888479974604, -0.0222019743885666)
             mpm:  (0.01538884799746036478685818835450720651358, -0.02220197438856664100873033559928872786776)
             dpm:  (0.01538884799746036478685818835450720651364, -0.02220197438856664100873033559928872786774)
@@ -781,7 +781,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; t = 0.9; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(a, b).m_x(t)))
         fpm:  -3.0517578125
         mpm:  -3.0517578125
         dpm:  -3.0517578125
@@ -812,7 +812,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
         >>> from xlcalcnet import *
         >>> nu = 10; t = -0.9; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_chi2(nu).k_x(t)))
             fpm:  -5.14809708590579
             mpm:  -5.14809708590579119960912765837584329093491754836799360333711133978397248507053109381693974
             dpm:  -5.14809708590579119960912765837584329093491754836799360333711133978397248507053109381693975
@@ -841,7 +841,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
         >>> from xlcalcnet import *
         >>> nu = 10; k=4; gui.setdps(90)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_chi2(nu).moments(k)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -889,7 +889,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
         >>> from xlcalcnet import *
         >>> nu = 10; k=4; gui.setdps(90)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_chi2(nu).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

@@ -25,8 +25,9 @@ The Gumbel (or Extreme Value Type I )distribution is a continuous probability di
 
 See also Wikipedia :cite:p:`WikipediaDis13`, MathWorld :cite:p:`WolframDis13`, BoostMath :cite:p:`BoostDis13`, :cite:t:`CharfunDis13`, :cite:t:`Ehrhardt2018` (3.9.8).
 
-
 Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the ExtremeValueDistribution, and the Gumbel (Minimum) distribution is called the GumbelDistribution.
+
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.cs>`__. 
 
 
 
@@ -127,6 +128,15 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
     .. math:: \text{pdf}_X(x) = \frac{e^{-(x-a)/b}}{b} e^{e^{-(x-a)/b}}.
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [-5.0, 20])
+            print('</H2>')
+
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_pdf.*
         :width: 80 %
@@ -138,7 +148,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).pdf(x)))
             fpm:  0.31701327275429
             mpm:  0.3170132727542897192629417951152406431330420345568187120917797504267062650252658
             dpm:  0.31701327275428971926294179511524064313304203455681871209177975042670626502526579
@@ -165,6 +175,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: \text{cdf}_X(x) = e^{e^{-(x-a)/b}}.
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [-5.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_cdf.*
         :width: 80 %
 
@@ -176,7 +196,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).cdf(x)))
             fpm:  0.577635844258916
             mpm:  0.57763584425891560628089138990094831995939200513864701069880859529847712988194155
             dpm:  0.57763584425891560628089138990094831995939200513864701069880859529847712988194155
@@ -202,6 +222,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: \text{sf}_X(x) = 1 - e^{e^{-(x-a)/b}} = -\text{expm1}(-e^{-(x-a)/b}).
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [-5.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_sf.*
         :width: 80 %
 
@@ -210,7 +240,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).sf(x)))
             fpm:  0.422364155741084
             mpm:  0.42236415574108439371910861009905168004060799486135298930119140470152287011805845
             dpm:  0.42236415574108439371910861009905168004060799486135298930119140470152287011805845
@@ -235,6 +265,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [-5.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_hf.*
         :width: 80 %
 
@@ -245,7 +285,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).hf(x)))
             fpm:  0.750568599264905
             mpm:  0.75056859926490457963249603014724231219713728892133505724329187066882471463865324
             dpm:  0.75056859926490457963249603014724231219713728892133505724329187066882471463865321
@@ -270,6 +310,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [-5.0, 20])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_chf.*
         :width: 80 %
 
@@ -280,7 +330,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).chf(x)))
             fpm:  0.861887408758286
             mpm:  0.86188740875828581323877866607646741551443705756998541896912802065676533645142737
             dpm:  0.86188740875828581323877866607646741551443705756998541896912802065676533645142735
@@ -305,6 +355,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: \text{qtf}_X(q) =  a - b \log(-\log(q)).
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [1, 1.5, 3], b = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_qtf.*
         :width: 80 %
 
@@ -316,7 +376,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).qtf(q)))
             fpm:  2.25036732731245
             mpm:  2.2503673273124452863254800521260336760197862991346585818843182702531035015090664
             dpm:  2.2503673273124452863254800521260336760197862991346585818843182702531035015090663
@@ -341,6 +401,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: \text{isf}_X(q) =  a - b \log(-\text{log1p}(-q)).
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [1, 1.5, 3], b = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/dreal_dist_gumbel_isf.*
         :width: 80 %
 
@@ -351,7 +421,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).isf(q)))
             fpm:  -0.834032445247956
             mpm:  -0.83403244524795579980321304785753909550687112836567991736480173924393825237964547
             dpm:  -0.83403244524795579980321304785753909550687112836567991736480173924393825237964548
@@ -383,7 +453,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).mode()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -412,7 +482,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).median()))
             fpm:  0.366512920581664
             mpm:  0.36651292058166432701243915823266946945426344783710526305367771367056161531935274
             dpm:  0.36651292058166432701243915823266946945426344783710526305367771367056161531935273
@@ -443,7 +513,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).mean()))
             fpm:  0.577215664901533
             mpm:  0.57721566490153286060651209008240243104215933593992359880576723488486772677766467
             dpm:  0.57721566490153286060651209008240243104215933593992359880576723488486772677766467
@@ -472,7 +542,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).variance()))
             fpm:  1.64493406684823
             mpm:  1.6449340668482264364724151666460251892189499012067984377355582293700074704032009
             dpm:  1.6449340668482264364724151666460251892189499012067984377355582293700074704032009
@@ -501,7 +571,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).stdev()))
             fpm:  1.28254983016186
             mpm:  1.2825498301618640955440363596710064114672606675640923231013896067563988235130221
             dpm:  1.2825498301618640955440363596710064114672606675640923231013896067563988235130221
@@ -530,7 +600,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).skewness()))
             fpm:  1.13954709940465
             mpm:  1.1395470994046486574927930193898461120875997958365518247216557100852480077060707
             dpm:  1.1395470994046486574927930193898461120875997958365518247216557100852480077060707
@@ -558,7 +628,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).kurtosis()))
             fpm:  5.4
             mpm:  5.4
             dpm:  5.3999999999999999999999999999999999999999999999999999999999999999999999999999998
@@ -586,7 +656,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).kurtosis_excess()))
             fpm:  2.4
             mpm:  2.4
             dpm:  2.3999999999999999999999999999999999999999999999999999999999999999999999999999998
@@ -614,7 +684,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).support_lower_endpoint()))
             fpm:  -1.79769313486232E+308
             mpm:  -2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  -9E+999999999999999999
@@ -642,7 +712,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -670,7 +740,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).range_lower_endpoint()))
             fpm:  -INF
             mpm:  -inf
             dpm:  -Infinity
@@ -698,7 +768,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -733,6 +803,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: C_X(t) = \Gamma(1 - i b t) e^{i a t}.
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [0.5], b = [2.0], tlim = [-4, 4])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/fpm_dist_gumbel_c_x.*
         :width: 80 %
 
@@ -742,7 +822,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; t = 0.9; gui.setdps(30)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_gumbel(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_gumbel(a, b).c_x(t)))
             fpm:  (0.552328332922556, 0.175145907186571)
             mpm:  (0.55232833292255638831413551206446219, 0.17514590718657089697556751619812549)
             dpm:  (0.55232833292255638831413551206446219, 0.17514590718657089697556751619812549)
@@ -761,6 +841,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: M_X(t) =  \Gamma(1 - b t) e^{a t}.
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [0.5, 1.5, 3], b = [2, 3, 4], tlim = [-2, 0.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/fpm_dist_gumbel_m_x.*
         :width: 80 %
 
@@ -770,7 +860,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; t = 0.9; gui.setdps(70)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).m_x(t)))
             fpm:  9.51350769866873
             mpm:  9.513507698668731836292487177265402192550578626088377343050000770434265383322821
             dpm:  9.513507698668731836292487177265402192550578626088377343050000770434265383322821
@@ -790,6 +880,16 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
     .. math:: K_X(t) = a t + \log (\Gamma(1 - b t)).
 
 
+    The following function from `D04_Gumbel.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [0.5, 1.5, 3], b = [2, 3, 4], tlim = [-2, 0.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D04_Gumbel/fpm_dist_gumbel_k_x.*
         :width: 80 %
 
@@ -799,7 +899,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; t = 0.9; gui.setdps(70)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_gumbel(a, b).k_x(t)))
             fpm:  2.25271265173421
             mpm:  2.25271265173420595986970164636849511861562722229495376504173983007887029828946187029840543
             dpm:  2.25271265173420595986970164636849511861562722229495376504173983007887029828946187029840543
@@ -828,7 +928,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_gumbel(a, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -875,7 +975,7 @@ Note: In MathWorld/Mathematica, the Gumbel (Maximum) distribution is called the 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_gumbel(a, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

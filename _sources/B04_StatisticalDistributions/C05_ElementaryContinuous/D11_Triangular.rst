@@ -21,7 +21,10 @@ Triangular Distribution
 
 
 The triangular distribution is a continuous probability distribution  with finite `a<b`, mode `c, a \le c \le b`, and the support interval `[a, b]`.
+
 See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, BoostMath :cite:p:`BoostDis23`, :cite:t:`CharfunDis23`, :cite:t:`Ehrhardt2018` (3.9.30).
+
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.cs>`__. 
 
 
 
@@ -153,6 +156,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
         \end{cases}
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14],  xlim = [-2.0, 14])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_pdf.*
         :width: 80 %
 
@@ -163,7 +176,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).pdf(x)))
             fpm:  0.18
             mpm:  0.18
             dpm:  0.18
@@ -197,6 +210,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
         \end{cases}
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14],  xlim = [-2.0, 14])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_cdf.*
         :width: 80 %
 
@@ -208,7 +231,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).cdf(x)))
             fpm:  0.324
             mpm:  0.324
             dpm:  0.324
@@ -233,6 +256,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: \text{sf}_X(x) = 1 - \text{cdf}_X(x) = \int_{x}^{\infty} \text{pdf}_X(x) \mathrm{d} t.
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14],  xlim = [-2.0, 14])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_sf.*
         :width: 80 %
 
@@ -241,7 +274,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).sf(x)))
             fpm:  0.676
             mpm:  0.676
             dpm:  0.676
@@ -265,6 +298,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14],  xlim = [-2.0, 14])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_hf.*
         :width: 80 %
 
@@ -275,7 +318,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).hf(x)))
             fpm:  0.266272189349112
             mpm:  0.26627218934911242603550295857988165680473372781065088757396449704142011834319527
             dpm:  0.26627218934911242603550295857988165680473372781065088757396449704142011834319527
@@ -300,6 +343,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14],  xlim = [-2.0, 14])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_chf.*
         :width: 80 %
 
@@ -310,7 +363,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).chf(x)))
             fpm:  0.391562202939173
             mpm:  0.39156220293917296111253523800610227704176830764539418702053266258900125044384765
             dpm:  0.39156220293917296111253523800610227704176830764539418702053266258900125044384766
@@ -344,6 +397,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
         \end{cases}, 
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_qtf.*
         :width: 80 %
 
@@ -355,7 +418,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).qtf(q)))
             fpm:  3.45080666151703
             mpm:  3.4508066615170332459282938400870401556668313178833636693649704935546067632252084
             dpm:  3.4508066615170332459282938400870401556668313178833636693649704935546067632252084
@@ -380,6 +443,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: \text{isf}_X(q) = \text{qtf}_X(1-q).
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/dreal_dist_triangular_isf.*
         :width: 80 %
 
@@ -390,7 +463,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; q = 0.8; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).isf(q)))
             fpm:  -0.17157287525381
             mpm:  -0.17157287525380990239662255158060384286065624924610385364664052401853504307578592
             dpm:  -0.1715728752538099023966225515806038428606562492461038536466405240185350430757859
@@ -423,7 +496,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).mode()))
             fpm:  2
             mpm:  2.0
             dpm:  2
@@ -458,7 +531,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).median()))
             fpm:  1.47213595499958
             mpm:  1.4721359549995793928183473374625524708812367192230514485417944908210418512756098
             dpm:  1.4721359549995793928183473374625524708812367192230514485417944908210418512756098
@@ -487,7 +560,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).mean()))
             fpm:  1.33333333333333
             mpm:  1.3333333333333333333333333333333333333333333333333333333333333333333333333333333
             dpm:  1.3333333333333333333333333333333333333333333333333333333333333333333333333333333
@@ -516,7 +589,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).variance()))
             fpm:  2.72222222222222
             mpm:  2.7222222222222222222222222222222222222222222222222222222222222222222222222222222
             dpm:  2.7222222222222222222222222222222222222222222222222222222222222222222222222222222
@@ -545,7 +618,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).stdev()))
             fpm:  1.64991582276861
             mpm:  1.6499158227686108902686368449113144249979505212731060853727930276558545582057915
             dpm:  1.6499158227686108902686368449113144249979505212731060853727930276558545582057915
@@ -574,7 +647,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).skewness()))
             fpm:  -0.235839696115863
             mpm:  -0.23583969611586308102465479599065518977896568883837151541022181053373148037327266
             dpm:  -0.23583969611586308102465479599065518977896568883837151541022181053373148037327260
@@ -602,7 +675,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).kurtosis()))
             fpm:  2.4
             mpm:  2.4
             dpm:  2.3999999999999999999999999999999999999999999999999999999999999999999999999999999
@@ -630,7 +703,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).kurtosis_excess()))
             fpm:  -0.6
             mpm:  -0.6
             dpm:  -0.60000000000000000000000000000000000000000000000000000000000000000000000000000011
@@ -658,7 +731,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).support_lower_endpoint()))
             fpm:  -3
             mpm:  -3.0
             dpm:  -3
@@ -686,7 +759,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).support_upper_endpoint()))
             fpm:  5
             mpm:  5.0
             dpm:  5
@@ -714,7 +787,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).range_lower_endpoint()))
             fpm:  -1.79769313486232E+308
             mpm:  -2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  -9E+999999999999999999
@@ -742,7 +815,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).range_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -773,6 +846,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: C_X(t) = -2 \frac{(b-c) e^{iat} - (b-a)e^{ict} + (c-a)e^{ibt}}{(b-a)(c-a)(b-c)t^2}.
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [-3], c = [2.0], b = [5.0], tlim = [-6, 6])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/fpm_dist_triangular_c_x.*
         :width: 80 %
 
@@ -782,7 +865,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_triangular(a, c, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_triangular(a, c, b).c_x(t)))
             fpm:  (0.0400942112275799, 0.287254553005196)
             mpm:  (0.04009421122757994920404519583445466, 0.287254553005196225779276126765713)
             dpm:  (0.040094211227579949204045195834454662, 0.28725455300519622577927612676571299)
@@ -802,6 +885,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: M_X(t) =  2 \frac{(b-c) e^{at} - (b-a)e^{ct} + (c-a)e^{bt}}{(b-a)(c-a)(b-c)t^2}
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14], tlim = [-2, 0.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/fpm_dist_triangular_m_x.*
         :width: 80 %
 
@@ -811,7 +904,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; t = 0.9; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).m_x(t)))
             fpm:  8.2693434840643
             mpm:  8.2693434840642952340763116709098333042977232830363835996000098350432207376520758
             dpm:  8.2693434840642952340763116709098333042977232830363835996000098350432207376520759
@@ -830,6 +923,16 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
     .. math:: K_X(t) =  \log \left[  2 \frac{(b-c) e^{at} - (b-a)e^{ct} + (c-a)e^{bt}}{(b-a)(c-a)(b-c)t^2} \right].
 
 
+    The following function from `D11_Triangular.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [-2, 1.5, 3], c = [2, 3, 6], b = [8, 11, 14], tlim = [-2, 1.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D11_Triangular/fpm_dist_triangular_k_x.*
         :width: 80 %
 
@@ -839,7 +942,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
 
         >>> from xlcalcnet import *
         >>> a = -3; c = 2; b = 5; t = 0.9; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_triangular(a, c, b).k_x(t)))
             fpm:  8.2693434840643
             mpm:  8.2693434840642952340763116709098333042977232830363835996000098350432207376520758
             dpm:  8.2693434840642952340763116709098333042977232830363835996000098350432207376520759
@@ -868,7 +971,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_triangular(a, c, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -913,7 +1016,7 @@ See also Wikipedia :cite:p:`WikipediaDis23`, MathWorld :cite:p:`WolframDis23`, B
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_triangular(a, c, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

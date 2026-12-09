@@ -20,7 +20,10 @@ Laplace distribution
 -------------------------------------------------------------------------------
 
 The Laplace distribution is a continuous probability distribution  with parameters `a \in \mathbb{R}` (location), `b > 0` (scale), and the support interval `(-\infty, +\infty)`.
+
 See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, BoostMath :cite:p:`BoostDis17`, :cite:t:`CharfunDis17`, :cite:t:`Ehrhardt2018` (3.9.15).
+
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.cs>`__. 
 
 
 
@@ -134,6 +137,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
     .. math:: \text{pdf}_X(x) = \exp(- \vert x-a \vert /b)/(2b).
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [-3, 0, 3], b = [1, 2, 3],  xlim = [-8.0, 12])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_pdf.*
         :width: 80 %
 
@@ -144,7 +157,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).pdf(x)))
             fpm:  0.0700583974181136
             mpm:  0.070058397418113653819637121475448498257638799185271998058403662992332500892582139
             dpm:  0.070058397418113653819637121475448498257638799185271998058403662992332500892582138
@@ -174,6 +187,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
             \end{cases}
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [-3, 0, 3], b = [1, 2, 3],  xlim = [-8.0, 12])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_cdf.*
         :width: 80 %
 
@@ -185,7 +208,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).cdf(x)))
             fpm:  0.789824807745659
             mpm:  0.78982480774565903854108863557365450522708360244418400582478901102300249732225358
             dpm:  0.78982480774565903854108863557365450522708360244418400582478901102300249732225358
@@ -214,6 +237,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
             \end{cases}
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [-3, 0, 3], b = [1, 2, 3],  xlim = [-8.0, 12])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_sf.*
         :width: 80 %
 
@@ -222,7 +255,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).sf(x)))
             fpm:  0.210175192254341
             mpm:  0.21017519225434096145891136442634549477291639755581599417521098897699750267774642
             dpm:  0.21017519225434096145891136442634549477291639755581599417521098897699750267774642
@@ -248,6 +281,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [-3, 0, 3], b = [1, 2, 3],  xlim = [-8.0, 12])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_hf.*
         :width: 80 %
 
@@ -258,7 +301,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).hf(x)))
             fpm:  0.333333333333333
             mpm:  0.33333333333333333333333333333333333333333333333333333333333333333333333333333333
             dpm:  0.33333333333333333333333333333333333333333333333333333333333333333333333333333332
@@ -283,6 +326,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [-3, 0, 3], b = [1, 2, 3],  xlim = [-8.0, 12])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_chf.*
         :width: 80 %
 
@@ -293,7 +346,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).chf(x)))
             fpm:  1.55981384722661
             mpm:  1.5598138472266119760838987881248432347421668010269219207873466761600602886363614
             dpm:  1.5598138472266119760838987881248432347421668010269219207873466761600602886363614
@@ -326,6 +379,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
             \end{cases}
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [-3, 0, 3], b = [1, 2, 3], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_qtf.*
         :width: 80 %
 
@@ -338,7 +401,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).qtf(q)))
             fpm:  2.8283137373023
             mpm:  2.8283137373023011238022779996785629185768040628055531657379436744225369631229733
             dpm:  2.8283137373023011238022779996785629185768040628055531657379436744225369631229734
@@ -367,6 +430,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
             \end{cases}
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [-3, 0, 3], b = [1, 2, 3], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/dreal_dist_laplace_isf.*
         :width: 80 %
 
@@ -377,7 +450,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).isf(q)))
             fpm:  -6.8283137373023
             mpm:  -6.8283137373023011238022779996785629185768040628055531657379436744225369631229733
             dpm:  -6.8283137373023011238022779996785629185768040628055531657379436744225369631229734
@@ -408,7 +481,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).mode()))
             fpm:  -2
             mpm:  -2.0
             dpm:  -2
@@ -437,7 +510,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).median()))
             fpm:  -2
             mpm:  -2.0
             dpm:  -2
@@ -466,7 +539,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).mean()))
             fpm:  -2
             mpm:  -2.0
             dpm:  -2
@@ -495,7 +568,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).variance()))
             fpm:  18
             mpm:  18.0
             dpm:  18.0
@@ -524,7 +597,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).stdev()))
             fpm:  4.24264068711928
             mpm:  4.2426406871192851464050661726290942357090156261308442195300392139721974353863211
             dpm:  4.2426406871192851464050661726290942357090156261308442195300392139721974353863211
@@ -553,7 +626,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).skewness()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -581,7 +654,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).kurtosis()))
             fpm:  6
             mpm:  6.0
             dpm:  6
@@ -609,7 +682,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).kurtosis_excess()))
             fpm:  3
             mpm:  3.0
             dpm:  3
@@ -637,7 +710,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).support_lower_endpoint()))
             fpm:  -INF
             mpm:  -inf
             dpm:  -Infinity
@@ -665,7 +738,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).support_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -693,7 +766,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).range_lower_endpoint()))
             fpm:  -INF
             mpm:  -inf
             dpm:  -Infinity
@@ -721,7 +794,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -747,6 +820,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
     .. math:: C_X(t) = \frac{e^{iat}}{1-b^2 t^2}.
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [-10.0], b = [3.0], tlim = [-2, 2])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/fpm_dist_laplace_c_x.*
         :width: 80 %
 
@@ -756,7 +839,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_laplace(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_laplace(a, b).c_x(t)))
             fpm:  (-0.0274067665492264, -0.117472573085428)
             mpm:  (-0.027406766549226424043024644937343876, -0.11747257308542764614383271156132179)
             dpm:  (-0.027406766549226424043024644937343876, -0.11747257308542764614383271156132178)
@@ -775,6 +858,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
     .. math:: M_X(t) =  \frac{e^{at}}{1-b^2 t^2}.
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [-3, 0, 3], b = [1, 2, 3], tlim = [-0.24, 0.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/fpm_dist_laplace_m_x.*
         :width: 80 %
 
@@ -784,7 +877,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; t = 0.2; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).m_x(t)))
             fpm:  1.04737507193069
             mpm:  1.0473750719306864074131764455434782374015326956418940623264223931654596486255527
             dpm:  1.0473750719306864074131764455434782374015326956418940623264223931654596486255527
@@ -803,6 +896,16 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
     .. math:: K_X(t) = at - \log(1-b^2 t^2.
 
 
+    The following function from `D07_Laplace.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [-3, 0, 3], b = [1, 2, 3], tlim = [-0.24, 0.24])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D07_Laplace/fpm_dist_laplace_k_x.*
         :width: 80 %
 
@@ -812,7 +915,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 3; t = 0.2; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_laplace(a, b).k_x(t)))
             fpm:  0.0462871026284198
             mpm:  0.0462871026284195115325901806196690067492021710960144273425757449747834875365366668368144481
             dpm:  0.0462871026284195115325901806196690067492021710960144273425757449747834875365366668368144458
@@ -839,7 +942,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_laplace(a, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -892,7 +995,7 @@ See also Wikipedia :cite:p:`WikipediaDis17`, MathWorld :cite:p:`WolframDis17`, B
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_laplace(a, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

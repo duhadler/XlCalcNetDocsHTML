@@ -22,6 +22,8 @@ Pareto distribution
 The Pareto distribution is a continuous probability distribution  with minimum (real) value `k > 0`, shape `a > 0`, and the support interval `(k, +\infty)`.
 See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, BoostMath :cite:p:`BoostDis21`, :cite:t:`CharfunDis21`, :cite:t:`Ehrhardt2018` (3.9.25).
 
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.cs>`__. 
+
 
 
 |cr|
@@ -125,6 +127,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{pdf}_X(x) = \frac{a}{x} \left(\frac{k}{x}\right)^a.
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', k = [1, 1.5, 3], a = [2, 3, 4],  xlim = [0.0, 7])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_pdf.*
         :width: 80 %
 
@@ -136,7 +148,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; x = 8.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).pdf(x)))
             fpm:  0.000395484325235122
             mpm:  0.00039548432523512224554720397613410354213623334640402173173774946081252989587625882
             dpm:  0.00039548432523512224554720397613410354213623334640402173173774946081252989587625882
@@ -161,6 +173,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{cdf}_X(x) = 1 - \left(\frac{k}{x}\right)^a = - \text{powm1}(k/x,a).
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', k = [1, 1.5, 3], a = [2, 3, 4],  xlim = [0.0, 7])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_cdf.*
         :width: 80 %
 
@@ -172,7 +194,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; x = 8.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).cdf(x)))
             fpm:  0.999319766960596
             mpm:  0.99931976696059558973765880916104934190752567864418508262141107092740244857909283
             dpm:  0.99931976696059558973765880916104934190752567864418508262141107092740244857909283
@@ -197,6 +219,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{sf}_X(x) = \left(\frac{k}{x}\right)^a = \text{pow}(k/x,a).
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', k = [1, 1.5, 3], a = [2, 3, 4],  xlim = [0.0, 7])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_sf.*
         :width: 80 %
 
@@ -205,7 +237,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; x = 8.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).sf(x)))
             fpm:  0.00068023303940441
             mpm:  0.00068023303940441026234119083895065809247432135581491737858892907259755142090716518
             dpm:  0.00068023303940441026234119083895065809247432135581491737858892907259755142090716516
@@ -231,6 +263,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', k = [1, 1.5, 3], a = [2, 3, 4],  xlim = [0.0, 7])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_hf.*
         :width: 80 %
 
@@ -241,7 +283,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; x = 8.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).hf(x)))
             fpm:  0.581395348837209
             mpm:  0.5813953488372093023255813953488372093023255813953488372093023255813953488372093
             dpm:  0.58139534883720930232558139534883720930232558139534883720930232558139534883720931
@@ -266,6 +308,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', k = [1, 1.5, 3], a = [2, 3, 4],  xlim = [0.0, 7])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_chf.*
         :width: 80 %
 
@@ -276,7 +328,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; x = 8.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).chf(x)))
             fpm:  7.29307511349758
             mpm:  7.2930751134975836972742552933074141397901734812639121957917868197764328209781698
             dpm:  7.2930751134975836972742552933074141397901734812639121957917868197764328209781698
@@ -308,6 +360,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{qtf}_X(q) = \frac{k}{(1-q)^{1/a}}.
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', k = [1, 1.5, 3], a = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_qtf.*
         :width: 80 %
 
@@ -319,7 +381,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).qtf(q)))
             fpm:  3.16978638492223
             mpm:  3.169786384922226970404202746783014026538884267650078136632593624633313727336908
             dpm:  3.1697863849222269704042027467830140265388842676500781366325936246333137273369079
@@ -344,6 +406,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: \text{isf}_X(q) = \frac{k}{q^{1/a}}.
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', k = [1, 1.5, 3], a = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/dreal_dist_pareto_isf.*
         :width: 80 %
 
@@ -354,7 +426,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).isf(q)))
             fpm:  2.04259137520027
             mpm:  2.042591375200270133146385807768027602842711596173297632600970927982413344305947
             dpm:  2.0425913752002701331463858077680276028427115961732976326009709279824133443059469
@@ -386,7 +458,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).mode()))
             fpm:  2
             mpm:  2.0
             dpm:  2
@@ -415,7 +487,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).median()))
             fpm:  2.29739670999407
             mpm:  2.2973967099940700135972538935558551788877017781955950110274222369872064125070261
             dpm:  2.2973967099940700135972538935558551788877017781955950110274222369872064125070261
@@ -444,7 +516,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).mean()))
             fpm:  1.25
             mpm:  1.25
             dpm:  1.25
@@ -473,7 +545,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).variance()))
             fpm:  0.416666666666667
             mpm:  0.41666666666666666666666666666666666666666666666666666666666666666666666666666667
             dpm:  0.4166666666666666666666666666666666666666666666666666666666666666666666666666667
@@ -502,7 +574,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).stdev()))
             fpm:  0.645497224367903
             mpm:  0.64549722436790281419654423329706660180548695088193180443126229435224718198949651
             dpm:  0.64549722436790281419654423329706660180548695088193180443126229435224718198949653
@@ -531,7 +603,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).skewness()))
             fpm:  4.6475800154489
             mpm:  4.6475800154489002622151184797388795329995060463499089919050885193361797103243748
             dpm:  4.6475800154489002622151184797388795329995060463499089919050885193361797103243748
@@ -559,7 +631,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).kurtosis()))
             fpm:  73.8
             mpm:  73.8
             dpm:  73.800000000000000000000000000000000000000000000000000000000000000000000000000019
@@ -587,7 +659,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).kurtosis_excess()))
             fpm:  70.8
             mpm:  70.8
             dpm:  70.800000000000000000000000000000000000000000000000000000000000000000000000000019
@@ -615,7 +687,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).support_lower_endpoint()))
             fpm:  2
             mpm:  2.0
             dpm:  2
@@ -643,7 +715,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -671,7 +743,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).range_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -699,7 +771,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_pareto(k, a).range_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -730,6 +802,16 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
     .. math:: C_X(t) = a(-ikt)^a \Gamma(-a, -ikt).
 
 
+    The following function from `D09_Pareto.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', k = [1.5], a = [5.0], tlim = [-14, 14])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D09_Pareto/fpm_dist_pareto_c_x.*
         :width: 80 %
 
@@ -739,7 +821,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
 
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_pareto(k, a).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_pareto(k, a).c_x(t)))
             fpm:  (-0.517981881517832, 0.730182352272091)
             mpm:  (-0.51798188151783211722596004540291398, 0.73018235227209103761328472792644927)
             dpm:  (-0.51798188151783211722596004540291398, 0.73018235227209103761328472792644926)
@@ -784,7 +866,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; k1=4; gui.setdps(70)
         >>> for i in range(1, k1+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_pareto(k, a).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -828,7 +910,7 @@ See also Wikipedia :cite:p:`WikipediaDis21`, MathWorld :cite:p:`WolframDis21`, B
         >>> from xlcalcnet import *
         >>> k = 2; a = 5; k1=4; gui.setdps(70)
         >>> for i in range(1, k1+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_pareto(k, a).cumulants(i)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

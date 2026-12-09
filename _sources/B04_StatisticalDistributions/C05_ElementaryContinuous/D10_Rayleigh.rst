@@ -20,7 +20,10 @@ Rayleigh distribution
 -------------------------------------------------------------------------------
 
 The Rayleigh distribution is a continuous probability distribution  with scale `b > 0` and the support interval `(0, +\infty)`.
+
 See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, BoostMath :cite:p:`BoostDis22`, :cite:t:`CharfunDis22`, :cite:t:`Ehrhardt2018` (3.9.27).
+
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.cs>`__. 
 
 
 
@@ -126,6 +129,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{pdf}_X(x) = \frac{x}{b^2} \exp \left(- \frac{x^2}{2b^2}\right).
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'pdf', b = [1, 2, 3], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_pdf.*
         :width: 80 %
 
@@ -136,7 +150,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; x = 8.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).pdf(x)))
             fpm:  0.0594150342534417
             mpm:  0.0594150342534417200817341890018607485837164287576190510017409729571133732437222162961428227
             dpm:  0.0594150342534417200817341890018607485837164287576190510017409729571133732437222162961428227
@@ -160,6 +174,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{cdf}_X(x) = 1 - \exp \left(- \frac{x^2}{2b^2}\right) = -\text{expm1} \left(- \frac{x^2}{2b^2}\right).
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'cdf', b = [1, 2, 3], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_cdf.*
         :width: 80 %
 
@@ -171,7 +196,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; x = 8.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).cdf(x)))
             fpm:  0.30912750868091
             mpm:  0.309127508680910231607741988350456411817250828399778476723942174917286357631137019812292759
             dpm:  0.309127508680910231607741988350456411817250828399778476723942174917286357631137019812292759
@@ -197,6 +222,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{sf}_X(x) =  \exp \left(- \frac{x^2}{2b^2}\right).
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'sf', b = [1, 2, 3], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_sf.*
         :width: 80 %
 
@@ -205,7 +241,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; x = 8.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).sf(x)))
             fpm:  0.69087249131909
             mpm:  0.690872491319089768392258011649543588182749171600221523276057825082713642368862980187707241
             dpm:  0.690872491319089768392258011649543588182749171600221523276057825082713642368862980187707241
@@ -230,6 +266,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'hf', b = [1, 2, 3], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_hf.*
         :width: 80 %
 
@@ -240,7 +287,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; x = 8.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).hf(x)))
             fpm:  0.086
             mpm:  0.086
             dpm:  0.0860000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
@@ -265,6 +312,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'chf', b = [1, 2, 3], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_chf.*
         :width: 80 %
 
@@ -275,7 +333,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; x = 8.6; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).chf(x)))
             fpm:  0.3698
             mpm:  0.3698
             dpm:  0.369799999999999999999999999999999999999999999999999999999999999999999999999999999999999999
@@ -304,6 +362,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{qtf}_X(q) =  b \sqrt{-2 \cdot \text{log1p}(-q)}.
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'qtf',b = [1, 2, 3], xlim = [0.0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_qtf.*
         :width: 80 %
 
@@ -315,7 +384,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).qtf(q)))
             fpm:  21.4596602628935
             mpm:  21.4596602628934723963618357029004740046995929308815959390850813534155754418652664838235887
             dpm:  21.4596602628934723963618357029004740046995929308815959390850813534155754418652664838235888
@@ -340,6 +409,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: \text{isf}_X(q)  =  b \sqrt{-2 \cdot \log(q)}.
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = dreal, target = 'isf', b = [1, 2, 3], xlim = [0.0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/dreal_dist_rayleigh_isf.*
         :width: 80 %
 
@@ -350,7 +430,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).isf(q)))
             fpm:  4.59043605026421
             mpm:  4.5904360502642077701344287785103936373994245547374564689554201472381166311573825656727802
             dpm:  4.59043605026420777013442877851039363739942455473745646895542014723811663115738256567278019
@@ -381,7 +461,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).mode()))
             fpm:  10
             mpm:  10.0
             dpm:  10
@@ -410,7 +490,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).median()))
             fpm:  11.7741002251547
             mpm:  11.7741002251547469101156932645969963774738568938582053852252575650002658854698492680841814
             dpm:  11.7741002251547469101156932645969963774738568938582053852252575650002658854698492680841814
@@ -439,7 +519,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).mean()))
             fpm:  12.533141373155
             mpm:  12.5331413731550025120788264240552262650349337030496915831496178817114682730392098747329792
             dpm:  12.5331413731550025120788264240552262650349337030496915831496178817114682730392098747329791
@@ -468,7 +548,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).variance()))
             fpm:  42.9203673205103
             mpm:  42.9203673205103380768678308360248557901415300312447089512527703846091796856895500685982587
             dpm:  42.920367320510338076867830836024855790141530031244708951252770384609179685689550068598261
@@ -497,7 +577,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).stdev()))
             fpm:  6.55136377562033
             mpm:  6.55136377562033553093935885624661710541018285195530704577967470396560567458740400648539686
             dpm:  6.55136377562033553093935885624661710541018285195530704577967470396560567458740400648539703
@@ -526,7 +606,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).skewness()))
             fpm:  0.631110657818943
             mpm:  0.631110657818937138191899351544227779844042203134719497658094585692926819617473725459905029
             dpm:  0.631110657818937138191899351544227779844042203134719497658094585692926819617473725459904834
@@ -554,7 +634,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).kurtosis()))
             fpm:  3.24508930068762
             mpm:  3.2450893006876380628486604106197544154170667317892093617713376449336790454087415905149062
             dpm:  3.24508930068763806284866041061975441541706673178920936177133764493367904540874159051490657
@@ -582,7 +662,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(90)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).kurtosis_excess()))
             fpm:  0.24508930068762
             mpm:  0.245089300687638062848660410619754415417066731789209361771337644933679045408741590514906195
             dpm:  0.245089300687638062848660410619754415417066731789209361771337644933679045408741590514906567
@@ -610,7 +690,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).support_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -638,7 +718,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -666,7 +746,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).range_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -694,7 +774,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -727,6 +807,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: C_X(t) = 1 - b t e^{-b^2 t^2 /2} \sqrt{\frac{\pi}{2}} \left(\text{erfi} \left( \frac{bt}{\sqrt{2}} \right) -i  \right).
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+    def demo_manual_plot_c_x():
+        print('<H2 Title="demo_manual_plot_c_x()">')
+        #from xlcalcnet import *
+        gui_plot(ctx = fpm, target = 'c_x', b = [2], tlim = [-3, 3])
+        print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/fpm_dist_rayleigh_c_x.*
         :width: 80 %
 
@@ -736,7 +827,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; t = 0.9; gui.setdps(40)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_rayleigh(b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_rayleigh(b).c_x(t)))
             fpm:  (-0.0128339058725607, 2.90653750199894E-17)
             mpm:  (-0.01283390587291349031765018843010319541629, 2.906537501998941535341065759224676274035e-17)
             dpm:  (-0.012833905872913490317650188430103195396, 2.906537501998941535341065759224676274033E-17)
@@ -755,6 +846,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: M_X(t) = 1 + b t e^{b^2 t^2 /2} \sqrt{\frac{\pi}{2}} \left(\text{erf} \left( \frac{bt}{\sqrt{2}} \right) +1  \right).
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = fpm, target = 'm_x', b = [1, 2, 3], tlim = [-2, 0.25])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/fpm_dist_rayleigh_m_x.*
         :width: 80 %
 
@@ -764,7 +866,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; t = 0.9; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).m_x(t)))
             fpm:  8.75505665300258E+18
             mpm:  8755056653002577411.65598473284171418188230585254779918860810770750896901398037772676910601
             dpm:  8755056653002577411.65598473284171418188230585254779918860810770750896901398037772676910600
@@ -783,6 +885,17 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
     .. math:: K_X(t) = \log(M_X(t)).
 
 
+    The following function from `D10_Rayleigh.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = fpm, target = 'k_x', b = [1, 2, 3], tlim = [-2, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/fpm_dist_rayleigh_k_x.*
         :width: 80 %
 
@@ -792,7 +905,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
 
         >>> from xlcalcnet import *
         >>> b = 10; t = 0.9; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_rayleigh(b).k_x(t)))
             fpm:  43.6161631105409
             mpm:  43.6161631105408921245721810760071618154417373819862656738616310489979458896467962595875705
             dpm:  43.6161631105408921245721810760071618154417373819862656738616310489979458896467962595875705
@@ -821,7 +934,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
         >>> from xlcalcnet import *
         >>> b = 10; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_rayleigh(b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -865,7 +978,7 @@ See also Wikipedia :cite:p:`WikipediaDis22`, MathWorld :cite:p:`WolframDis22`, B
         >>> from xlcalcnet import *
         >>> b = 10; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_rayleigh(b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

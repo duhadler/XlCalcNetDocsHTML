@@ -23,6 +23,8 @@ The Kumaraswamy distribution is a continuous probability distribution with shape
 
 See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, :cite:t:`Ehrhardt2018` (3.9.13).
 
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.cs>`__. 
+
 
 
 |cr|
@@ -123,6 +125,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     Returns `\text{pdf}_X(x)`, the probability density function (pdf) of a random variable `X`, following an Kumaraswamy distribution:
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_pdf.*
         :width: 80 %
 
@@ -133,7 +145,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).pdf(x)))
             fpm:  0.373253946956422
             mpm:  0.37325394695642197760480751592304407850822332390162219714306736790135042426418266
             dpm:  0.37325394695642197760480751592304407850822332390162219714306736790135042426418267
@@ -159,6 +171,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: \text{cdf}_X(x) = 1 - (1-x^{a})^{b} = -\text{powm1}(-\text{powm1}(x,a), b).
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_cdf.*
         :width: 80 %
 
@@ -171,7 +193,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).cdf(x)))
             fpm:  0.980854140353435
             mpm:  0.98085414035343483668949164082882419781188280238517540617905740116428917450777342
             dpm:  0.98085414035343483668949164082882419781188280238517540617905740116428917450777342
@@ -197,6 +219,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: \text{sf}_X(x) = (1-x^{a})^{b} =  \text{pow}(-\text{powm1}(x,a), b).
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_sf.*
         :width: 80 %
 
@@ -205,7 +237,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).sf(x)))
             fpm:  0.0191458596465652
             mpm:  0.019145859646565163310508359171175802188117197614824593820942598835710825492226579
             dpm:  0.019145859646565163310508359171175802188117197614824593820942598835710825492226579
@@ -231,6 +263,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1],  ylim = [0, 100])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_hf.*
         :width: 80 %
 
@@ -241,7 +283,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).chf(x)))
             fpm:  19.495282731971
             mpm:  19.495282731970987262752356654677861063631490490770813129459677275971486406717594
             dpm:  19.495282731970987262752356654677861063631490490770813129459677275971486406717595
@@ -266,6 +308,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_chf.*
         :width: 80 %
 
@@ -276,7 +328,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).chf(x)))
             fpm:  3.95566879317715
             mpm:  3.9556687931771484305694194460089843908351657337214535108934535421653479840213039
             dpm:  3.9556687931771484305694194460089843908351657337214535108934535421653479840213039
@@ -301,6 +353,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: \text{qtf}_X(q) = (1-(1-q)^{\frac {1}{b}})^{\frac {1}{a}} = \text{pow}(-\text{pow1pm1}(-q, 1/b), 1/a).
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_qtf.*
         :width: 80 %
 
@@ -312,7 +374,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).qtf(q)))
             fpm:  0.496026910801389
             mpm:  0.49602691080138854647857411886708385848893256316407367237629927686952220527638105
             dpm:  0.49602691080138854647857411886708385848893256316407367237629927686952220527638105
@@ -337,6 +399,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: \text{isf}_X(q)  = (1-q^{\frac {1}{b}})^{\frac {1}{a}} = \text{pow}(-\text{powm1}(q, 1/b), 1/a).
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [2, 8, 16], b = [13, 16, 25],  xlim = [0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/dreal_dist_kumaraswamy_isf.*
         :width: 80 %
 
@@ -347,7 +419,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).isf(q)))
             fpm:  0.149692910844937
             mpm:  0.14969291084493741257712140454926956843889305640241171867379113627077759752213399
             dpm:  0.14969291084493741257712140454926956843889305640241171867379113627077759752213399
@@ -377,7 +449,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).mode()))
             fpm:  0.304779782963966
             mpm:  0.30477978296396620258744377949286898283274048519607040364976383159414299992279504
             dpm:  0.30477978296396620258744377949286898283274048519607040364976383159414299992279504
@@ -406,7 +478,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).median()))
             fpm:  0.314966298013144
             mpm:  0.31496629801314385906261811564287632286992113973751877277281113672793390874923549
             dpm:  0.31496629801314385906261811564287632286992113973751877277281113672793390874923549
@@ -437,7 +509,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).mean()))
             fpm:  0.319986539858368
             mpm:  0.31998653985836746888284317673183428349939903908219191459606629233897699526867567
             dpm:  0.31998653985836746888284317673183428349939903908219191459606629233897699526867567
@@ -468,7 +540,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).variance()))
             fpm:  0.0172670084144423
             mpm:  0.017267008414442388585502754406564693272850054501548518170041680950655724047954568
             dpm:  0.01726700841444238858550275440656469327285005450154851817004168095065572404795457
@@ -497,7 +569,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).stdev()))
             fpm:  0.131403989339907
             mpm:  0.13140398933990698512952295484242473840925168879854493947718663324600866550766628
             dpm:  0.13140398933990698512952295484242473840925168879854493947718663324600866550766629
@@ -528,7 +600,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).skewness()))
             fpm:  0.215116702166711
             mpm:  0.21511670216670502348336260276971135627083524781650337469333651387279493645189638
             dpm:  0.21511670216670502348336260276971135627083524781650337469333651387279493645189619
@@ -558,7 +630,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).kurtosis()))
             fpm:  2.61395013465981
             mpm:  2.6139501346597778629206421109707934265004973371132990627885397404384547047131701
             dpm:  2.6139501346597778629206421109707934265004973371132990627885397404384547047131657
@@ -586,7 +658,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).kurtosis_excess()))
             fpm:  -0.386049865340195
             mpm:  -0.38604986534022213707935788902920657349950266288670093721146025956154529528682988
             dpm:  -0.38604986534022213707935788902920657349950266288670093721146025956154529528683430
@@ -614,7 +686,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).support_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -642,7 +714,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).support_upper_endpoint()))
             fpm:  1
             mpm:  1.0
             dpm:  1
@@ -670,7 +742,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).range_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -698,7 +770,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).range_upper_endpoint()))
             fpm:  1
             mpm:  1.0
             dpm:  1
@@ -724,6 +796,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math::  C_X(t) =  \int_{0}^{1} e^{itx} \text{pdf}_X(x) \mathrm{d} x.
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [5], b = [10.0], tlim = [-30, 30])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/fpm_dist_kumaraswamy_c_x.*
         :width: 80 %
 
@@ -733,7 +815,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; t = 0.9; gui.setdps(30)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_kumaraswamy(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_kumaraswamy(a, b).c_x(t)))
             fpm:  (0.996241211393621, 0.0801170322462548)
             mpm:  (0.99624121139362079332011237003545865, 0.080117032246254839958793159671061068)
             dpm:  (0.99624121139362079332011237003545710673956, 0.080117032246254839958793159671067633408625)
@@ -752,6 +834,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: M_X(t) = \int _{0}^{1}e^{tx}f_{X}(x)\,\mathrm{d} x
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [2, 8, 16], b = [13, 16, 25], tlim = [-2, 2])
+            print('</H2>')
+
+
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/fpm_dist_kumaraswamy_m_x.*
         :width: 80 %
@@ -762,7 +854,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; t = 0.9; gui.setdps(40)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).m_x(t)))
             fpm:  1.34317620177545
             mpm:  1.343176201775453374487321989265528050292
             dpm:  1.343176201775453374487321989265573580081
@@ -782,6 +874,16 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
     .. math:: K_X(t) = \log M_X(t)
 
 
+    The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [2, 8, 16], b = [13, 16, 25], tlim = [-2, 2])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy/fpm_dist_kumaraswamy_k_x.*
         :width: 80 %
 
@@ -791,7 +893,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
 
         >>> from xlcalcnet import *
         >>> a = 2.5; b = 12.1; t = 0.9; gui.setdps(40)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_kumaraswamy(a, b).k_x(t)))
             fpm:  0.295037109065759
             mpm:  0.2950371090657589813629932831049346902535
             dpm:  0.2950371090657589813629932831049685873619
@@ -824,7 +926,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_kumaraswamy(a, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -869,7 +971,7 @@ See also  Wikipedia :cite:p:`WikipediaDis50`, MathWorld :cite:p:`WolframDis50`, 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_kumaraswamy(a, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()

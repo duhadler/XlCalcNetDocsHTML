@@ -25,6 +25,8 @@ The Cauchy distribution is a continuous probability distribution  with parameter
 
 See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, BoostMath :cite:p:`BoostDis11`, R (Statistical System) :cite:p:`RDis11`, :cite:t:`Ehrhardt2018` (3.9.4).
 
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.cs>`__. 
+
 
 |cr|
 
@@ -131,6 +133,16 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
     .. math:: \text{pdf}_X(x) = \frac{1}{\pi(1+((x-a)/b)^2)}.
 
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [-2, 0, 2], b = [4, 6, 8],  xlim = [-20, 20])
+            print('</H2>')
+
+
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_pdf.*
         :width: 80 %
@@ -142,7 +154,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).pdf(x)))
             fpm:  0.234051386899846
             mpm:  0.23405138689984608201306435790075641475655830255949477757009903538073058475621549
             dpm:  0.23405138689984608201306435790075641475655830255949477757009903538073058475621549
@@ -168,6 +180,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
     .. math:: \text{cdf}_X(x) = \frac{1}{2} + \frac{1}{\pi} \arctan \left(\frac{x-a}{b} \right).
 
 
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [-2, 0, 2], b = [4, 6, 8],  xlim = [-20, 20])
+            print('</H2>')
+
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_cdf.*
         :width: 80 %
 
@@ -180,7 +203,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).cdf(x)))
             fpm:  0.672020869622631
             mpm:  0.67202086962263067453948711022686986488347538121899296500923856443744693986291792
             dpm:  0.67202086962263067453948711022686986488347538121899296500923856443744693986291794
@@ -207,6 +230,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
     .. math:: \text{sf}_X(x) = 1 - \text{cdf}_X(x) = \frac{1}{2} - \frac{1}{\pi} \arctan \left(\frac{x-a}{b} \right).
 
+    
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [-2, 0, 2], b = [4, 6, 8],  xlim = [-20, 20])
+            print('</H2>')
+
+
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_sf.*
         :width: 80 %
@@ -216,7 +250,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).sf(x)))
             fpm:  0.327979130377369
             mpm:  0.32797913037736932546051288977313013511652461878100703499076143556255306013708208
             dpm:  0.32797913037736932546051288977313013511652461878100703499076143556255306013708206
@@ -241,6 +275,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [-2, 0, 2], b = [4, 6, 8],  xlim = [-20, 20])
+            print('</H2>')
+
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_hf.*
         :width: 80 %
 
@@ -251,7 +296,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).hf(x)))
             fpm:  0.713616706741521
             mpm:  0.7136167067415204947725305799270171887545184860853851305563981628128787619493825
             dpm:  0.71361670674152049477253057992701718875451848608538513055639816281287876194938253
@@ -274,6 +319,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
     Returns `\text{chf}_X(x)`, the cumulative hazard function (chf) of a random variable `X`, following a Cauchy distribution:
 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
+    
+
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [-2, 0, 2], b = [4, 6, 8],  xlim = [-20, 20])
+            print('</H2>')
+
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_chf.*
@@ -286,7 +342,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).chf(x)))
             fpm:  1.11480529952053
             mpm:  1.114805299520534529042990143443174315242610639111719252975683588420242495310739
             dpm:  1.1148052995205345290429901434431743152426106391117192529756835884202424953107390
@@ -322,6 +378,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
         \end{cases}
 
 
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [-2, 0, 2], b = [4, 6, 8], xlim = [0.0, 1.0], ylim = [-50, 50])
+            print('</H2>')
+
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_qtf.*
         :width: 80 %
 
@@ -333,7 +400,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).qtf(q)))
             fpm:  3.07768353717525
             mpm:  3.0776835371752534025702905760369098240067021435377924270391562503748632884950909
             dpm:  3.0776835371752534025702905760369098240067021435377924270391562503748632884950909
@@ -365,6 +432,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
         \end{cases}
 
 
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [-2, 0, 2], b = [4, 6, 8], xlim = [0.0, 1.0], ylim = [-50, 50])
+            print('</H2>')
+
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/dreal_dist_cauchy_isf.*
         :width: 80 %
 
@@ -375,7 +453,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).isf(q)))
             fpm:  -3.07768353717525
             mpm:  -3.0776835371752534025702905760369098240067021435377924270391562503748632884950909
             dpm:  -3.0776835371752534025702905760369098240067021435377924270391562503748632884950909
@@ -405,7 +483,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).mode()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -434,7 +512,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).median()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -509,7 +587,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).support_lower_endpoint()))
             fpm:  -1.79769313486232E+308
             mpm:  -2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  -9E+999999999999999999
@@ -537,7 +615,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -565,7 +643,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).range_lower_endpoint()))
             fpm:  -INF
             mpm:  -inf
             dpm:  -Infinity
@@ -593,7 +671,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = 0; b = 1; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_cauchy(a, b).range_upper_endpoint()))
             fpm:  INF
             mpm:  inf
             dpm:  Infinity
@@ -624,6 +702,17 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
     .. math:: C_X(t) =  \exp(a \cdot i t - b |t|).
 
 
+    The following function from `D02_Cauchy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [-2], b = [4], tlim = [-2, 2])
+            print('</H2>')
+
+
+
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D02_Cauchy/fpm_dist_cauchy_c_x.*
         :width: 80 %
@@ -634,7 +723,7 @@ See also Wikipedia :cite:p:`WikipediaDis11`, MathWorld :cite:p:`WolframDis11`, B
 
         >>> from xlcalcnet import *
         >>> a = -2; b = 4; t = 0.5; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm, apm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_cauchy(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_cauchy(a, b).c_x(t)))
             fpm:  (0.0731219655980596, -0.113880714064368)
             mpm:  (0.073121965598059632365991398510155985, -0.11388071406436808922861893029680009)
             dpm:  (0.073121965598059632365991398510155985, -0.11388071406436808922861893029680009)
