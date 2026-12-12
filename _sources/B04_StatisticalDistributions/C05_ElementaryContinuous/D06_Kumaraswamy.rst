@@ -102,8 +102,8 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
+|cr|
 
-|newpage|
 
 .. py:class:: ctx.dist_kumaraswamy(a, b)
 
@@ -118,11 +118,13 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_kumaraswamy.pdf(x)
 
     Returns `\text{pdf}_X(x)`, the probability density function (pdf) of a random variable `X`, following an Kumaraswamy distribution:
+
+    .. math:: \text{qtf}(q) = (1-(1-q)^{\frac {1}{b}})^{\frac {1}{a}} = \text{pow}(-\text{pow1pm1}(-q, 1/b), 1/a).
 
 
     The following function from `D06_Kumaraswamy.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D06_Kumaraswamy.py>`__ produces a plot of the probability density function:
@@ -908,7 +910,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_kumaraswamy.moments(k)
 
@@ -957,7 +959,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_kumaraswamy.cumulants(k)
 

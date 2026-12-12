@@ -111,8 +111,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_laplace(a, b)
 
@@ -127,8 +126,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-
-|cr|
+|newpage|
 
 .. method:: dist_laplace.pdf(x)
 
@@ -928,7 +926,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_laplace.moments(k)
 
@@ -973,7 +971,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_laplace.cumulants(k)
 

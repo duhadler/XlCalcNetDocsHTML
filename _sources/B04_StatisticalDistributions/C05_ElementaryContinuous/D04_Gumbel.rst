@@ -120,7 +120,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
             mpf('0.31701327275428975')
 
 
-|cr|
+|newpage|
 
 .. method:: dist_gumbel.pdf(x)
 
@@ -913,7 +913,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_gumbel.moments(k)
 
@@ -958,7 +958,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_gumbel.cumulants(k)
 

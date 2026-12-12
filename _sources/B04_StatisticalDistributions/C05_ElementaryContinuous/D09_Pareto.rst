@@ -101,8 +101,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_pareto(k, a)
 
@@ -116,9 +115,8 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
             mpf('0.00039548432523512235')
 
 
+|newpage|
 
-
-|cr|
 
 .. method:: dist_pareto.pdf(x)
 
@@ -830,7 +828,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_pareto.m_x(t)
 
@@ -848,9 +846,6 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-
-
-|newpage|
 
 .. method:: dist_pareto.moments(k)
 

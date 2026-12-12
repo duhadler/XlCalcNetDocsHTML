@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boost: Skew normal Distribution &#8212; XlCalcNet 1.7.0 documentation</title>
+    <title>Skew normal Distribution &#8212; XlCalcNet 1.8.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=62544db9"></script>
+    <script src="../../_static/documentation_options.js?v=72d4789a"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -49,11 +49,11 @@
     <script src="../../_static/custom-icon.js?v=74687d30"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Boost: Wald (or Inverse Gaussian) distribution" href="D06_Wald.html" />
-    <link rel="prev" title="Boost: Normal (Johnson \(S_N\)) distribution" href="D04_Normal.html" />
+    <link rel="next" title="Wald (or Inverse Gaussian) distribution" href="D06_Wald.html" />
+    <link rel="prev" title="Normal (Johnson \(S_N\)) distribution" href="D04_Normal.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 10, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
   </head>
   
   
@@ -219,12 +219,12 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Closed form distributions, based on the error function</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="D01_Levy.html">!!!Boost: Lévy distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D02_Lognormal.html">Boost: Lognormal (Johnson <span class="math notranslate nohighlight">\(S_L\)</span>) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D03_Moyal.html">!!!Boost: Moyal Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D04_Normal.html">Boost: Normal (Johnson <span class="math notranslate nohighlight">\(S_N\)</span>) distribution</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">Boost: Skew normal Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D06_Wald.html">Boost: Wald (or Inverse Gaussian) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D01_Levy.html">Lévy distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D02_Lognormal.html">Lognormal (Johnson <span class="math notranslate nohighlight">\(S_L\)</span>) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D03_Moyal.html">Moyal Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D04_Normal.html">Normal (Johnson <span class="math notranslate nohighlight">\(S_N\)</span>) distribution</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Skew normal Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D06_Wald.html">Wald (or Inverse Gaussian) distribution</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../C07_IncompleteGamma/index.html">Closed form distributions, based on the incomplete gamma function</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -909,7 +909,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Boost: Skew normal Distribution</h1>
+    <h1>Skew normal Distribution</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -926,8 +926,22 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.pdf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.cdf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.sf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.hf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.chf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.qtf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.isf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.mode"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.median"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.mean"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.variance"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.stdev"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.skewness"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.c_x"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.m_x"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.k_x"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.k_x()</span></code></a></li>
@@ -945,10 +959,11 @@ document.write(`
                 <article class="bd-article">
                   
   <p></p>
-<section id="boost-skew-normal-distribution">
-<span id="rst-dist-skewnormal"></span><h1>Boost: Skew normal Distribution<a class="headerlink" href="#boost-skew-normal-distribution" title="Link to this heading">#</a></h1>
-<p>The following functions return the pdf, cdf, qtf or boost class of the skew normal distribution with location <span class="math notranslate nohighlight">\(a \in \mathbb{R}\)</span>,  scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>,  shape <span class="math notranslate nohighlight">\(c \in \mathbb{R}\)</span>,  and the support interval <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id992" title="Wikipedia. Skew normal distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Skew_normal_distribution.">1192</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1468" title="Wolfram Language Documentation. SkewNormal Distribution. Wolfram Research, 2005. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/SkewNormalDistribution.html.">257</a>]</span>,  BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id331" title="P. A. Bristow and H. Holin. Skew Normal Distribution. Boost Math Toolkit Library, 2015. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/1_74_0/libs/math/doc/html/math_toolkit/dist_ref/dists/skew_normal_dist.html.">86</a>]</span>, <span id="id4">Haas [<a class="reference internal" href="../../99BackMatter/index.html#id115" title="M. Haas. A note on the moments of the skew-normal distribution. Economics Bulletin, 32(4):3306–3312, 2012.">360</a>]</span>.</p>
+<section id="skew-normal-distribution">
+<span id="rst-dist-skewnormal"></span><h1>Skew normal Distribution<a class="headerlink" href="#skew-normal-distribution" title="Link to this heading">#</a></h1>
+<p>The skew normal distribution is a continuous probability distribution with location <span class="math notranslate nohighlight">\(a \in \mathbb{R}\)</span>,  scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>,  shape <span class="math notranslate nohighlight">\(c \in \mathbb{R}\)</span>,  and the support interval <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id992" title="Wikipedia. Skew normal distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Skew_normal_distribution.">1190</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1468" title="Wolfram Language Documentation. SkewNormal Distribution. Wolfram Research, 2005. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/SkewNormalDistribution.html.">257</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id331" title="P. A. Bristow and H. Holin. Skew Normal Distribution. Boost Math Toolkit Library, 2015. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/1_74_0/libs/math/doc/html/math_toolkit/dist_ref/dists/skew_normal_dist.html.">86</a>]</span>, <span id="id4">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id439" title="V. Witkovský. SkewNormal Distribution. CharFunTool: The characteristic functions toolbox, 2018. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_SkewNormal.m.">1506</a>]</span>, <span id="id5">Haas [<a class="reference internal" href="../../99BackMatter/index.html#id115" title="M. Haas. A note on the moments of the skew-normal distribution. Economics Bulletin, 32(4):3306–3312, 2012.">359</a>]</span>.</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_SkewNormal.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-skewnormalpdf">
 <dt class="sig sig-object py" id="math53.skewnormal_pdf">
@@ -956,12 +971,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the skew normal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = \frac{2}{b} \phi \left(\frac{x-a}{b}\right)  \Phi \left(c \left(\frac{x-a}{b}\right)\right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;SkewnormalPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">SkewnormalPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_skewnormal(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">skewnormal_pdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.10680503644713452</span>
+<span class="go">     dreal: 0.10680503644713457</span>
+<span class="go">       fpm: 0.106805036447135</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -973,12 +991,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}(x)\)</span>, the value of the cumulative distribution function (<a class="reference internal" href="../C02_BaseClass.html#dist-cdf"><span class="std std-ref">Cdf</span></a>) of the skew normal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}(x) = \Phi \left(\frac{x-a}{b}\right) -  2T \left(\frac{x-a}{b}, c \right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;SkewnormalCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">SkewnormalCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_skewnormal(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">skewnormal_cdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.5026537909515889</span>
+<span class="go">     dreal: 0.502653790951589</span>
+<span class="go">       fpm: 0.5026537909515884</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -989,12 +1010,15 @@ document.write(`
 <span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">skewnormal_qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.skewnormal_qtf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}(q)\)</span>, the value of the quantile function (<a class="reference internal" href="../C02_BaseClass.html#dist-qtf"><span class="std std-ref">Qtf</span></a>) of the skew normal distribution:</p>
 <p>There is no known closed form for <span class="math notranslate nohighlight">\(\text{qtf}(q)\)</span>: it computed with Newton iterations where the starting values are from the corresponding Boost functions (in double precision).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;SkewnormalQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">SkewnormalQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_skewnormal(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">skewnormal_qtf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 7.2966588552661396</span>
+<span class="go">     dreal: 7.2966588552661396</span>
+<span class="go">       fpm: 7.29665885526614</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1003,9 +1027,13 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_skewnormal">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_skewnormal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_skewnormal" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The skew normal distribution is a continuous probability distribution with location <span class="math notranslate nohighlight">\(a \in \mathbb{R}\)</span>,  scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>,  shape <span class="math notranslate nohighlight">\(c \in \mathbb{R}\)</span>,  and the support interval <span class="math notranslate nohighlight">\((-\infty, +\infty)\)</span>.
-See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id992" title="Wikipedia. Skew normal distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Skew_normal_distribution.">1192</a>]</span>, MathWorld <span id="id6">[<a class="reference internal" href="../../99BackMatter/index.html#id1468" title="Wolfram Language Documentation. SkewNormal Distribution. Wolfram Research, 2005. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/SkewNormalDistribution.html.">257</a>]</span>, BoostMath <span id="id7">[<a class="reference internal" href="../../99BackMatter/index.html#id331" title="P. A. Bristow and H. Holin. Skew Normal Distribution. Boost Math Toolkit Library, 2015. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/1_74_0/libs/math/doc/html/math_toolkit/dist_ref/dists/skew_normal_dist.html.">86</a>]</span>, <span id="id8">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id439" title="V. Witkovský. SkewNormal Distribution. CharFunTool: The characteristic functions toolbox, 2018. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_SkewNormal.m.">1508</a>]</span>, <span id="id9">Haas [<a class="reference internal" href="../../99BackMatter/index.html#id115" title="M. Haas. A note on the moments of the skew-normal distribution. Economics Bulletin, 32(4):3306–3312, 2012.">360</a>]</span>.</p>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_skewnormal</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_skewnormal</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="c1"># create a skew normal distribution with a=-1, b=2, and c=0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_skewnormal</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=0.6</span>
+<span class="go">    mpf(&#39;0.10680503644713453&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
@@ -1015,11 +1043,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = \frac{2}{b} \phi \left(\frac{x-a}{b}\right)  \Phi \left(c \left(\frac{x-a}{b}\right)\right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_pdf.svg"><img alt="../../_images/dreal_dist_skewnormal_pdf.svg" src="../../_images/dreal_dist_skewnormal_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.113913130646616</span>
+<span class="go">    mpm:  0.11391313064661644366746820140018331986692757435547552635022412038202604426562327</span>
+<span class="go">    dpm:  0.11391313064661644366746820140018331986692757435547552635022412038202604426562328</span>
+<span class="go">    gpm:  0.1139131306466164436674682014001833198669275743554755263502241203820260442656232739</span>
+<span class="go">    apm: [0.11391313064661644366746820140018331986692757435547552635022412038202604426562327 +/- 4.60e-81]</span>
+<span class="go">  sreal:  0.1139131</span>
+<span class="go">  dreal:  0.113913130646616</span>
+<span class="go">  ereal:  0.11391313064661644367</span>
+<span class="go">  qreal:  0.113913130646616443667468201400183</span>
+<span class="go">  oreal:  0.11391313064661644366746820140018331986692757435547552635022412038202604</span>
+<span class="go">  mreal:  0.11391313064661644366746820140018331986692757435547552635022412038202604426562327</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1031,11 +1078,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}_X(x)\)</span>, the cumulative distribution function (cdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) = \Phi \left(\frac{x-a}{b}\right) -  2T \left(\frac{x-a}{b}, c \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_cdf.svg"><img alt="../../_images/dreal_dist_skewnormal_cdf.svg" src="../../_images/dreal_dist_skewnormal_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.537255399634821</span>
+<span class="go">    mpm:  0.53725539963482079731828005578269286707813021776023854490473994217259241338766865</span>
+<span class="go">    dpm:  0.53725539963482079731828005578269286707813021776023854490473994217259241338766866</span>
+<span class="go">    gpm:  0.5372553996348207973182800557826928670781302177602385449047399421725924133876686601</span>
+<span class="go">    apm: [0.53725539963482079731828005578269286707813021776023854490473994217259241338766866 +/- 6.53e-81]</span>
+<span class="go">  sreal:  0.5372554</span>
+<span class="go">  dreal:  0.537255399634821</span>
+<span class="go">  ereal:  0.5372553996348207973</span>
+<span class="go">  qreal:  0.537255399634820797318280055782693</span>
+<span class="go">  oreal:  0.53725539963482079731828005578269286707813021776023854490473994217259242</span>
+<span class="go">  mreal:  0.53725539963482079731828005578269286707813021776023854490473994217259241338766865</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1047,11 +1113,100 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function function (sf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x) = \Phi \left(-\frac{x-a}{b}\right) +  2T \left(\frac{x-a}{b}, c \right).\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_sf.svg"><img alt="../../_images/dreal_dist_skewnormal_sf.svg" src="../../_images/dreal_dist_skewnormal_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.462744600365179</span>
+<span class="go">    mpm:  0.46274460036517920268171994421730713292186978223976145509526005782740758661233135</span>
+<span class="go">    dpm:  0.46274460036517920268171994421730713292186978223976145509526005782740758661233134</span>
+<span class="go">    gpm:  0.4627446003651792026817199442173071329218697822397614550952600578274075866123313399</span>
+<span class="go">    apm: [0.46274460036517920268171994421730713292186978223976145509526005782740758661233134 +/- 4.68e-81]</span>
+<span class="go">  sreal:  0.4627446</span>
+<span class="go">  dreal:  0.462744600365179</span>
+<span class="go">  ereal:  0.46274460036517920267</span>
+<span class="go">  qreal:  0.462744600365179202681719944217307</span>
+<span class="go">  oreal:  0.46274460036517920268171994421730713292186978223976145509526005782740759</span>
+<span class="go">  mreal:  0.46274460036517920268171994421730713292186978223976145509526005782740758661233135</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_hf.svg"><img alt="../../_images/dreal_dist_skewnormal_hf.svg" src="../../_images/dreal_dist_skewnormal_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.246168470808132</span>
+<span class="go">    mpm:  0.24616847080813225648095345181905891261104451679336430543792023337958106004987345</span>
+<span class="go">    dpm:  0.24616847080813225648095345181905891261104451679336430543792023337958106004987347</span>
+<span class="go">    gpm:  0.2461684708081322564809534518190589126110445167933643054379202333795810600498734572</span>
+<span class="go">    apm: [0.24616847080813225648095345181905891261104451679336430543792023337958106004987345 +/- 8.24e-81]</span>
+<span class="go">  sreal:  0.2461685</span>
+<span class="go">  dreal:  0.246168470808132</span>
+<span class="go">  ereal:  0.24616847080813225648</span>
+<span class="go">  qreal:  0.246168470808132256480953451819059</span>
+<span class="go">  oreal:  0.24616847080813225648095345181905891261104451679336430543792023337958106</span>
+<span class="go">  mreal:  0.24616847080813225648095345181905891261104451679336430543792023337958106004987345</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_chf.svg"><img alt="../../_images/dreal_dist_skewnormal_chf.svg" src="../../_images/dreal_dist_skewnormal_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.770579996175368</span>
+<span class="go">    mpm:  0.77057999617536771162794029043864258985981965064883984514359163854494302001500879</span>
+<span class="go">    dpm:  0.77057999617536771162794029043864258985981965064883984514359163854494302001500880</span>
+<span class="go">    gpm:  0.7705799961753677116279402904386425898598196506488398451435916385449430200150087964</span>
+<span class="go">    apm: [0.77057999617536771162794029043864258985981965064883984514359163854494302001500879 +/- 8.63e-81]</span>
+<span class="go">  sreal:  0.77058</span>
+<span class="go">  dreal:  0.770579996175367</span>
+<span class="go">  ereal:  0.77057999617536771165</span>
+<span class="go">  qreal:  0.770579996175367711627940290438643</span>
+<span class="go">  oreal:  0.77057999617536771162794029043864258985981965064883984514359163854494302</span>
+<span class="go">  mreal:  0.77057999617536771162794029043864258985981965064883984514359163854494302001500877</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1062,11 +1217,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.qtf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}_X(x)\)</span>, the quantile function function (qtf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <p>There is no known closed form for <span class="math notranslate nohighlight">\(\text{qtf}_X(q)\)</span> or <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>: These functions are computed with Newton iterations where the starting values are from the corresponding Boost functions (in double precision).</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_qtf.svg"><img alt="../../_images/dreal_dist_skewnormal_qtf.svg" src="../../_images/dreal_dist_skewnormal_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  5.22399677696346</span>
+<span class="go">    mpm:  5.22399677696346147170395871820235</span>
+<span class="go">    dpm:  5.22399677696346147170395871820235</span>
+<span class="go">    gpm:  5.22399677696346147170395871820235</span>
+<span class="go">    apm: [5.2239967769634614717039587182023500000000000000000000000000000000000000000000000 +/- 8.70e-81]</span>
+<span class="go">  sreal:  5.223997</span>
+<span class="go">  dreal:  5.22399677696346</span>
+<span class="go">  ereal:  5.2239967769634614711</span>
+<span class="go">  qreal:  5.22399677696346147170395871820235</span>
+<span class="go">  oreal:  5.2239967769634614717039587182023522720279740507797368984170872166637415</span>
+<span class="go">  mreal:  5.2239967769634614717039587182023522720279740507797368984170872166637415494889994</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1077,11 +1251,345 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">isf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.isf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <p>There is no known closed form for <span class="math notranslate nohighlight">\(\text{qtf}_X(q)\)</span> or <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>: These functions are computed with Newton iterations where the starting values are from the corresponding Boost functions (in double precision).</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_skewnormal_isf.svg"><img alt="../../_images/dreal_dist_skewnormal_isf.svg" src="../../_images/dreal_dist_skewnormal_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  -2.39880613885035</span>
+<span class="go">    mpm:  -2.39880613885034896824644704642452</span>
+<span class="go">    dpm:  -2.39880613885034896824644704642452</span>
+<span class="go">    gpm:  -2.398806138850348968246447046424520000000000000000000000000000000000000000000000001</span>
+<span class="go">    apm: [-2.3988061388503489682464470464245200000000000000000000000000000000000000000000000 +/- 7.06e-81]</span>
+<span class="go">  sreal:  -2.398806</span>
+<span class="go">  dreal:  -2.39880613885035</span>
+<span class="go">  ereal:  -2.3988061388503489682</span>
+<span class="go">  qreal:  -2.39880613885034896824644704642452</span>
+<span class="go">  oreal:  -2.3988061388503489682464470464245243411629347859310148911024299550335035</span>
+<span class="go">  mreal:  -2.3988061388503489682464470464245243411629347859310148911024299550335034788483652</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution.</p>
+<p>There is no known closed form for the mode: This function is computed with Newton iterations where the starting values are from the corresponding Boost functions (in double precision).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  -0.346209311453206</span>
+<span class="go">    mpm:  -0.346209311453205974426672729103408</span>
+<span class="go">    dpm:  -0.346209311453205974426672729103408</span>
+<span class="go">    gpm:  -0.3462093114532059744266727291034080000000000000000000000000000000000000000000000001</span>
+<span class="go">    apm: [-0.34620931145320597442667272910340800000000000000000000000000000000000000000000000 +/- 9.82e-82]</span>
+<span class="go">  sreal:  -0.3462093</span>
+<span class="go">  dreal:  -0.346209311453205</span>
+<span class="go">  ereal:  -0.34620931145320597453</span>
+<span class="go">  qreal:  -0.346209311453205974426672729103408</span>
+<span class="go">  oreal:  -0.34620931145320597442667272910340787845081345047892222675496931464055125</span>
+<span class="go">  mreal:  -0.34620931145320597442667272910340787845081345047892222675496931464055124014819184</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.median">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \text{qtf}_X(0.5)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  0.276852001340336</span>
+<span class="go">    mpm:  0.276852001340336126132840156901299</span>
+<span class="go">    dpm:  0.276852001340336126132840156901299</span>
+<span class="go">    gpm:  0.2768520013403361261328401569012989999999999999999999999999999999999999999999999998</span>
+<span class="go">    apm: [0.27685200134033612613284015690129900000000000000000000000000000000000000000000000 +/- 7.64e-82]</span>
+<span class="go">  sreal:  0.2768517</span>
+<span class="go">  dreal:  0.276852001340337</span>
+<span class="go">  ereal:  0.27685200134033612624</span>
+<span class="go">  qreal:  0.276852001340336126132840156901299</span>
+<span class="go">  oreal:  0.27685200134033612613284015690129830291887270489252688972817891578057367</span>
+<span class="go">  mreal:  0.27685200134033612613284015690129830291887270489252688972817891578057367492732724</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = \mu'_1\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span> is the first raw moment of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  0.568248232305542</span>
+<span class="go">    mpm:  0.56824823230554222907793274513016518078840584114390694371854769169106155906086156</span>
+<span class="go">    dpm:  0.5682482323055422290779327451301651807884058411439069437185476916910615590608616</span>
+<span class="go">    gpm:  0.5682482323055422290779327451301651807884058411439069437185476916910615590608615555</span>
+<span class="go">    apm: [0.5682482323055422290779327451301651807884058411439069437185476916910615590608615 +/- 7.22e-80]</span>
+<span class="go">  sreal:  0.5682483</span>
+<span class="go">  dreal:  0.568248232305542</span>
+<span class="go">  ereal:  0.56824823230554222871</span>
+<span class="go">  qreal:  0.568248232305542229077932745130165</span>
+<span class="go">  oreal:  0.56824823230554222907793274513016518078840584114390694371854769169106155</span>
+<span class="go">  mreal:  0.56824823230554222907793274513016518078840584114390694371854769169106155906086155</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = \mu'_2 - (\mu'_1)^2\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span> and <span class="math notranslate nohighlight">\(\mu'_2\)</span> are the first and second raw moments of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  12.2676045526484</span>
+<span class="go">    mpm:  12.267604552648373138489298930198851037243228340763484100186612475288256189261877</span>
+<span class="go">    dpm:  12.267604552648373138489298930198851037243228340763484100186612475288256189261877</span>
+<span class="go">    gpm:  12.26760455264837313848929893019885103724322834076348410018661247528825618926187715</span>
+<span class="go">    apm: [12.267604552648373138489298930198851037243228340763484100186612475288256189261877 +/- 4.90e-79]</span>
+<span class="go">  sreal:  12.2676</span>
+<span class="go">  dreal:  12.2676045526484</span>
+<span class="go">  ereal:  12.267604552648373138</span>
+<span class="go">  qreal:  12.2676045526483731384892989301989</span>
+<span class="go">  oreal:  12.267604552648373138489298930198851037243228340763484100186612475288256</span>
+<span class="go">  mreal:  12.267604552648373138489298930198851037243228340763484100186612475288256189261877</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sigma_X = \sqrt{\text{variance}_X}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  3.50251403318365</span>
+<span class="go">    mpm:  3.5025140331836463804762681641962199082627678632435428988216951763220209575598189</span>
+<span class="go">    dpm:  3.5025140331836463804762681641962199082627678632435428988216951763220209575598189</span>
+<span class="go">    gpm:  3.502514033183646380476268164196219908262767863243542898821695176322020957559818903</span>
+<span class="go">    apm: [3.5025140331836463804762681641962199082627678632435428988216951763220209575598189 +/- 5.36e-80]</span>
+<span class="go">  sreal:  3.502514</span>
+<span class="go">  dreal:  3.50251403318365</span>
+<span class="go">  ereal:  3.5025140331836463804</span>
+<span class="go">  qreal:  3.50251403318364638047626816419622</span>
+<span class="go">  oreal:  3.502514033183646380476268164196219908262767863243542898821695176322021</span>
+<span class="go">  mreal:  3.5025140331836463804762681641962199082627678632435428988216951763220209575598189</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \frac{\mu'_3 - 3\mu'_1\mu'_2 + 2{\mu'_1}^3}{\sigma_X^3}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span>, <span class="math notranslate nohighlight">\(\mu'_2\)</span>, and <span class="math notranslate nohighlight">\(\mu'_3\)</span> are the first, second, and third raw moments of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  0.453825563959382</span>
+<span class="go">    mpm:  0.45382556395938175851197676043440481192911397909591761865542023040105206552758373</span>
+<span class="go">    dpm:  0.45382556395938175851197676043440481192911397909591761865542023040105206552758373</span>
+<span class="go">    gpm:  0.4538255639593817585119767604344048119291139790959176186554202304010520655275837276</span>
+<span class="go">    apm: [0.453825563959381758511976760434404811929113979095917618655420230401052065527584 +/- 4.22e-79]</span>
+<span class="go">  sreal:  0.4538255</span>
+<span class="go">  dreal:  0.453825563959382</span>
+<span class="go">  ereal:  0.45382556395938175841</span>
+<span class="go">  qreal:  0.453825563959381758511976760434405</span>
+<span class="go">  oreal:  0.45382556395938175851197676043440481192911397909591761865542023040105207</span>
+<span class="go">  mreal:  0.45382556395938175851197676043440481192911397909591761865542023040105206552758371</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = \frac{\mu'_4 - 4\mu'_1\mu'_3 + 6{\mu'_1}^2\mu'_2 - 3{\mu'_1}^4}{\sigma_X^4}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span>, <span class="math notranslate nohighlight">\(\mu'_2\)</span>, <span class="math notranslate nohighlight">\(\mu'_3\)</span>, and <span class="math notranslate nohighlight">\(\mu'_4\)</span> are the first, second, third, and fourth raw moments of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  3.30505027290279</span>
+<span class="go">    mpm:  3.3050502729027925728725010639931598140527348967813796285160087832399856551861925</span>
+<span class="go">    dpm:  3.3050502729027925728725010639931598140527348967813796285160087832399856551861929</span>
+<span class="go">    gpm:  3.305050272902792572872501063993159814052734896781379628516008783239985655186192453</span>
+<span class="go">    apm: [3.305050272902792572872501063993159814052734896781379628516008783239985655186192 +/- 9.38e-79]</span>
+<span class="go">  sreal:  3.30505</span>
+<span class="go">  dreal:  3.30505027290279</span>
+<span class="go">  ereal:  3.3050502729027925728</span>
+<span class="go">  qreal:  3.30505027290279257287250106399316</span>
+<span class="go">  oreal:  3.3050502729027925728725010639931598140527348967813796285160087832399856</span>
+<span class="go">  mreal:  3.3050502729027925728725010639931598140527348967813796285160087832399856551861925</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  \sqrt{\text{Kurtosis}_X} - 3\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  0.305050272902793</span>
+<span class="go">    mpm:  0.30505027290279257287250106399315981405273489678137962851600878323998565518619245</span>
+<span class="go">    dpm:  0.30505027290279257287250106399315981405273489678137962851600878323998565518619287</span>
+<span class="go">    gpm:  0.305050272902792572872501063993159814052734896781379628516008783239985655186192452</span>
+<span class="go">    apm: [0.305050272902792572872501063993159814052734896781379628516008783239985655186192 +/- 9.38e-79]</span>
+<span class="go">  sreal:  0.3050503</span>
+<span class="go">  dreal:  0.305050272902793</span>
+<span class="go">  ereal:  0.30505027290279257291</span>
+<span class="go">  qreal:  0.30505027290279257287250106399316</span>
+<span class="go">  oreal:  0.30505027290279257287250106399315981405273489678137962851600878323998565</span>
+<span class="go">  mreal:  0.30505027290279257287250106399315981405273489678137962851600878323998565518619245</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = \text{ctx.lowestvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  -1.79769313486232E+308</span>
+<span class="go">    mpm:  -2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  -9E+999999999999999999</span>
+<span class="go">    gpm:  -2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [-2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  -3.402823E+38</span>
+<span class="go">  dreal:  -1.79769313486232E+308</span>
+<span class="go">  ereal:  -1.189731495357231765e+4932</span>
+<span class="go">  qreal:  -1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  -1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  -1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = -\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  -INF</span>
+<span class="go">    mpm:  -inf</span>
+<span class="go">    dpm:  -Infinity</span>
+<span class="go">    gpm:  -inf</span>
+<span class="go">    apm: [+/- inf]</span>
+<span class="go">  sreal:  -∞</span>
+<span class="go">  dreal:  -∞</span>
+<span class="go">  ereal:  -inf</span>
+<span class="go">  qreal:  -inf</span>
+<span class="go">  oreal:  -inf</span>
+<span class="go">  mreal:  -INF</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_skewnormal.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X = +\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  INF</span>
+<span class="go">    mpm:  inf</span>
+<span class="go">    dpm:  Infinity</span>
+<span class="go">    gpm:  inf</span>
+<span class="go">    apm: [+/- inf]</span>
+<span class="go">  sreal:  ∞</span>
+<span class="go">  dreal:  ∞</span>
+<span class="go">  ereal:  inf</span>
+<span class="go">  qreal:  inf</span>
+<span class="go">  oreal:  inf</span>
+<span class="go">  mreal:  INF</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1092,12 +1600,25 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">c_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.c_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <div class="math notranslate nohighlight">
-\[C_X(t) = 2 \exp \left( ita - \frac{b^2 t^2}{2}  \right) \Phi(it bd).\]</div>
+\[C_X(t) = 2 \exp \left( it \cdot a - \frac{b^2 t^2}{2}  \right) \Phi(it \cdot b d), \quad \text{where }d = \frac{c}{\sqrt{1+c^2}}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">13</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">],</span> <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_skewnormal_c_x.svg"><img alt="../../_images/fpm_dist_skewnormal_c_x.svg" src="../../_images/fpm_dist_skewnormal_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (0.0120435382677914, -0.0255704426952444)</span>
+<span class="go">    mpm:  (0.012043538267792354788361201293068304, -0.025570442695246431626333349801549277)</span>
+<span class="go">    dpm:  (0.012043538267792354788361201293068307, -0.025570442695246431626333349801549284)</span>
+<span class="go">    gpm:  (0.012043538267792354788361201293068304142, -0.025570442695246431626333349801549276428)</span>
+<span class="go">    apm: ([0.01204353826779235478836120129306830 +/- 6.28e-36], [-0.02557044269524643162633334980154928 +/- 7.90e-36])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1108,12 +1629,25 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">m_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.m_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(M_X(t)\)</span>, the moment generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <div class="math notranslate nohighlight">
-\[M_X(t) = 2 \exp \left( ta + \frac{b^2 t^2}{2}  \right) \Phi(t bd).\]</div>
+\[M_X(t) = 2 \exp \left( t \cdot a + \frac{b^2 t^2}{2}  \right) \Phi(t \cdot b d), \quad \text{where }d = \frac{c}{\sqrt{1+c^2}}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the moment generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_m_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_m_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;m_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_skewnormal_m_x.svg"><img alt="../../_images/fpm_dist_skewnormal_m_x.svg" src="../../_images/fpm_dist_skewnormal_m_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">t</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">m_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  3354.70354412849</span>
+<span class="go">    mpm:  3354.703544128490605581521218418532183734663798694492371309868734160054438138267</span>
+<span class="go">    dpm:  3354.7035441284906055815212184185321837346637986944923713098687341600544381382669</span>
+<span class="go">    gpm:  3354.703544128490605581521218418532183734663798694492371309868734160054438138267018</span>
+<span class="go">    apm: [3354.703544128490605581521218418532183734663798694492371309868734160054438138267 +/- 3.34e-76]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1121,15 +1655,28 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <p></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_skewnormal.k_x">
-<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.k_x" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.k_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(K_X(t)\)</span>, the cumulant generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
 <div class="math notranslate nohighlight">
-\[K_X(t) =  ta + \frac{b^2 t^2}{2} + \log \left( 2 \Phi(t bd) \right).\]</div>
+\[K_X(t) =  t \cdot a + \frac{b^2 t^2}{2} + \log \left( 2 \Phi(t \cdot b d) \right), \quad \text{where }d = \frac{c}{\sqrt{1+c^2}}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D05_Skewnormal.py">D05_Skewnormal.py</a> produces a plot of the cumulant generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_k_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_k_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;k_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_skewnormal_k_x.svg"><img alt="../../_images/fpm_dist_skewnormal_k_x.svg" src="../../_images/fpm_dist_skewnormal_k_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">t</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  8.11811868309578</span>
+<span class="go">    mpm:  8.11811868309577977539430579753484607393422203435299565547494550988177278922337396384638253</span>
+<span class="go">    dpm:  8.11811868309577977539430579753484607393422203435299565547494550988177278922337396384638253</span>
+<span class="go">    gpm:  8.118118683095779775394305797534846073934222034352995655474945509881772789223373963846382534</span>
+<span class="go">    apm: [8.1181186830957797753943057975348460739342220343529956554749455098817727892233739638463825 +/- 3.79e-89]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1139,14 +1686,43 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dt class="sig sig-object py" id="dist_skewnormal.moments">
 <span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.moments" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution:</p>
+<p>For even moments, the raw moments are equal to those of the standard normal distribution:</p>
 <div class="math notranslate nohighlight">
-\[\mu'_{2r+1} = \sqrt{\frac{2}{\pi}} \frac{(2r+1)!}{2^r r!} \sum_{j=0}^{r} (-1)^j \binom{r}{j} \frac{d^{2j+1}}{2j+1}\]</div>
-<p>The even moments are equal to those of the standard normal. Hass 2012: Odd Moments</p>
+\[\mu'_{k} = \sum_{m=0}^{k} \binom{k}{m} \mu^m \sigma^{k-m} (k-m-1)!!,\]</div>
+<p>For odd moments, the raw moments are given by the following formula (Haas 2012):</p>
+<div class="math notranslate nohighlight">
+\[\mu'_{2r+1} = \sqrt{\frac{2}{\pi}} \frac{(2r+1)!}{2^r r!} \sum_{j=0}^{r} (-1)^j \binom{r}{j} \frac{d^{2j+1}}{2j+1}, \quad \text{where }d = \frac{c}{\sqrt{1+c^2}}.\]</div>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]:  0.568248232305542</span>
+<span class="go">    mpm, mu[1]:  0.5682482323055422290779327451301651807884058411439069437185476916910616</span>
+<span class="go">    dpm, mu[1]:  0.568248232305542229077932745130165180788405841143906943718547691691062</span>
+<span class="go">    gpm, mu[1]:  0.5682482323055422290779327451301651807884058411439069437185476916910615704</span>
+<span class="go">    apm, mu[1]: [0.568248232305542229077932745130165180788405841143906943718547691691061 +/- 6.78e-70]</span>
+
+<span class="go">    fpm, mu[2]:  12.5905106061667</span>
+<span class="go">    mpm, mu[2]:  12.59051060616674662553240352921900891526956495313655833768871384985363</span>
+<span class="go">    dpm, mu[2]:  12.59051060616674662553240352921900891526956495313655833768871384985363</span>
+<span class="go">    gpm, mu[2]:  12.59051060616674662553240352921900891526956495313655833768871384985363065</span>
+<span class="go">    apm, mu[2]: [12.59051060616674662553240352921900891526956495313655833768871384985363 +/- 3.11e-69]</span>
+
+<span class="go">    fpm, mu[3]:  40.5963550490545</span>
+<span class="go">    mpm, mu[3]:  40.59635504905446278439048510067354482464927897380036938492091071866705</span>
+<span class="go">    dpm, mu[3]:  40.5963550490544627843904851006735448246492789738003693849209107186672</span>
+<span class="go">    gpm, mu[3]:  40.59635504905446278439048510067354482464927897380036938492091071866704856</span>
+<span class="go">    apm, mu[3]: [40.5963550490544627843904851006735448246492789738003693849209107186670 +/- 6.99e-68]</span>
+
+<span class="go">    fpm, mu[4]:  565.585357589344</span>
+<span class="go">    mpm, mu[4]:  565.5853575893435680681476517400331411545043140014794672241553727812647</span>
+<span class="go">    dpm, mu[4]:  565.585357589343568068147651740033141154504314001479467224155372781263</span>
+<span class="go">    gpm, mu[4]:  565.5853575893435680681476517400331411545043140014794672241553727812647232</span>
+<span class="go">    apm, mu[4]: [565.585357589343568068147651740033141154504314001479467224155372781265 +/- 4.77e-67]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1156,11 +1732,37 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dt class="sig sig-object py" id="dist_skewnormal.cumulants">
 <span class="sig-prename descclassname"><span class="pre">dist_skewnormal.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_skewnormal.cumulants" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a skew normal distribution. The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">mp_skewnormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>  <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_skewnormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]:  0.568248232305542</span>
+<span class="go">    mpm, kappa[1]:  0.5682482323055422290779327451301651807884058411439069437185476916910616</span>
+<span class="go">    dpm, kappa[1]:  0.568248232305542229077932745130165180788405841143906943718547691691062</span>
+<span class="go">    gpm, kappa[1]:  0.5682482323055422290779327451301651807884058411439069437185476916910615704</span>
+<span class="go">    apm, kappa[1]: [0.568248232305542229077932745130165180788405841143906943718547691691061 +/- 6.78e-70]</span>
+
+<span class="go">    fpm, kappa[2]:  12.2676045526484</span>
+<span class="go">    mpm, kappa[2]:  12.26760455264837313848929893019885103724322834076348410018661247528826</span>
+<span class="go">    dpm, kappa[2]:  12.26760455264837313848929893019885103724322834076348410018661247528826</span>
+<span class="go">    gpm, kappa[2]:  12.26760455264837313848929893019885103724322834076348410018661247528825614</span>
+<span class="go">    apm, kappa[2]: [12.26760455264837313848929893019885103724322834076348410018661247528826 +/- 4.87e-69]</span>
+
+<span class="go">    fpm, kappa[3]:  19.4997304499443</span>
+<span class="go">    mpm, kappa[3]:  19.49973044994430765323095847486798059813683461182520644556188217905511</span>
+<span class="go">    dpm, kappa[3]:  19.49973044994430765323095847486798059813683461182520644556188217905525</span>
+<span class="go">    gpm, kappa[3]:  19.49973044994430765323095847486798059813683461182520644556188217905511003</span>
+<span class="go">    apm, kappa[3]: [19.4997304499443076532309584748679805981368346118252064455618821790551 +/- 4.85e-68]</span>
+
+<span class="go">    fpm, kappa[4]:  45.9082728216875</span>
+<span class="go">    mpm, kappa[4]:  45.90827282168754305961323877070658353869749588535440306722429579287754</span>
+<span class="go">    dpm, kappa[4]:  45.9082728216875430596132387707065835386974958853544030672242957928754</span>
+<span class="go">    gpm, kappa[4]:  45.90827282168754305961323877070658353869749588535440306722429579287755048</span>
+<span class="go">    apm, kappa[4]: [45.908272821687543059613238770706583538697495885354403067224295792878 +/- 9.55e-67]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1184,7 +1786,7 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Boost: Normal (Johnson <span class="math notranslate nohighlight">\(S_N\)</span>) distribution</p>
+        <p class="prev-next-title">Normal (Johnson <span class="math notranslate nohighlight">\(S_N\)</span>) distribution</p>
       </div>
     </a>
     <a class="right-next"
@@ -1192,7 +1794,7 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Boost: Wald (or Inverse Gaussian) distribution</p>
+        <p class="prev-next-title">Wald (or Inverse Gaussian) distribution</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1219,8 +1821,22 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.pdf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.cdf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.sf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.hf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.chf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.qtf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.isf"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.mode"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.median"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.mean"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.variance"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.stdev"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.skewness"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.c_x"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.m_x"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_skewnormal.k_x"><code class="docutils literal notranslate"><span class="pre">dist_skewnormal.k_x()</span></code></a></li>
@@ -1259,7 +1875,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 10, 2026.
+  Last updated on Dec 12, 2026.
   <br/>
 </p>
   </div>

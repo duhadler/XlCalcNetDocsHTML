@@ -124,7 +124,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_cauchy.pdf(x)
 
@@ -171,7 +171,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_cauchy.cdf(x)
 
@@ -222,7 +222,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_cauchy.sf(x)
 
@@ -363,7 +363,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_cauchy.qtf(q)
 
@@ -417,7 +417,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_cauchy.isf(q)
 
@@ -473,7 +473,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 .. method:: dist_cauchy.mode()
 
-    Returns the mode of a random variable `X`, following an Gumbel distribution. 
+    Returns the mode of a random variable `X`, following an Cauchy distribution. 
 
     .. math:: \text{mode}_X = a
 
@@ -502,7 +502,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 .. method:: dist_cauchy.median()
 
-    Returns the median of a random variable `X`, following an Gumbel distribution:
+    Returns the median of a random variable `X`, following an Cauchy distribution:
 
     .. math:: \text{median}_X = a
 
@@ -577,7 +577,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 .. method:: dist_cauchy.support_lower_endpoint()
 
-    Returns the lower endpoint of the support of a random variable `X`, following an Gumbel distribution:
+    Returns the lower endpoint of the support of a random variable `X`, following an Cauchy distribution:
 
     .. math:: \text{SupportLowerEndpoint}_X = -\infty
 
@@ -605,7 +605,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 .. method:: dist_cauchy.support_upper_endpoint()
 
-    Returns the upper endpoint of the support of a random variable `X`, following an Gumbel distribution:
+    Returns the upper endpoint of the support of a random variable `X`, following an Cauchy distribution:
 
     .. math:: \text{SupportUpperEndpoint}_X =  \infty
 
@@ -633,7 +633,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 .. method:: dist_cauchy.range_lower_endpoint()
 
-    Returns the lower endpoint of the range of a random variable `X`, following an Gumbel distribution:
+    Returns the lower endpoint of the range of a random variable `X`, following an Cauchy distribution:
 
     .. math:: \text{RangeLowerEndpoint}_X = -\infty
 
@@ -661,7 +661,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 .. method:: dist_cauchy.range_upper_endpoint()
 
-    Returns the upper endpoint of the range of a random variable `X`, following an Gumbel distribution:
+    Returns the upper endpoint of the range of a random variable `X`, following an Cauchy distribution:
 
     .. math:: \text{RangeUpperEndpoint}_X = +\infty
 
@@ -693,7 +693,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_cauchy.c_x(t)
 
@@ -731,8 +731,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
             apm: ([0.073121965598059632365991398510155985 +/- 4.95e-37], [-0.11388071406436808922861893029680009 +/- 5.03e-36])
 
 
-
-
+|newpage|
 
 .. method:: dist_cauchy.m_x(t)
 

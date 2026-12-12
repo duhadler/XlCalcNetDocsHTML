@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boost: Lognormal (Johnson \(S_L\)) distribution &#8212; XlCalcNet 1.7.0 documentation</title>
+    <title>Lognormal (Johnson \(S_L\)) distribution &#8212; XlCalcNet 1.8.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=62544db9"></script>
+    <script src="../../_static/documentation_options.js?v=72d4789a"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -49,11 +49,11 @@
     <script src="../../_static/custom-icon.js?v=74687d30"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="!!!Boost: Moyal Distribution" href="D03_Moyal.html" />
-    <link rel="prev" title="!!!Boost: Lévy distribution" href="D01_Levy.html" />
+    <link rel="next" title="Moyal Distribution" href="D03_Moyal.html" />
+    <link rel="prev" title="Lévy distribution" href="D01_Levy.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 10, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
   </head>
   
   
@@ -219,12 +219,12 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Closed form distributions, based on the error function</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="D01_Levy.html">!!!Boost: Lévy distribution</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">Boost: Lognormal (Johnson <span class="math notranslate nohighlight">\(S_L\)</span>) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D03_Moyal.html">!!!Boost: Moyal Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D04_Normal.html">Boost: Normal (Johnson <span class="math notranslate nohighlight">\(S_N\)</span>) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D05_SkewNormal.html">Boost: Skew normal Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D06_Wald.html">Boost: Wald (or Inverse Gaussian) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D01_Levy.html">Lévy distribution</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Lognormal (Johnson <span class="math notranslate nohighlight">\(S_L\)</span>) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D03_Moyal.html">Moyal Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D04_Normal.html">Normal (Johnson <span class="math notranslate nohighlight">\(S_N\)</span>) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D05_SkewNormal.html">Skew normal Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D06_Wald.html">Wald (or Inverse Gaussian) distribution</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../C07_IncompleteGamma/index.html">Closed form distributions, based on the incomplete gamma function</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -909,7 +909,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Boost: Lognormal (Johnson S_L) distribution</h1>
+    <h1>Lognormal (Johnson S_L) distribution</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -926,8 +926,22 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.pdf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.cdf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.sf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.hf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.chf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.qtf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.isf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.mode"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.median"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.mean"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.variance"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.stdev"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.skewness"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.c_x"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.m_x"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.k_x"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.k_x()</span></code></a></li>
@@ -945,10 +959,11 @@ document.write(`
                 <article class="bd-article">
                   
   <p></p>
-<section id="boost-lognormal-johnson-s-l-distribution">
-<span id="rst-dist-lognormal"></span><h1>Boost: Lognormal (Johnson <span class="math notranslate nohighlight">\(S_L\)</span>) distribution<a class="headerlink" href="#boost-lognormal-johnson-s-l-distribution" title="Link to this heading">#</a></h1>
-<p>The following functions return the pdf, cdf, qtf or boost class of the lognormal distribution with location <span class="math notranslate nohighlight">\(a \in \mathbb{R}\)</span>,  scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0, +\infty)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id971" title="Wikipedia. Log-normal distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Log-normal_distribution.">1159</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1450" title="E. W. Weisstein. Log Normal Distribution. From MathWorld - A Wolfram Web Resource, 2005. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/LogNormalDistribution.html.">829</a>]</span>,  BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id317" title="P. A. Bristow and H. Holin. Log Normal Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/lognormal_dist.html.">61</a>]</span>, <span id="id4">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.19).</p>
+<section id="lognormal-johnson-s-l-distribution">
+<span id="rst-dist-lognormal"></span><h1>Lognormal (Johnson <span class="math notranslate nohighlight">\(S_L\)</span>) distribution<a class="headerlink" href="#lognormal-johnson-s-l-distribution" title="Link to this heading">#</a></h1>
+<p>The lognormal distribution is a continuous probability distribution  with location <span class="math notranslate nohighlight">\(a \in \mathbb{R}\)</span>,  scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0, +\infty)\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id971" title="Wikipedia. Log-normal distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Log-normal_distribution.">1157</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1450" title="E. W. Weisstein. Log Normal Distribution. From MathWorld - A Wolfram Web Resource, 2005. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/LogNormalDistribution.html.">828</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id317" title="P. A. Bristow and H. Holin. Log Normal Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/lognormal_dist.html.">61</a>]</span>, <span id="id4">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id427" title="V. Witkovský. Log Normal Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cfX_LogNormal.m.">1483</a>]</span>, R (Statistical System) <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id868" title="R Core Team. The Log Normal Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Lognormal.">528</a>]</span>, <span id="id6">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.19).</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-lognormalpdf">
 <dt class="sig sig-object py" id="math53.lognormal_pdf">
@@ -956,12 +971,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = \frac{1}{b x \sqrt{2\pi}} \exp \left(- \frac{(\log(x) - a)^2}{2b^2}\right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;LognormalPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">LognormalPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_lognormal(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">lognormal_pdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.3226550328327373</span>
+<span class="go">     dreal: 0.32265503283273733</span>
+<span class="go">       fpm: 0.322655032832737</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -973,12 +991,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}(x)\)</span>, the value of the cumulative distribution function (<a class="reference internal" href="../C02_BaseClass.html#dist-cdf"><span class="std std-ref">Cdf</span></a>) of the lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}(x) = \frac{1}{2} \text{erfc} \left( -\frac{\log(x) - a}{b\sqrt{2}}\right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;LognormalCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">LognormalCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_lognormal(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">lognormal_cdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.5966119573959481</span>
+<span class="go">     dreal: 0.5966119573959481</span>
+<span class="go">       fpm: 0.596611957395946</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -990,12 +1011,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}(q)\)</span>, the value of the quantile function (<a class="reference internal" href="../C02_BaseClass.html#dist-qtf"><span class="std std-ref">Qtf</span></a>) of the lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{qtf}(q) = \exp \left( a - b \sqrt{2} \cdot \text{erfc}^{-1}(2q) \right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;LognormalQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">LognormalQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_lognormal(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">lognormal_qtf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 4.773611427360319</span>
+<span class="go">     dreal: 4.773611427360319</span>
+<span class="go">       fpm: 4.773611427360319</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1004,9 +1028,13 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_lognormal">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_lognormal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_lognormal" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The lognormal distribution is a continuous probability distribution  with location <span class="math notranslate nohighlight">\(a \in \mathbb{R}\)</span>,  scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0, +\infty)\)</span>.
-See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id971" title="Wikipedia. Log-normal distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Log-normal_distribution.">1159</a>]</span>, MathWorld <span id="id6">[<a class="reference internal" href="../../99BackMatter/index.html#id1450" title="E. W. Weisstein. Log Normal Distribution. From MathWorld - A Wolfram Web Resource, 2005. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/LogNormalDistribution.html.">829</a>]</span>, BoostMath <span id="id7">[<a class="reference internal" href="../../99BackMatter/index.html#id317" title="P. A. Bristow and H. Holin. Log Normal Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/lognormal_dist.html.">61</a>]</span>, <span id="id8">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id427" title="V. Witkovský. Log Normal Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cfX_LogNormal.m.">1485</a>]</span>, R (Statistical System) <span id="id9">[<a class="reference internal" href="../../99BackMatter/index.html#id868" title="R Core Team. The Log Normal Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Lognormal.">529</a>]</span>.</p>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_lognormal</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_lognormal</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># create a Lognormal distribution with a=-1 and b=2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_lognormal</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=0.6</span>
+<span class="go">    mpf(&#39;0.32265503283273733&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
@@ -1016,11 +1044,29 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = \frac{1}{b x \sqrt{2\pi}} \exp \left(- \frac{(\log(x) - a)^2}{2b^2}\right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+<span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_pdf.svg"><img alt="../../_images/dreal_dist_lognormal_pdf.svg" src="../../_images/dreal_dist_lognormal_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.322655032832737</span>
+<span class="go">    mpm:  0.32265503283273729556528995090519906760772981795192083313684649588448094626086838</span>
+<span class="go">    dpm:  0.32265503283273729556528995090519906760772981795192083313684649588448094626086838</span>
+<span class="go">    gpm:  0.3226550328327372955652899509051990676077298179519208331368464958844809462608683792</span>
+<span class="go">    apm: [0.32265503283273729556528995090519906760772981795192083313684649588448094626086838 +/- 3.45e-81]</span>
+<span class="go">  sreal:  0.322655</span>
+<span class="go">  dreal:  0.322655032832737</span>
+<span class="go">  ereal:  0.32265503283273729555</span>
+<span class="go">  qreal:  0.322655032832737295565289950905199</span>
+<span class="go">  oreal:  0.32265503283273729556528995090519906760772981795192083313684649588448095</span>
+<span class="go">  mreal:  0.32265503283273729556528995090519906760772981795192083313684649588448094626086838</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1032,11 +1078,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}_X(x)\)</span>, the cumulative distribution function (cdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) = \frac{1}{2} \text{erfc} \left( -\frac{\log(x) - a}{b\sqrt{2}}\right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_cdf.svg"><img alt="../../_images/dreal_dist_lognormal_cdf.svg" src="../../_images/dreal_dist_lognormal_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.596611957395946</span>
+<span class="go">    mpm:  0.59661195739594804876501539710558144110826385065777156221757345866667407046958789</span>
+<span class="go">    dpm:  0.59661195739594804876501539710558144110826385065777156221757345866667407046958790</span>
+<span class="go">    gpm:  0.5966119573959480487650153971055814411082638506577715622175734586666740704695878998</span>
+<span class="go">    apm: [0.59661195739594804876501539710558144110826385065777156221757345866667407046958789 +/- 6.83e-81]</span>
+<span class="go">  sreal:  0.596612</span>
+<span class="go">  dreal:  0.596611957395948</span>
+<span class="go">  ereal:  0.59661195739594804875</span>
+<span class="go">  qreal:  0.596611957395948048765015397105581</span>
+<span class="go">  oreal:  0.59661195739594804876501539710558144110826385065777156221757345866667407</span>
+<span class="go">  mreal:  0.59661195739594804876501539710558144110826385065777156221757345866667407046958788</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1048,11 +1113,100 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function (sf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x) = \frac{1}{2} \text{erfc} \left( \frac{\log(x) - a}{b\sqrt{2}}\right).\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_sf.svg"><img alt="../../_images/dreal_dist_lognormal_sf.svg" src="../../_images/dreal_dist_lognormal_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.403388042604054</span>
+<span class="go">    mpm:  0.40338804260405195123498460289441855889173614934222843778242654133332592953041211</span>
+<span class="go">    dpm:  0.40338804260405195123498460289441855889173614934222843778242654133332592953041212</span>
+<span class="go">    gpm:  0.4033880426040519512349846028944185588917361493422284377824265413333259295304121149</span>
+<span class="go">    apm: [0.40338804260405195123498460289441855889173614934222843778242654133332592953041211 +/- 5.25e-81]</span>
+<span class="go">  sreal:  0.403388</span>
+<span class="go">  dreal:  0.403388042604052</span>
+<span class="go">  ereal:  0.40338804260405195122</span>
+<span class="go">  qreal:  0.403388042604051951234984602894419</span>
+<span class="go">  oreal:  0.40338804260405195123498460289441855889173614934222843778242654133332593</span>
+<span class="go">  mreal:  0.40338804260405195123498460289441855889173614934222843778242654133332592953041212</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_hf.svg"><img alt="../../_images/dreal_dist_lognormal_hf.svg" src="../../_images/dreal_dist_lognormal_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.799862660156835</span>
+<span class="go">    mpm:  0.79986266015683899469073994167221964317109148633165750204262216502969951551379695</span>
+<span class="go">    dpm:  0.79986266015683899469073994167221964317109148633165750204262216502969951551379694</span>
+<span class="go">    gpm:  0.7998626601568389946907399416722196431710914863316575020426221650296995155137969452</span>
+<span class="go">    apm: [0.7998626601568389946907399416722196431710914863316575020426221650296995155137969 +/- 5.67e-80]</span>
+<span class="go">  sreal:  0.7998627</span>
+<span class="go">  dreal:  0.799862660156839</span>
+<span class="go">  ereal:  0.7998626601568389947</span>
+<span class="go">  qreal:  0.79986266015683899469073994167222</span>
+<span class="go">  oreal:  0.79986266015683899469073994167221964317109148633165750204262216502969952</span>
+<span class="go">  mreal:  0.79986266015683899469073994167221964317109148633165750204262216502969951551379695</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_chf.svg"><img alt="../../_images/dreal_dist_lognormal_chf.svg" src="../../_images/dreal_dist_lognormal_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.907856295438147</span>
+<span class="go">    mpm:  0.9078562954381519480306796732443733600723890110594925320114119434903565655266295</span>
+<span class="go">    dpm:  0.90785629543815194803067967324437336007238901105949253201141194349035656552662949</span>
+<span class="go">    gpm:  0.9078562954381519480306796732443733600723890110594925320114119434903565655266294966</span>
+<span class="go">    apm: [0.90785629543815194803067967324437336007238901105949253201141194349035656552662950 +/- 8.51e-81]</span>
+<span class="go">  sreal:  0.9078563</span>
+<span class="go">  dreal:  0.907856295438152</span>
+<span class="go">  ereal:  0.90785629543815194809</span>
+<span class="go">  qreal:  0.907856295438151948030679673244373</span>
+<span class="go">  oreal:  0.90785629543815194803067967324437336007238901105949253201141194349035654</span>
+<span class="go">  mreal:  0.9078562954381519480306796732443733600723890110594925320114119434903565655266295</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1064,11 +1218,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}_X(x)\)</span>, the quantile function (qtf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) = \exp \left( a - b \sqrt{2} \cdot \text{erfc}^{-1}(2q) \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_qtf.svg"><img alt="../../_images/dreal_dist_lognormal_qtf.svg" src="../../_images/dreal_dist_lognormal_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  4.77361142736032</span>
+<span class="go">    mpm:  4.7736114273603183523144306487146083254639380506136725095774806815176173817895172</span>
+<span class="go">    dpm:  0.36787944117144232159552377016146086744581113103176783450783680169746149574489980</span>
+<span class="go">    gpm:  4.773611427360318352314430648714608325463938050613672509577480681517617381789517189</span>
+<span class="go">    apm: [4.773611427360318352314430648714608325463938050613672509577480681517617381789517 +/- 3.10e-79]</span>
+<span class="go">  sreal:  4.773611</span>
+<span class="go">  dreal:  4.77361142736032</span>
+<span class="go">  ereal:  4.7736114273603183493</span>
+<span class="go">  qreal:  4.77361142736031835231443064871461</span>
+<span class="go">  oreal:  4.7736114273603183523144306487146083254639380506136725095774806815176174</span>
+<span class="go">  mreal:  4.7736114273603183523144306487146083254639380506136725095774806815176173817895174</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1080,11 +1253,342 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) = \exp \left( a + b \sqrt{2} \cdot \text{erfc}^{-1}(2q) \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_lognormal_isf.svg"><img alt="../../_images/dreal_dist_lognormal_isf.svg" src="../../_images/dreal_dist_lognormal_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.0283507120962817</span>
+<span class="go">    mpm:  0.02835071209628169218485626805097531198480996607278930075328370311736130886934805</span>
+<span class="go">    dpm:  0.36787944117144232159552377016146086744581113103176783450783680169746149574489980</span>
+<span class="go">    gpm:  0.02835071209628169218485626805097531198480996607278930075328370311736130886934805033</span>
+<span class="go">    apm: [0.02835071209628169218485626805097531198480996607278930075328370311736130886934805 +/- 1.76e-81]</span>
+<span class="go">  sreal:  0.02835072</span>
+<span class="go">  dreal:  0.0283507120962817</span>
+<span class="go">  ereal:  0.028350712096281692203</span>
+<span class="go">  qreal:  0.0283507120962816921848562680509753</span>
+<span class="go">  oreal:  0.028350712096281692184856268050975311984809966072789300753283703117361308</span>
+<span class="go">  mreal:  0.028350712096281692184856268050975311984809966072789300753283703117361308869348049</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution.</p>
+<div class="math notranslate nohighlight">
+\[\text{mode}_X = \exp(a - b^2)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  0.00673794699908547</span>
+<span class="go">    mpm:  0.0067379469990854670966360484231484242488495850273550854303055315726835225156040623</span>
+<span class="go">    dpm:  0.0067379469990854670966360484231484242488495850273550854303055315726835225156040623</span>
+<span class="go">    gpm:  0.00673794699908546709663604842314842424884958502735508543030553157268352251560406228</span>
+<span class="go">    apm: [0.0067379469990854670966360484231484242488495850273550854303055315726835225156040623 +/- 2.85e-83]</span>
+<span class="go">  sreal:  0.006737947</span>
+<span class="go">  dreal:  0.00673794699908547</span>
+<span class="go">  ereal:  0.0067379469990854670966</span>
+<span class="go">  qreal:  0.00673794699908546709663604842314842</span>
+<span class="go">  oreal:  0.0067379469990854670966360484231484242488495850273550854303055315726835223</span>
+<span class="go">  mreal:  0.0067379469990854670966360484231484242488495850273550854303055315726835225156040623</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.median">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \exp(a)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  0.367879441171442</span>
+<span class="go">    mpm:  0.3678794411714423215955237701614608674458111310317678345078368016974614957448998</span>
+<span class="go">    dpm:  0.36787944117144232159552377016146086744581113103176783450783680169746149574489980</span>
+<span class="go">    gpm:  0.3678794411714423215955237701614608674458111310317678345078368016974614957448998034</span>
+<span class="go">    apm: [0.36787944117144232159552377016146086744581113103176783450783680169746149574489980 +/- 3.89e-81]</span>
+<span class="go">  sreal:  0.3678795</span>
+<span class="go">  dreal:  0.367879441171442</span>
+<span class="go">  ereal:  0.36787944117144232161</span>
+<span class="go">  qreal:  0.367879441171442321595523770161461</span>
+<span class="go">  oreal:  0.36787944117144232159552377016146086744581113103176783450783680169746149</span>
+<span class="go">  mreal:  0.3678794411714423215955237701614608674458111310317678345078368016974614957448998</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = \exp(a + b^2 / 2)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  2.71828182845905</span>
+<span class="go">    mpm:  2.7182818284590452353602874713526624977572470936999595749669676277240766303535476</span>
+<span class="go">    dpm:  2.7182818284590452353602874713526624977572470936999595749669676277240766303535476</span>
+<span class="go">    gpm:  2.718281828459045235360287471352662497757247093699959574966967627724076630353547593</span>
+<span class="go">    apm: [2.7182818284590452353602874713526624977572470936999595749669676277240766303535476 +/- 1.16e-80]</span>
+<span class="go">  sreal:  2.718282</span>
+<span class="go">  dreal:  2.71828182845905</span>
+<span class="go">  ereal:  2.7182818284590452354</span>
+<span class="go">  qreal:  2.71828182845904523536028747135266</span>
+<span class="go">  oreal:  2.7182818284590452353602874713526624977572470936999595749669676277240766</span>
+<span class="go">  mreal:  2.7182818284590452353602874713526624977572470936999595749669676277240766303535476</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = (e^{b^2} - 1) e^{2a + b^2}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  396.039737393804</span>
+<span class="go">    mpm:  396.03973739380447238115675308281327179271958178657735528988006050262860683791444</span>
+<span class="go">    dpm:  396.03973739380447238115675308281327179271958178657735528988006050262860683791444</span>
+<span class="go">    gpm:  396.039737393804472381156753082813271792719581786577355289880060502628606837914441</span>
+<span class="go">    apm: [396.03973739380447238115675308281327179271958178657735528988006050262860683791444 +/- 1.19e-78]</span>
+<span class="go">  sreal:  396.0397</span>
+<span class="go">  dreal:  396.039737393804</span>
+<span class="go">  ereal:  396.03973739380447239</span>
+<span class="go">  qreal:  396.039737393804472381156753082813</span>
+<span class="go">  oreal:  396.03973739380447238115675308281327179271958178657735528988006050262861</span>
+<span class="go">  mreal:  396.03973739380447238115675308281327179271958178657735528988006050262860683791444</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sqrt{(e^{b^2} - 1) e^{2a + b^2}}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  19.9007471566724</span>
+<span class="go">    mpm:  19.90074715667239646418591571592156432593162384141344428448839201268031865277178</span>
+<span class="go">    dpm:  19.900747156672396464185915715921564325931623841413444284488392012680318652771780</span>
+<span class="go">    gpm:  19.90074715667239646418591571592156432593162384141344428448839201268031865277178035</span>
+<span class="go">    apm: [19.900747156672396464185915715921564325931623841413444284488392012680318652771780 +/- 3.42e-79]</span>
+<span class="go">  sreal:  19.90075</span>
+<span class="go">  dreal:  19.9007471566724</span>
+<span class="go">  ereal:  19.900747156672396465</span>
+<span class="go">  qreal:  19.9007471566723964641859157159216</span>
+<span class="go">  oreal:  19.900747156672396464185915715921564325931623841413444284488392012680319</span>
+<span class="go">  mreal:  19.90074715667239646418591571592156432593162384141344428448839201268031865277178</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \left( e^{b^2} + 2 \right) \sqrt{e^{b^2} - 1}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  414.359343300147</span>
+<span class="go">    mpm:  414.35934330014703510878447660856961533924562028614455982012101693647252897846063</span>
+<span class="go">    dpm:  414.35934330014703510878447660856961533924562028614455982012101693647252897846063</span>
+<span class="go">    gpm:  414.3593433001470351087844766085696153392456202861445598201210169364725289784606314</span>
+<span class="go">    apm: [414.35934330014703510878447660856961533924562028614455982012101693647252897846063 +/- 6.93e-78]</span>
+<span class="go">  sreal:  414.3593</span>
+<span class="go">  dreal:  414.359343300147</span>
+<span class="go">  ereal:  414.35934330014703508</span>
+<span class="go">  qreal:  414.35934330014703510878447660857</span>
+<span class="go">  oreal:  414.35934330014703510878447660856961533924562028614455982012101693647253</span>
+<span class="go">  mreal:  414.35934330014703510878447660856961533924562028614455982012101693647252897846063</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = e^{4b^2} + 2 e^{3b^2} + 3 e^{2b^2} - 3\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  9220559.97730701</span>
+<span class="go">    mpm:  9220559.9773070056632032649268767825831644062946314788877777277039173376711680857</span>
+<span class="go">    dpm:  9220559.9773070056632032649268767825831644062946314788877777277039173376711680854</span>
+<span class="go">    gpm:  9220559.977307005663203264926876782583164406294631478887777727703917337671168085714</span>
+<span class="go">    apm: [9220559.977307005663203264926876782583164406294631478887777727703917337671168086 +/- 3.66e-73]</span>
+<span class="go">  sreal:  9220561</span>
+<span class="go">  dreal:  9220559.977307</span>
+<span class="go">  ereal:  9220559.9773070056635</span>
+<span class="go">  qreal:  9220559.97730700566320326492687678</span>
+<span class="go">  oreal:  9220559.9773070056632032649268767825831644062946314788877777277039173382</span>
+<span class="go">  mreal:  9220559.9773070056632032649268767825831644062946314788877777277039173376711680857</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  e^{4b^2} + 2 e^{3b^2} + 3 e^{2b^2} - 6\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  9220556.97730701</span>
+<span class="go">    mpm:  9220556.9773070056632032649268767825831644062946314788877777277039173376711680857</span>
+<span class="go">    dpm:  9220556.9773070056632032649268767825831644062946314788877777277039173376711680854</span>
+<span class="go">    gpm:  9220556.977307005663203264926876782583164406294631478887777727703917337671168085714</span>
+<span class="go">    apm: [9220556.977307005663203264926876782583164406294631478887777727703917337671168086 +/- 3.66e-73]</span>
+<span class="go">  sreal:  9220558</span>
+<span class="go">  dreal:  9220556.977307</span>
+<span class="go">  ereal:  9220556.9773070056635</span>
+<span class="go">  qreal:  9220556.97730700566320326492687678</span>
+<span class="go">  oreal:  9220556.9773070056632032649268767825831644062946314788877777277039173382</span>
+<span class="go">  mreal:  9220556.9773070056632032649268767825831644062946314788877777277039173376711680857</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = \text{ctx.lowestvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = -\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_lognormal.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1093,15 +1597,28 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_lognormal.c_x">
 <span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">c_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.c_x" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution. The characteristic function is defined for real values of <span class="math notranslate nohighlight">\(t\)</span>, but is not defined for any complex value of <span class="math notranslate nohighlight">\(t\)</span> that has a negative imaginary part, and hence the characteristic function is not analytic at the origin. Consequently, the characteristic function of the log-normal distribution cannot be represented as an infinite convergent series. A closed-form formula for the characteristic function in the domain of convergence is not known. A relatively simple approximating formula is available in closed form, and is given by</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an lognormal distribution. The characteristic function is defined for real values of <span class="math notranslate nohighlight">\(t\)</span>, but is not defined for any complex value of <span class="math notranslate nohighlight">\(t\)</span> that has a negative imaginary part, and hence the characteristic function is not analytic at the origin. A relatively simple approximating formula is available in closed form, and is given by</p>
 <div class="math notranslate nohighlight">
 \[C_X(t) = \frac{\exp(-\frac{V^2+2V}{2\sigma^2})}{\sqrt{1+V}}, \quad \text{where } V = W(-it\sigma^2e^\mu).\]</div>
 <p>where <span class="math notranslate nohighlight">\(W\)</span> is the Lambert <span class="math notranslate nohighlight">\(W\)</span> function. This approximation is derived via an asymptotic method, but it stays sharp all over the domain of convergence.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C06_ErrorFunction/D02_Lognormal.py">D02_Lognormal.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_lognormal_c_x.svg"><img alt="../../_images/fpm_dist_lognormal_c_x.svg" src="../../_images/fpm_dist_lognormal_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (0.640536139305392, 0.30634321710549)</span>
+<span class="go">    mpm:  (0.64053613930539201837865312463796162, 0.30634321710548995302564796619251746)</span>
+<span class="go">    dpm:  (0.64053613930539201837865312463796161, 0.30634321710548995302564796619251744)</span>
+<span class="go">    gpm:  (0.6405361393053920183786531246379616221, 0.30634321710548995302564796619251746021)</span>
+<span class="go">    apm: ([0.6405361393053920183786531246379616 +/- 3.03e-35], [0.30634321710548995302564796619251746 +/- 6.66e-36])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1125,15 +1642,41 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dt class="sig sig-object py" id="dist_lognormal.moments">
 <span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.moments" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>,
-following an lognormal distribution. All moments of the log-normal distribution exist.</p>
+following an lognormal distribution. All moments of the lognormal distribution exist.</p>
 <div class="math notranslate nohighlight">
 \[\mu'_{X}(r) = \exp(r \mu + r^2 \sigma^2 /2).\]</div>
-<p>However, the log-normal distribution is not determined by its moments. This implies that it cannot have a defined moment generating function in a neighborhood of zero.</p>
+<p>However, the lognormal distribution is not determined by its moments. This implies that it cannot have a defined moment generating function in a neighborhood of zero.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]: 2.718281828459045</span>
+<span class="go">    mpm, mu[1]: 2.718281828459045235360287471352662497757247093699959574966967627724077</span>
+<span class="go">    dpm, mu[1]: 2.718281828459045235360287471352662497757247093699959574966967627724077</span>
+<span class="go">    gpm, mu[1]: 2.718281828459045235360287471352662497757247093699959574966967627724076621</span>
+<span class="go">    apm, mu[1]: [2.718281828459045235360287471352662497757247093699959574966967627724077 +/- 4.16e-70]</span>
+
+<span class="go">    fpm, mu[2]: 403.4287934927351</span>
+<span class="go">    mpm, mu[2]: 403.4287934927351226083871805433882796058998973571292026139671883251512</span>
+<span class="go">    dpm, mu[2]: 403.4287934927351226083871805433882796058998973571292026139671883251512</span>
+<span class="go">    gpm, mu[2]: 403.4287934927351226083871805433882796058998973571292026139671883251511829</span>
+<span class="go">    apm, mu[2]: [403.4287934927351226083871805433882796058998973571292026139671883251512 +/- 2.65e-68]</span>
+
+<span class="go">    fpm, mu[3]: 3269017.3724721107</span>
+<span class="go">    mpm, mu[3]: 3269017.372472110639301855046091721315505738543820034206629562773242021</span>
+<span class="go">    dpm, mu[3]: 3269017.372472110639301855046091721315505738543820034206629562773242021</span>
+<span class="go">    gpm, mu[3]: 3269017.372472110639301855046091721315505738543820034206629562773242021314</span>
+<span class="go">    apm, mu[3]: [3269017.372472110639301855046091721315505738543820034206629562773242021 +/- 3.53e-64]</span>
+
+<span class="go">    fpm, mu[4]: 1446257064291.475</span>
+<span class="go">    mpm, mu[4]: 1446257064291.475173677047422996928856902062329509922875165479052110489</span>
+<span class="go">    dpm, mu[4]: 1446257064291.475173677047422996928856902062329509922875165479052110489</span>
+<span class="go">    gpm, mu[4]: 1446257064291.475173677047422996928856902062329509922875165479052110488565</span>
+<span class="go">    apm, mu[4]: [1446257064291.475173677047422996928856902062329509922875165479052110489 +/- 4.55e-58]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1144,11 +1687,37 @@ following an lognormal distribution. All moments of the log-normal distribution 
 <span class="sig-prename descclassname"><span class="pre">dist_lognormal.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_lognormal.cumulants" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>,
 following an lognormal distribution. The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_lognormal</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]: 2.718281828459045</span>
+<span class="go">    mpm, kappa[1]: 2.718281828459045235360287471352662497757247093699959574966967627724077</span>
+<span class="go">    dpm, kappa[1]: 2.718281828459045235360287471352662497757247093699959574966967627724077</span>
+<span class="go">    gpm, kappa[1]: 2.718281828459045235360287471352662497757247093699959574966967627724076621</span>
+<span class="go">    apm, kappa[1]: [2.718281828459045235360287471352662497757247093699959574966967627724077 +/- 4.16e-70]</span>
+
+<span class="go">    fpm, kappa[2]: 396.03973739380444</span>
+<span class="go">    mpm, kappa[2]: 396.0397373938044723811567530828132717927195817865773552898800605026286</span>
+<span class="go">    dpm, kappa[2]: 396.0397373938044723811567530828132717927195817865773552898800605026286</span>
+<span class="go">    gpm, kappa[2]: 396.0397373938044723811567530828132717927195817865773552898800605026286069</span>
+<span class="go">    apm, kappa[2]: [396.0397373938044723811567530828132717927195817865773552898800605026286 +/- 1.19e-68]</span>
+
+<span class="go">    fpm, kappa[3]: 3265767.644070672</span>
+<span class="go">    mpm, kappa[3]: 3265767.644070671638839545742436166114644205862231210475498503313388152</span>
+<span class="go">    dpm, kappa[3]: 3265767.644070671638839545742436166114644205862231210475498503313388152</span>
+<span class="go">    gpm, kappa[3]: 3265767.644070671638839545742436166114644205862231210475498503313388152333</span>
+<span class="go">    apm, kappa[3]: [3265767.644070671638839545742436166114644205862231210475498503313388152 +/- 4.10e-64]</span>
+
+<span class="go">    fpm, kappa[4]: 1446221067028.9258</span>
+<span class="go">    mpm, kappa[4]: 1446221067028.925829476611809340794661857808422657652859810152599641079</span>
+<span class="go">    dpm, kappa[4]: 1446221067028.925829476611809340794661857808422657652859810152599641079</span>
+<span class="go">    gpm, kappa[4]: 1446221067028.925829476611809340794661857808422657652859810152599641078749</span>
+<span class="go">    apm, kappa[4]: [1446221067028.925829476611809340794661857808422657652859810152599641079 +/- 2.92e-58]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1172,7 +1741,7 @@ following an lognormal distribution. The cumulants are calculated from the momen
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">!!!Boost: Lévy distribution</p>
+        <p class="prev-next-title">Lévy distribution</p>
       </div>
     </a>
     <a class="right-next"
@@ -1180,7 +1749,7 @@ following an lognormal distribution. The cumulants are calculated from the momen
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">!!!Boost: Moyal Distribution</p>
+        <p class="prev-next-title">Moyal Distribution</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1207,8 +1776,22 @@ following an lognormal distribution. The cumulants are calculated from the momen
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.pdf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.cdf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.sf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.hf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.chf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.qtf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.isf"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.mode"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.median"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.mean"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.variance"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.stdev"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.skewness"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.c_x"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.m_x"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_lognormal.k_x"><code class="docutils literal notranslate"><span class="pre">dist_lognormal.k_x()</span></code></a></li>
@@ -1247,7 +1830,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 10, 2026.
+  Last updated on Dec 12, 2026.
   <br/>
 </p>
   </div>

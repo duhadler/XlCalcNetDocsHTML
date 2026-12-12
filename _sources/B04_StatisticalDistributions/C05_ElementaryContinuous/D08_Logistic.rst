@@ -105,8 +105,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_logistic(a, b)
 
@@ -121,8 +120,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-
-|cr|
+|newpage|
 
 .. method:: dist_logistic.pdf(x)
 

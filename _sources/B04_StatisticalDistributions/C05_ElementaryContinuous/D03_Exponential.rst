@@ -119,7 +119,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.pdf(x)
 
@@ -166,7 +166,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 
 .. method:: dist_exponential.cdf(x)
@@ -216,7 +216,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.sf(x)
 
@@ -256,6 +256,10 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
           qreal:  0.00247875217666635842304516743081667
           oreal:  0.0024787521766663584230451674308166678915064795855339450508786240062761942
           mreal:  0.0024787521766663584230451674308166678915064795855339450508786240062761942282939901823747204
+
+
+
+
 
 
 |newpage|
@@ -351,7 +355,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.qtf(q)
 
@@ -399,7 +403,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.isf(q)
 
@@ -796,7 +800,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.c_x(t)
 
@@ -838,7 +842,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.m_x(t)
 
@@ -879,7 +883,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.k_x(t, k = 0)
 
@@ -920,7 +924,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.moments(k)
 
@@ -970,7 +974,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_exponential.cumulants(k)
 

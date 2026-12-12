@@ -106,8 +106,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_uniform(a, b)
 
@@ -122,9 +121,8 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
+|newpage|
 
-
-|cr|
 
 .. method:: dist_uniform.pdf(x)
 
@@ -917,7 +915,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_uniform.moments(k)
 
@@ -964,7 +962,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_uniform.cumulants(k)
 

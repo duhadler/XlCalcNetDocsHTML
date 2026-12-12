@@ -105,8 +105,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_weibull(a, b)
 
@@ -121,9 +120,8 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
+|newpage|
 
-
-|cr|
 
 .. method:: dist_weibull.pdf(x)
 
@@ -919,7 +917,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_weibull.moments(k)
 
@@ -966,7 +964,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_weibull.cumulants(k)
 

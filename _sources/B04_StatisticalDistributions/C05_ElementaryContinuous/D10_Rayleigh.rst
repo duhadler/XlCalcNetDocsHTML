@@ -103,8 +103,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_rayleigh(b)
 
@@ -120,7 +119,8 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
+
 
 .. method:: dist_rayleigh.pdf(x)
 
@@ -811,11 +811,11 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
     .. code-block:: python
 
-    def demo_manual_plot_c_x():
-        print('<H2 Title="demo_manual_plot_c_x()">')
-        #from xlcalcnet import *
-        gui_plot(ctx = fpm, target = 'c_x', b = [2], tlim = [-3, 3])
-        print('</H2>')
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            #from xlcalcnet import *
+            gui_plot(ctx = fpm, target = 'c_x', b = [2], tlim = [-3, 3])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D10_Rayleigh/fpm_dist_rayleigh_c_x.*
@@ -918,7 +918,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_rayleigh.moments(k)
 
@@ -964,7 +964,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_rayleigh.cumulants(k)
 
