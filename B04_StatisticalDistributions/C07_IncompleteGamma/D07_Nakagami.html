@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>!!!Boost: Nakagami distribution &#8212; XlCalcNet 1.8.0 documentation</title>
+    <title>Nakagami distribution &#8212; XlCalcNet 1.9.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=72d4789a"></script>
+    <script src="../../_static/documentation_options.js?v=8e0e4d76"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,10 +50,10 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Closed form distributions, based on the incomplete beta function" href="../C08_IncompleteBeta/index.html" />
-    <link rel="prev" title="!!!Boost: Maxwell Distribution" href="D06_Maxwell.html" />
+    <link rel="prev" title="Maxwell Distribution" href="D06_Maxwell.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
   </head>
   
   
@@ -228,13 +228,13 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Closed form distributions, based on the incomplete gamma function</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">!!!Boost: Chi Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D02_Chi2.html">Boost: Chi2 distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Boost: Gamma (Pearson Type III, Erlang) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Boost: Inverse chisquared distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D05_InverseGamma.html">Boost: Inverse Gamma (Pearson Type V) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D06_Maxwell.html">!!!Boost: Maxwell Distribution</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">!!!Boost: Nakagami distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">Chi Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D02_Chi2.html">Chi2 distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Gamma (Pearson Type III, Erlang) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Inverse chisquared distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D05_InverseGamma.html">Inverse Gamma (Pearson Type V) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D06_Maxwell.html">Maxwell Distribution</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Nakagami distribution</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../C08_IncompleteBeta/index.html">Closed form distributions, based on the incomplete beta function</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -909,7 +909,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>!!!Boost: Nakagami distribution</h1>
+    <h1>Nakagami distribution</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -926,8 +926,22 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.pdf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.cdf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.sf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.hf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.chf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.qtf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.isf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.mode"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.median"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.mean"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.variance"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.stdev"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.skewness"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.c_x"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.m_x"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.k_x"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.k_x()</span></code></a></li>
@@ -945,25 +959,27 @@ document.write(`
                 <article class="bd-article">
                   
   <p></p>
-<section id="boost-nakagami-distribution">
-<span id="rst-dist-nakagami"></span><h1>!!!Boost: Nakagami distribution<a class="headerlink" href="#boost-nakagami-distribution" title="Link to this heading">#</a></h1>
-<p>The following functions return the pdf, cdf, qtf or boost class of the Nakagami distribution with shape <span class="math notranslate nohighlight">\(m &gt; 0\)</span>, scale <span class="math notranslate nohighlight">\(\omega &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id995" title="Wikipedia. Nakagami distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Nakagami_distribution.">1186</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1471" title="Wolfram Language Documentation. Nakagami Distribution. Wolfram Research, 2005. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/NakagamiDistribution.html.">255</a>]</span>, <span id="id3">Dharmawansa P and Ahmed [<a class="reference internal" href="../../99BackMatter/index.html#id72" title="Dharmawansa P, Rajatheva N. and K. Ahmed. On the distribution of the sum of nakagami-m random variables. IEEE Transactions on Communications, 55(7):1407–1416, 2007.">241</a>]</span>, <span id="id4">Hauberg [<a class="reference internal" href="../../99BackMatter/index.html#id123" title="N. Hauberg. The non-central nakagami distribution. 2018. Available as http://www2.compute.dtu.dk/ sohau/papers/nakagami2018/nakagami.pdf.">364</a>]</span>, <span id="id5">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.22).</p>
-<p>See also: <a class="reference external" href="https://reference.wolfram.com/language/ref/NakagamiDistribution.html">https://reference.wolfram.com/language/ref/NakagamiDistribution.html</a></p>
-<p>See also: <a class="reference external" href="https://mathworld.wolfram.com/PochhammerSymbol.html">https://mathworld.wolfram.com/PochhammerSymbol.html</a></p>
+<section id="nakagami-distribution">
+<span id="rst-dist-nakagami"></span><h1>Nakagami distribution<a class="headerlink" href="#nakagami-distribution" title="Link to this heading">#</a></h1>
+<p>The Nakagami distribution is a continuous probability distribution with shape <span class="math notranslate nohighlight">\(m \ge \tfrac{1}{2}\)</span>, scale <span class="math notranslate nohighlight">\(\omega &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id995" title="Wikipedia. Nakagami distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Nakagami_distribution.">1186</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1471" title="Wolfram Language Documentation. Nakagami Distribution. Wolfram Research, 2005. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/NakagamiDistribution.html.">255</a>]</span>, <span id="id3">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id441" title="V. Witkovský. Nakagami Distribution. CharFunTool: The characteristic functions toolbox, 2018. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_Nakagami.m.">1500</a>]</span>, <span id="id4">Dharmawansa P and Ahmed [<a class="reference internal" href="../../99BackMatter/index.html#id72" title="Dharmawansa P, Rajatheva N. and K. Ahmed. On the distribution of the sum of nakagami-m random variables. IEEE Transactions on Communications, 55(7):1407–1416, 2007.">241</a>]</span>, <span id="id5">Hauberg [<a class="reference internal" href="../../99BackMatter/index.html#id123" title="N. Hauberg. The non-central nakagami distribution. 2018. Available as http://www2.compute.dtu.dk/ sohau/papers/nakagami2018/nakagami.pdf.">364</a>]</span>, <span id="id6">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.22).</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-nakagamipdf">
 <dt class="sig sig-object py" id="math53.nakagami_pdf">
-<span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">nakagami_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.nakagami_pdf" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">nakagami_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.nakagami_pdf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = \frac{2m^m x^{2m-1}}{\omega^m \Gamma(m)} \exp\left( -\frac{m}{\omega} x^2 \right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;NakagamiPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">NakagamiPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_nakagami(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">nakagami_pdf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.5011621268467634</span>
+<span class="go">     dreal: 0.5011621268467632</span>
+<span class="go">       fpm: 0.501162126846763</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -971,17 +987,20 @@ document.write(`
 <p></p>
 <dl class="py method" id="ctx-nakagamicdf">
 <dt class="sig sig-object py" id="math53.nakagami_cdf">
-<span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">nakagami_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.nakagami_cdf" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">nakagami_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.nakagami_cdf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}(x)\)</span>, the value of the cumulative distribution function (<a class="reference internal" href="../C02_BaseClass.html#dist-cdf"><span class="std std-ref">Cdf</span></a>) of the Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}(x) = P\left( \frac{m}{\omega} x^2 \right).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(P(\cdot)\)</span> denotes the lower regularized incomplete gamma function (<a class="reference internal" href="../../B11_Hypergeometric1F1/C02_IncompleteGamma.html#rst-mpm-gamma-p"><span class="std std-ref">RealGammaP</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;NakagamiCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">NakagamiCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_nakagami(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">nakagami_cdf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.164729788588728</span>
+<span class="go">     dreal: 0.16472978858872794</span>
+<span class="go">       fpm: 0.16472978858872797</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -989,17 +1008,20 @@ document.write(`
 <p></p>
 <dl class="py method" id="ctx-nakagamiqtf">
 <dt class="sig sig-object py" id="math53.nakagami_qtf">
-<span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">nakagami_qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.nakagami_qtf" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">math53.</span></span><span class="sig-name descname"><span class="pre">nakagami_qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#math53.nakagami_qtf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}(q)\)</span>, the value of the quantile function (<a class="reference internal" href="../C02_BaseClass.html#dist-qtf"><span class="std std-ref">Qtf</span></a>) of the Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{qtf}(q) = \sqrt{ \frac{\omega}{m} P^{-1}(m, q)}.\]</div>
 <p>Here <span class="math notranslate nohighlight">\(P^{-1}(\cdot)\)</span> denotes the inverse of the lower regularized incomplete gamma function (<a class="reference internal" href="../../B11_Hypergeometric1F1/C02_IncompleteGamma.html#rst-mpm-real-gamma-p-inv"><span class="std std-ref">RealGammaPInv</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;NakagamiQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">NakagamiQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_nakagami(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">nakagami_qtf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 2.145966026289347</span>
+<span class="go">     dreal: 2.145966026289347</span>
+<span class="go">       fpm: 2.14596602628935</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1007,12 +1029,14 @@ document.write(`
 <p></p>
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_nakagami">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_nakagami</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_nakagami" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The Nakagami distribution is a continuous probability distribution with shape <span class="math notranslate nohighlight">\(m &gt; 0\)</span>, scale <span class="math notranslate nohighlight">\(\omega &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.
-See also Wikipedia <span id="id6">[<a class="reference internal" href="../../99BackMatter/index.html#id995" title="Wikipedia. Nakagami distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Nakagami_distribution.">1186</a>]</span>, MathWorld <span id="id7">[<a class="reference internal" href="../../99BackMatter/index.html#id1471" title="Wolfram Language Documentation. Nakagami Distribution. Wolfram Research, 2005. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/NakagamiDistribution.html.">255</a>]</span>, <span id="id8">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id441" title="V. Witkovský. Nakagami Distribution. CharFunTool: The characteristic functions toolbox, 2018. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_Nakagami.m.">1500</a>]</span>, <span id="id9">Dharmawansa P and Ahmed [<a class="reference internal" href="../../99BackMatter/index.html#id72" title="Dharmawansa P, Rajatheva N. and K. Ahmed. On the distribution of the sum of nakagami-m random variables. IEEE Transactions on Communications, 55(7):1407–1416, 2007.">241</a>]</span>, <span id="id10">Hauberg [<a class="reference internal" href="../../99BackMatter/index.html#id123" title="N. Hauberg. The non-central nakagami distribution. 2018. Available as http://www2.compute.dtu.dk/ sohau/papers/nakagami2018/nakagami.pdf.">364</a>]</span>.</p>
-<p>Dharmawansa 2007: Characteristic function
-Hauberg 2005: Moments</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_nakagami</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_nakagami" title="Link to this definition">#</a></dt>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_nakagami</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_nakagami</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">m</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.7</span><span class="p">)</span> <span class="c1"># create a nakagami distribution with shape parameter 1.3 and scale parameter 2.7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_nakagami</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=0.6</span>
+<span class="go">    mpf(&#39;0.31998341828294852&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
@@ -1022,11 +1046,30 @@ Hauberg 2005: Moments</p>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = \frac{2m^m x^{2m-1}}{\omega^m \Gamma(m)} \exp\left( -\frac{m}{\omega} x^2 \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_pdf.svg"><img alt="../../_images/dreal_dist_nakagami_pdf.svg" src="../../_images/dreal_dist_nakagami_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.501162126846763</span>
+<span class="go">    mpm:  0.50116212684676321278743098441126574186242021603350934417535501011569386749234571</span>
+<span class="go">    dpm:  0.5011621268467632127874309844112657418624202160335093441753550101156938674923457</span>
+<span class="go">    gpm:  0.5011621268467632127874309844112657418624202160335093441753550101156938674923457051</span>
+<span class="go">    apm: [0.50116212684676321278743098441126574186242021603350934417535501011569386749234570 +/- 7.05e-81]</span>
+<span class="go">  sreal:  0.5011622</span>
+<span class="go">  dreal:  0.501162126846763</span>
+<span class="go">  ereal:  0.5011621268467632128</span>
+<span class="go">  qreal:  0.501162126846763212787430984411266</span>
+<span class="go">  oreal:  0.50116212684676321278743098441126574186242021603350934417535501011569386</span>
+<span class="go">  mreal:  0.5011621268467632127874309844112657418624202160335093441753550101156938674923457</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1038,11 +1081,30 @@ Hauberg 2005: Moments</p>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}_X(x)\)</span>, the cumulative distribution function (cdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) = P\left( \frac{m}{\omega} x^2 \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mf">8.4</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_cdf.svg"><img alt="../../_images/dreal_dist_nakagami_cdf.svg" src="../../_images/dreal_dist_nakagami_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.164729788588728</span>
+<span class="go">    mpm:  0.16472978858872797868761502598122376356263297327748442637440831647384355417942382</span>
+<span class="go">    dpm:  0.16472978858872797868761502598122376356263297327748442637440831647384355417942382</span>
+<span class="go">    gpm:  0.1647297885887279786876150259812237635626329732774844263744083164738435541794238201</span>
+<span class="go">    apm: [0.16472978858872797868761502598122376356263297327748442637440831647384355417942382 +/- 5.48e-81]</span>
+<span class="go">  sreal:  0.1647298</span>
+<span class="go">  dreal:  0.164729788588728</span>
+<span class="go">  ereal:  0.16472978858872797869</span>
+<span class="go">  qreal:  0.164729788588727978687615025981224</span>
+<span class="go">  oreal:  0.16472978858872797868761502598122376356263297327748442637440831647384355</span>
+<span class="go">  mreal:  0.16472978858872797868761502598122376356263297327748442637440831647384355417942382</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1054,11 +1116,100 @@ Hauberg 2005: Moments</p>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function (sf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x)  = Q\left( \frac{m}{\omega} x^2 \right).\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_sf.svg"><img alt="../../_images/dreal_dist_nakagami_sf.svg" src="../../_images/dreal_dist_nakagami_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.835270211411272</span>
+<span class="go">    mpm:  0.83527021141127202131238497401877623643736702672251557362559168352615644582057618</span>
+<span class="go">    dpm:  0.83527021141127202131238497401877623643736702672251557362559168352615644582057618</span>
+<span class="go">    gpm:  0.8352702114112720213123849740187762364373670267225155736255916835261564458205761804</span>
+<span class="go">    apm: [0.83527021141127202131238497401877623643736702672251557362559168352615644582057618 +/- 6.68e-81]</span>
+<span class="go">  sreal:  0.8352702</span>
+<span class="go">  dreal:  0.835270211411272</span>
+<span class="go">  ereal:  0.83527021141127202138</span>
+<span class="go">  qreal:  0.835270211411272021312384974018776</span>
+<span class="go">  oreal:  0.83527021141127202131238497401877623643736702672251557362559168352615645</span>
+<span class="go">  mreal:  0.83527021141127202131238497401877623643736702672251557362559168352615644582057618</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_hf.svg"><img alt="../../_images/dreal_dist_nakagami_hf.svg" src="../../_images/dreal_dist_nakagami_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.6</span>
+<span class="go">    mpm:  0.6</span>
+<span class="go">    dpm:  0.59999999999999999999999999999999999999999999999999999999999999999999999999999999</span>
+<span class="go">    gpm:  0.5999999999999999999999999999999999999999999999999999999999999999999999999999999966</span>
+<span class="go">    apm: [0.60000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.24e-81]</span>
+<span class="go">  sreal:  0.6</span>
+<span class="go">  dreal:  0.6</span>
+<span class="go">  ereal:  0.59999999999999999997</span>
+<span class="go">  qreal:  0.6</span>
+<span class="go">  oreal:  0.59999999999999999999999999999999999999999999999999999999999999999999999</span>
+<span class="go">  mreal:  0.6</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_chf.svg"><img alt="../../_images/dreal_dist_nakagami_chf.svg" src="../../_images/dreal_dist_nakagami_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.18</span>
+<span class="go">    mpm:  0.18</span>
+<span class="go">    dpm:  0.18000000000000000000000000000000000000000000000000000000000000000000000000000003</span>
+<span class="go">    gpm:  0.1799999999999999999999999999999999999999999999999999999999999999999999999999999935</span>
+<span class="go">    apm: [0.18000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.55e-81]</span>
+<span class="go">  sreal:  0.18</span>
+<span class="go">  dreal:  0.18</span>
+<span class="go">  ereal:  0.17999999999999999993</span>
+<span class="go">  qreal:  0.18</span>
+<span class="go">  oreal:  0.17999999999999999999999999999999999999999999999999999999999999999999999</span>
+<span class="go">  mreal:  0.18</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1070,11 +1221,30 @@ Hauberg 2005: Moments</p>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}_X(x)\)</span>, the quantile function (qtf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) = \sqrt{ \frac{\omega}{m} P^{-1}(m, q) }\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_qtf.svg"><img alt="../../_images/dreal_dist_nakagami_qtf.svg" src="../../_images/dreal_dist_nakagami_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  2.14596602628935</span>
+<span class="go">    mpm:  2.1459660262893472396361835702900474004699592930881595939085081353415575441865266</span>
+<span class="go">    dpm:  2.1459660262893472396361835702900474004699592930881595939085081353415575441865267</span>
+<span class="go">    gpm:  2.14596602628934723963618357029004740046995929308815959390850813534155754418652666</span>
+<span class="go">    apm: [2.1459660262893472396361835702900474004699592930881595939085081353415575441865267 +/- 5.03e-80]</span>
+<span class="go">  sreal:  2.145966</span>
+<span class="go">  dreal:  2.14596602628935</span>
+<span class="go">  ereal:  2.1459660262893472395</span>
+<span class="go">  qreal:  2.14596602628934723963618357029005</span>
+<span class="go">  oreal:  2.1459660262893472396361835702900474004699592930881595939085081353415575</span>
+<span class="go">  mreal:  2.1459660262893472396361835702900474004699592930881595939085081353415575441865267</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1086,11 +1256,346 @@ Hauberg 2005: Moments</p>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) = \sqrt{ \frac{\omega}{m} Q^{-1}(m, q) }\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_nakagami_isf.svg"><img alt="../../_images/dreal_dist_nakagami_isf.svg" src="../../_images/dreal_dist_nakagami_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.459043605026421</span>
+<span class="go">    mpm:  0.45904360502642077701344287785103936373994245547374564689554201472381166311573826</span>
+<span class="go">    dpm:  0.45904360502642077701344287785103936373994245547374564689554201472381166311573826</span>
+<span class="go">    gpm:  0.4590436050264207770134428778510393637399424554737456468955420147238116631157382641</span>
+<span class="go">    apm: [0.45904360502642077701344287785103936373994245547374564689554201472381166311573826 +/- 4.39e-81]</span>
+<span class="go">  sreal:  0.4590437</span>
+<span class="go">  dreal:  0.459043605026421</span>
+<span class="go">  ereal:  0.45904360502642077693</span>
+<span class="go">  qreal:  0.45904360502642077701344287785104</span>
+<span class="go">  oreal:  0.45904360502642077701344287785103936373994245547374564689554201472381168</span>
+<span class="go">  mreal:  0.45904360502642077701344287785103936373994245547374564689554201472381166311573833</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution.</p>
+<div class="math notranslate nohighlight">
+\[\text{mode}_X = \sqrt{\frac{(2m-1)\omega}{2m}}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  1</span>
+<span class="go">    mpm:  1.0</span>
+<span class="go">    dpm:  1</span>
+<span class="go">    gpm:  1.0</span>
+<span class="go">    apm:  1.0000000000000000000000000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">  sreal:  1</span>
+<span class="go">  dreal:  1</span>
+<span class="go">  ereal:  1</span>
+<span class="go">  qreal:  1</span>
+<span class="go">  oreal:  1</span>
+<span class="go">  mreal:  1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.median">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \text{qtf}_X(0.5)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  1.17741002251547</span>
+<span class="go">    mpm:  1.1774100225154746910115693264596996377473856893858205385225257565000265885469849</span>
+<span class="go">    dpm:  1.1774100225154746910115693264596996377473856893858205385225257565000265885469849</span>
+<span class="go">    gpm:  1.17741002251547469101156932645969963774738568938582053852252575650002658854698493</span>
+<span class="go">    apm: [1.1774100225154746910115693264596996377473856893858205385225257565000265885469849 +/- 3.28e-80]</span>
+<span class="go">  sreal:  1.17741</span>
+<span class="go">  dreal:  1.17741002251547</span>
+<span class="go">  ereal:  1.177410022515474691</span>
+<span class="go">  qreal:  1.1774100225154746910115693264597</span>
+<span class="go">  oreal:  1.1774100225154746910115693264596996377473856893858205385225257565000266</span>
+<span class="go">  mreal:  1.1774100225154746910115693264596996377473856893858205385225257565000265885469849</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = \mu'_1\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span> is the first raw moment of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  1.2533141373155</span>
+<span class="go">    mpm:  1.253314137315500251207882642405522626503493370304969158314961788171146827303921</span>
+<span class="go">    dpm:  1.253314137315500251207882642405522626503493370304969158314961788171146827303921</span>
+<span class="go">    gpm:  1.253314137315500251207882642405522626503493370304969158314961788171146827303920989</span>
+<span class="go">    apm: [1.2533141373155002512078826424055226265034933703049691583149617881711468273039210 +/- 2.17e-80]</span>
+<span class="go">  sreal:  1.253314</span>
+<span class="go">  dreal:  1.2533141373155</span>
+<span class="go">  ereal:  1.2533141373155002512</span>
+<span class="go">  qreal:  1.25331413731550025120788264240552</span>
+<span class="go">  oreal:  1.2533141373155002512078826424055226265034933703049691583149617881711464</span>
+<span class="go">  mreal:  1.253314137315500251207882642405522626503493370304969158314961788171146827303921</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = \mu'_2 - (\mu'_1)^2\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span> and <span class="math notranslate nohighlight">\(\mu'_2\)</span> are the first and second raw moments of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  0.429203673205103</span>
+<span class="go">    mpm:  0.4292036732051033807686783083602485579014153003124470895125277038460917968568955</span>
+<span class="go">    dpm:  0.4292036732051033807686783083602485579014153003124470895125277038460917968568955</span>
+<span class="go">    gpm:  0.429203673205103380768678308360248557901415300312447089512527703846091796856895497</span>
+<span class="go">    apm: [0.4292036732051033807686783083602485579014153003124470895125277038460917968568955 +/- 2.60e-80]</span>
+<span class="go">  sreal:  0.4292034</span>
+<span class="go">  dreal:  0.429203673205104</span>
+<span class="go">  ereal:  0.42920367320510338053</span>
+<span class="go">  qreal:  0.429203673205103380768678308360249</span>
+<span class="go">  oreal:  0.42920367320510338076867830836024855790141530031244708951252770384609275</span>
+<span class="go">  mreal:  0.4292036732051033807686783083602485579014153003124470895125277038460917968568955</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sigma_X = \sqrt{\text{variance}_X}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  0.655136377562033</span>
+<span class="go">    mpm:  0.6551363775620335530939358856246617105410182851955307045779674703965605674587404</span>
+<span class="go">    dpm:  0.65513637756203355309393588562466171054101828519553070457796747039656056745874040</span>
+<span class="go">    gpm:  0.6551363775620335530939358856246617105410182851955307045779674703965605674587403977</span>
+<span class="go">    apm: [0.6551363775620335530939358856246617105410182851955307045779674703965605674587404 +/- 2.02e-80]</span>
+<span class="go">  sreal:  0.6551362</span>
+<span class="go">  dreal:  0.655136377562034</span>
+<span class="go">  ereal:  0.65513637756203355289</span>
+<span class="go">  qreal:  0.655136377562033553093935885624662</span>
+<span class="go">  oreal:  0.65513637756203355309393588562466171054101828519553070457796747039656129</span>
+<span class="go">  mreal:  0.65513637756203355309393588562466171054101828519553070457796747039656056745874041</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \frac{\mu'_3 - 3\mu'_1\mu'_2 + 2{\mu'_1}^3}{\sigma_X^3}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span>, <span class="math notranslate nohighlight">\(\mu'_2\)</span>, and <span class="math notranslate nohighlight">\(\mu'_3\)</span> are the first, second, and third raw moments of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  0.631110657818939</span>
+<span class="go">    mpm:  0.63111065781893713819189935154422777984404220313471949765809458569292681961747376</span>
+<span class="go">    dpm:  0.63111065781893713819189935154422777984404220313471949765809458569292681961747323</span>
+<span class="go">    gpm:  0.6311106578189371381918993515442277798440422031347194976580945856929268196174737584</span>
+<span class="go">    apm: [0.631110657818937138191899351544227779844042203134719497658094585692926819617474 +/- 6.82e-79]</span>
+<span class="go">  sreal:  0.6311139</span>
+<span class="go">  dreal:  0.631110657818934</span>
+<span class="go">  ereal:  0.63111065781893714089</span>
+<span class="go">  qreal:  0.631110657818937138191899351544227</span>
+<span class="go">  oreal:  0.63111065781893713819189935154422777984404220313471949765809458569291602</span>
+<span class="go">  mreal:  0.6311106578189371381918993515442277798440422031347194976580945856929268196174737</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = \frac{\mu'_4 - 4\mu'_1\mu'_3 + 6{\mu'_1}^2\mu'_2 - 3{\mu'_1}^4}{\sigma_X^4}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu'_1\)</span>, <span class="math notranslate nohighlight">\(\mu'_2\)</span>, <span class="math notranslate nohighlight">\(\mu'_3\)</span>, and <span class="math notranslate nohighlight">\(\mu'_4\)</span> are the first, second, third, and fourth raw moments of the distribution (see below).</p>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  3.24508930068763</span>
+<span class="go">    mpm:  3.2450893006876380628486604106197544154170667317892093617713376449336790454087415</span>
+<span class="go">    dpm:  3.2450893006876380628486604106197544154170667317892093617713376449336790454087447</span>
+<span class="go">    gpm:  3.245089300687638062848660410619754415417066731789209361771337644933679045408741498</span>
+<span class="go">    apm: [3.24508930068763806284866041061975441541706673178920936177133764493367904540874 +/- 4.46e-78]</span>
+<span class="go">  sreal:  3.245087</span>
+<span class="go">  dreal:  3.24508930068763</span>
+<span class="go">  ereal:  3.2450893006876380563</span>
+<span class="go">  qreal:  3.24508930068763806284866041061976</span>
+<span class="go">  oreal:  3.2450893006876380628486604106197544154170667317892093617713376449337133</span>
+<span class="go">  mreal:  3.2450893006876380628486604106197544154170667317892093617713376449336790454087414</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  \sqrt{\text{Kurtosis}_X} - 3\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  0.24508930068763</span>
+<span class="go">    mpm:  0.2450893006876380628486604106197544154170667317892093617713376449336790454087415</span>
+<span class="go">    dpm:  0.24508930068763806284866041061975441541706673178920936177133764493367904540874470</span>
+<span class="go">    gpm:  0.2450893006876380628486604106197544154170667317892093617713376449336790454087414978</span>
+<span class="go">    apm: [0.24508930068763806284866041061975441541706673178920936177133764493367904540874 +/- 4.46e-78]</span>
+<span class="go">  sreal:  0.2450871</span>
+<span class="go">  dreal:  0.245089300687633</span>
+<span class="go">  ereal:  0.24508930068763805626</span>
+<span class="go">  qreal:  0.245089300687638062848660410619756</span>
+<span class="go">  oreal:  0.24508930068763806284866041061975441541706673178920936177133764493371326</span>
+<span class="go">  mreal:  0.24508930068763806284866041061975441541706673178920936177133764493367904540874136</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = \text{ctx.minposvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  2.2250738585072E-308</span>
+<span class="go">    mpm:  2.38256490488795107321616978173267452041519612555923978795502e-323228497</span>
+<span class="go">    dpm:  9E-999999999999999999</span>
+<span class="go">    gpm:  2.3825649048879510732161697817326745204151961255592397879550199e-323228496</span>
+<span class="go">    apm: [2.38256490488795107321616978173267452041519612555923978795502e-323228497 +/- 4.13e-323228557]</span>
+<span class="go">  sreal:  1.175494E-38</span>
+<span class="go">  dreal:  2.2250738585072E-308</span>
+<span class="go">  ereal:  3.3621031431120935063e-4932</span>
+<span class="go">  qreal:  3.36210314311209350626267781732175e-4932</span>
+<span class="go">  oreal:  2.4824279514643497882993282229138717236776877060796468692709532979137876e-78913</span>
+<span class="go">  mreal:  2.38256490488795107321616978173267452041519612555923978795502E-323228497</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = \text{ctx.minposvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  2.2250738585072E-308</span>
+<span class="go">    mpm:  2.38256490488795107321616978173267452041519612555923978795502e-323228497</span>
+<span class="go">    dpm:  9E-999999999999999999</span>
+<span class="go">    gpm:  2.3825649048879510732161697817326745204151961255592397879550199e-323228496</span>
+<span class="go">    apm: [2.38256490488795107321616978173267452041519612555923978795502e-323228497 +/- 4.13e-323228557]</span>
+<span class="go">  sreal:  1.175494E-38</span>
+<span class="go">  dreal:  2.2250738585072E-308</span>
+<span class="go">  ereal:  3.3621031431120935063e-4932</span>
+<span class="go">  qreal:  3.36210314311209350626267781732175e-4932</span>
+<span class="go">  oreal:  2.4824279514643497882993282229138717236776877060796468692709532979137876e-78913</span>
+<span class="go">  mreal:  2.38256490488795107321616978173267452041519612555923978795502E-323228497</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_nakagami.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X = +\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1101,13 +1606,26 @@ Hauberg 2005: Moments</p>
 <span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">c_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.c_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
-\[C_X(t) = \frac{\Gamma(2m)}{2^{m-1}\Gamma(m)} \exp\left( -\frac{\omega}{8m} t^2 \right) D_{-2m} \left( -it \sqrt{\frac{\omega}{2m}} \right).\]</div>
-<p>Dharmawansa 2007: Characteristic function</p>
+\[C_X(t) = \frac{\Gamma(2m)}{2^{m-1}\Gamma(m)} \exp\left( -\frac{\omega}{8m} t^2 \right) D_{-2m} \left( -it \sqrt{\frac{\omega}{2m}} \right),\]</div>
+<p>where <span class="math notranslate nohighlight">\(D_n(\cdot)\)</span> denotes the parabolic cylinder function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_nakagami_c_x.svg"><img alt="../../_images/fpm_dist_nakagami_c_x.svg" src="../../_images/fpm_dist_nakagami_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (0.377026879923079, 0.752338319679479)</span>
+<span class="go">    mpm:  (0.377026879923078918276915141508, 0.752338319679479180991690183661)</span>
+<span class="go">    dpm:  (0.377026879923078918276915141508, 0.752338319679479180991690183660)</span>
+<span class="go">    gpm:  (0.377026879923078918276915141508463, 0.752338319679479180991690183660864)</span>
+<span class="go">    apm: ([0.377026879923078918276915141508 +/- 6.12e-31], [0.752338319679479180991690183661 +/- 4.76e-31])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1118,12 +1636,26 @@ Hauberg 2005: Moments</p>
 <span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">m_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.m_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(M_X(t)\)</span>, the moment generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
-\[M_X(t) =  \frac{\Gamma(2m)}{2^{m-1}\Gamma(m)} \exp\left( -\frac{\omega}{8m} t^2 \right) D_{-2m} \left( -t \sqrt{\frac{\omega}{2m}} \right).\]</div>
+\[M_X(t) =  \frac{\Gamma(2m)}{2^{m-1}\Gamma(m)} \exp\left( \frac{\omega}{8m} t^2 \right) D_{-2m} \left( -t \sqrt{\frac{\omega}{2m}} \right),\]</div>
+<p>where <span class="math notranslate nohighlight">\(D_n(\cdot)\)</span> denotes the parabolic cylinder function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the moment generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_m_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_m_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;m_x&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.24</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_nakagami_m_x.svg"><img alt="../../_images/fpm_dist_nakagami_m_x.svg" src="../../_images/fpm_dist_nakagami_m_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;m_x: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">m_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  3.7598143356963</span>
+<span class="go">    mpm:  3.7598143356963016719698466601492633399506210937443050160589183339209182308817192</span>
+<span class="go">    dpm:  3.7598143356963016719698466601492633399506210937443050160589183339209182308817191</span>
+<span class="go">    gpm:  3.759814335696301671969846660149263339950621093744305016058918333920918230881719275</span>
+<span class="go">    apm: [3.7598143356963016719698466601492633399506210937443050160589183339209182308817192 +/- 4.88e-80]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1131,15 +1663,28 @@ Hauberg 2005: Moments</p>
 <p></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_nakagami.k_x">
-<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.k_x" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.k_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(K_X(t)\)</span>, the cumulant generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution:</p>
 <div class="math notranslate nohighlight">
-\[K_X(t) = \log \left[ \frac{\Gamma(2m)}{2^{m-1}\Gamma(m)} \exp\left( -\frac{\omega}{8m} t^2 \right) D_{-2m} \left( -t \sqrt{\frac{\omega}{2m}} \right) \right].\]</div>
+\[K_X(t) = \log \left( M_X(t) \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D07_Nakagami.py">D07_Nakagami.py</a> produces a plot of the cumulant generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_k_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_k_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;k_x&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.24</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_nakagami_k_x.svg"><img alt="../../_images/fpm_dist_nakagami_k_x.svg" src="../../_images/fpm_dist_nakagami_k_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  1.32436957737845</span>
+<span class="go">    mpm:  1.32436957737845477453603728720515152942709427300505313769618405859332369161423173681376784</span>
+<span class="go">    dpm:  1.32436957737845477453603728720515152942709427300505313769618405859332369161423173681376784</span>
+<span class="go">    gpm:  1.3243695773784547745360372872051515294270942730050531376961840585933236916142317368137678361</span>
+<span class="go">    apm: [1.32436957737845477453603728720515152942709427300505313769618405859332369161423173681376784 +/- 5.61e-90]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1148,15 +1693,40 @@ Hauberg 2005: Moments</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_nakagami.moments">
 <span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.moments" title="Link to this definition">#</a></dt>
-<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> central moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution (Wikipedia). The raw moments are calculated from the central moments.</p>
+<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> central moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution (Wikipedia). The raw moments are given by:</p>
 <div class="math notranslate nohighlight">
-\[\mu_{X}(n) = tbd.\]</div>
-<p>Hauberg 2005: Moments</p>
+\[\mu_{X}(r) = \left( \frac{\omega}{m} \right)^{r/2}  \frac{\Gamma(m+r/2)}{\Gamma(m)}.\]</div>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]: 1.2533141373155003</span>
+<span class="go">    mpm, mu[1]: 1.253314137315500251207882642405522626503493370304969158314961788171147</span>
+<span class="go">    dpm, mu[1]: 1.253314137315500251207882642405522626503493370304969158314961788171146</span>
+<span class="go">    gpm, mu[1]: 1.253314137315500251207882642405522626503493370304969158314961788171146833</span>
+<span class="go">    apm, mu[1]: [1.253314137315500251207882642405522626503493370304969158314961788171147 +/- 2.25e-70]</span>
+
+<span class="go">    fpm, mu[2]: 2.0</span>
+<span class="go">    mpm, mu[2]: 2.0</span>
+<span class="go">    dpm, mu[2]: 2.0</span>
+<span class="go">    gpm, mu[2]: 2.0</span>
+<span class="go">    apm, mu[2]: 2.000000000000000000000000000000000000000000000000000000000000000000000</span>
+
+<span class="go">    fpm, mu[3]: 3.759942411946501</span>
+<span class="go">    mpm, mu[3]: 3.75994241194650075362364792721656787951048011091490747494488536451344</span>
+<span class="go">    dpm, mu[3]: 3.759942411946500753623647927216567879510480110914907474944885364513439</span>
+<span class="go">    gpm, mu[3]: 3.759942411946500753623647927216567879510480110914907474944885364513440463</span>
+<span class="go">    apm, mu[3]: [3.759942411946500753623647927216567879510480110914907474944885364513440 +/- 5.38e-70]</span>
+
+<span class="go">    fpm, mu[4]: 8.0</span>
+<span class="go">    mpm, mu[4]: 8.0</span>
+<span class="go">    dpm, mu[4]: 8.0</span>
+<span class="go">    gpm, mu[4]: 8.0</span>
+<span class="go">    apm, mu[4]: 8.000000000000000000000000000000000000000000000000000000000000000000000</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1166,11 +1736,37 @@ Hauberg 2005: Moments</p>
 <dt class="sig sig-object py" id="dist_nakagami.cumulants">
 <span class="sig-prename descclassname"><span class="pre">dist_nakagami.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_nakagami.cumulants" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Nakagami distribution. The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">nakagami</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_nakagami</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]: 1.2533141373155003</span>
+<span class="go">    mpm, kappa[1]: 1.253314137315500251207882642405522626503493370304969158314961788171147</span>
+<span class="go">    dpm, kappa[1]: 1.253314137315500251207882642405522626503493370304969158314961788171146</span>
+<span class="go">    gpm, kappa[1]: 1.253314137315500251207882642405522626503493370304969158314961788171146833</span>
+<span class="go">    apm, kappa[1]: [1.253314137315500251207882642405522626503493370304969158314961788171147 +/- 2.25e-70]</span>
+
+<span class="go">    fpm, kappa[2]: 0.4292036732051032</span>
+<span class="go">    mpm, kappa[2]: 0.4292036732051033807686783083602485579014153003124470895125277038460918</span>
+<span class="go">    dpm, kappa[2]: 0.429203673205103380768678308360248557901415300312447089512527703846094</span>
+<span class="go">    gpm, kappa[2]: 0.4292036732051033807686783083602485579014153003124470895125277038460917828</span>
+<span class="go">    apm, kappa[2]: [0.429203673205103380768678308360248557901415300312447089512527703846092 +/- 2.81e-70]</span>
+
+<span class="go">    fpm, kappa[3]: 0.1774600744841046</span>
+<span class="go">    mpm, kappa[3]: 0.1774600744841041824490135714002332560674412347847759896194415680882872</span>
+<span class="go">    dpm, kappa[3]: 0.177460074484104182449013571400233256067441234784775989619441568088283</span>
+<span class="go">    gpm, kappa[3]: 0.1774600744841041824490135714002332560674412347847759896194415680882871827</span>
+<span class="go">    apm, kappa[3]: [0.177460074484104182449013571400233256067441234784775989619441568088287 +/- 6.12e-70]</span>
+
+<span class="go">    fpm, kappa[4]: 0.04514931990471993</span>
+<span class="go">    mpm, kappa[4]: 0.04514931990472150252412379986279060221246728538944898622964348951683125</span>
+<span class="go">    dpm, kappa[4]: 0.045149319904721502524123799862790602212467285389448986229643489516839</span>
+<span class="go">    gpm, kappa[4]: 0.04514931990472150252412379986279060221246728538944898622964348951683125309</span>
+<span class="go">    apm, kappa[4]: [0.04514931990472150252412379986279060221246728538944898622964348951683 +/- 5.14e-69]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1194,7 +1790,7 @@ Hauberg 2005: Moments</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">!!!Boost: Maxwell Distribution</p>
+        <p class="prev-next-title">Maxwell Distribution</p>
       </div>
     </a>
     <a class="right-next"
@@ -1229,8 +1825,22 @@ Hauberg 2005: Moments</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.pdf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.cdf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.sf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.hf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.chf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.qtf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.isf"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.mode"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.median"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.mean"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.variance"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.stdev"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.skewness"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.c_x"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.m_x"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_nakagami.k_x"><code class="docutils literal notranslate"><span class="pre">dist_nakagami.k_x()</span></code></a></li>
@@ -1269,7 +1879,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 15, 2026.
   <br/>
 </p>
   </div>

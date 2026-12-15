@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>!!!Boost: Maxwell Distribution &#8212; XlCalcNet 1.8.0 documentation</title>
+    <title>Maxwell Distribution &#8212; XlCalcNet 1.9.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=72d4789a"></script>
+    <script src="../../_static/documentation_options.js?v=8e0e4d76"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -49,11 +49,11 @@
     <script src="../../_static/custom-icon.js?v=74687d30"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="!!!Boost: Nakagami distribution" href="D07_Nakagami.html" />
-    <link rel="prev" title="Boost: Inverse Gamma (Pearson Type V) distribution" href="D05_InverseGamma.html" />
+    <link rel="next" title="Nakagami distribution" href="D07_Nakagami.html" />
+    <link rel="prev" title="Inverse Gamma (Pearson Type V) distribution" href="D05_InverseGamma.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
   </head>
   
   
@@ -228,13 +228,13 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Closed form distributions, based on the incomplete gamma function</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">!!!Boost: Chi Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D02_Chi2.html">Boost: Chi2 distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Boost: Gamma (Pearson Type III, Erlang) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Boost: Inverse chisquared distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D05_InverseGamma.html">Boost: Inverse Gamma (Pearson Type V) distribution</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">!!!Boost: Maxwell Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D07_Nakagami.html">!!!Boost: Nakagami distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">Chi Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D02_Chi2.html">Chi2 distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Gamma (Pearson Type III, Erlang) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Inverse chisquared distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D05_InverseGamma.html">Inverse Gamma (Pearson Type V) distribution</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Maxwell Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D07_Nakagami.html">Nakagami distribution</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../C08_IncompleteBeta/index.html">Closed form distributions, based on the incomplete beta function</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -909,7 +909,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>!!!Boost: Maxwell Distribution</h1>
+    <h1>Maxwell Distribution</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -926,8 +926,22 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.pdf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.cdf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.sf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.hf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.chf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.qtf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.isf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.mode"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.median"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.mean"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.variance"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.stdev"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.skewness"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.c_x"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.m_x"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.k_x"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.k_x()</span></code></a></li>
@@ -945,10 +959,11 @@ document.write(`
                 <article class="bd-article">
                   
   <p></p>
-<section id="boost-maxwell-distribution">
-<span id="rst-dist-maxwell"></span><h1>!!!Boost: Maxwell Distribution<a class="headerlink" href="#boost-maxwell-distribution" title="Link to this heading">#</a></h1>
-<p>Returns the pdf, cdf, qtf or boost class of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a Maxwell distribution with scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id994" title="Wikipedia. Maxwell distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Maxwell_distribution.">1185</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1470" title="E. W. Weisstein. Maxwell Distribution. From MathWorld - A Wolfram Web Resource, 2005. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/MaxwellDistribution.html.">831</a>]</span>, <span id="id3">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.20).</p>
+<section id="maxwell-distribution">
+<span id="rst-dist-maxwell"></span><h1>Maxwell Distribution<a class="headerlink" href="#maxwell-distribution" title="Link to this heading">#</a></h1>
+<p>The Maxwell distribution is b continuous probability distribution with scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id994" title="Wikipedia. Maxwell distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Maxwell_distribution.">1185</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1470" title="E. W. Weisstein. Maxwell Distribution. From MathWorld - A Wolfram Web Resource, 2005. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/MaxwellDistribution.html.">831</a>]</span>, <span id="id3">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id440" title="V. Witkovský. Maxwell Distribution. CharFunTool: The characteristic functions toolbox, 2018. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_MaxwellBoltzmann.m.">1499</a>]</span>, <span id="id4">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.20).</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-maxwellpdf">
 <dt class="sig sig-object py" id="math53.maxwell_pdf">
@@ -956,12 +971,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = \sqrt{\frac{2}{\pi}} \frac{x^2}{b^3} \exp\left( -\frac{x^2}{2b^2} \right).\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;MaxwellPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">MaxwellPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_maxwell(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_maxwell</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">3.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">chi2_pdf</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.10173987362243803</span>
+<span class="go">     dreal: 0.101739873622438</span>
+<span class="go">       fpm: 0.101739873622438</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -974,12 +992,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{cdf}(x) = P\left( \frac{3}{2}, \frac{x^2}{2b^2} \right).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(P(\cdot)\)</span> denotes the lower regularized incomplete gamma function (<a class="reference internal" href="../../B11_Hypergeometric1F1/C02_IncompleteGamma.html#rst-mpm-gamma-p"><span class="std std-ref">RealGammaP</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;MaxwellCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">MaxwellCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_maxwell(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_maxwell</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">3.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">chi_cdf</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.9466198994006275</span>
+<span class="go">     dreal: 0.9466198994006275</span>
+<span class="go">       fpm: 0.9466198994006266</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -992,12 +1013,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{qtf}(q) =  b \sqrt{2 P^{-1}\left(\frac{3}{2}, q\right)}.\]</div>
 <p>Here <span class="math notranslate nohighlight">\(P^{-1}(\cdot)\)</span> denotes the inverse of the lower regularized incomplete gamma function (<a class="reference internal" href="../../B11_Hypergeometric1F1/C02_IncompleteGamma.html#rst-mpm-real-gamma-p-inv"><span class="std std-ref">RealGammaPInv</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;MaxwellQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">MaxwellQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_maxwell(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_maxwell</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">chi2_qtf</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 3.250361024052228</span>
+<span class="go">     dreal: 3.250361024052228</span>
+<span class="go">       fpm: 3.25036102405223</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1006,23 +1030,46 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_maxwell">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_maxwell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_maxwell" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The Maxwell distribution is a continuous probability distribution with scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.
-See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99BackMatter/index.html#id994" title="Wikipedia. Maxwell distribution. Wikimedia Foundation, 2008. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Maxwell_distribution.">1185</a>]</span>, MathWorld <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id1470" title="E. W. Weisstein. Maxwell Distribution. From MathWorld - A Wolfram Web Resource, 2005. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/MaxwellDistribution.html.">831</a>]</span>, <span id="id6">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id440" title="V. Witkovský. Maxwell Distribution. CharFunTool: The characteristic functions toolbox, 2018. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_MaxwellBoltzmann.m.">1499</a>]</span>.</p>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_maxwell</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_maxwell</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># create b Maxwell distribution with scale parameter b=1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_maxwell</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=0.6</span>
+<span class="go">    mpf(&#39;0.23992171408209573&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.pdf">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.pdf" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = \sqrt{\frac{2}{\pi}} \frac{x^2}{b^3} \exp\left( -\frac{x^2}{2b^2} \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_pdf.svg"><img alt="../../_images/dreal_dist_maxwell_pdf.svg" src="../../_images/dreal_dist_maxwell_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.117532043807885</span>
+<span class="go">    mpm:  0.11753204380788523843216729099605425484503283920598327925373710961602405251752944</span>
+<span class="go">    dpm:  0.11753204380788523843216729099605425484503283920598327925373710961602405251752944</span>
+<span class="go">    gpm:  0.1175320438078852384321672909960542548450328392059832792537371096160240525175294399</span>
+<span class="go">    apm: [0.11753204380788523843216729099605425484503283920598327925373710961602405251752944 +/- 2.76e-81]</span>
+<span class="go">  sreal:  0.1175321</span>
+<span class="go">  dreal:  0.117532043807885</span>
+<span class="go">  ereal:  0.11753204380788523845</span>
+<span class="go">  qreal:  0.117532043807885238432167290996054</span>
+<span class="go">  oreal:  0.11753204380788523843216729099605425484503283920598327925373710961602405</span>
+<span class="go">  mreal:  0.11753204380788523843216729099605425484503283920598327925373710961602405251752944</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1031,14 +1078,33 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.cdf">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.cdf" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}_X(x)\)</span>, the cumulative distribution function (cdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}_X(x)\)</span>, the cumulative distribution function (cdf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) = P\left( \frac{3}{2}, \frac{x^2}{2b^2} \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_cdf.svg"><img alt="../../_images/dreal_dist_maxwell_cdf.svg" src="../../_images/dreal_dist_maxwell_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.0245390761713101</span>
+<span class="go">    mpm:  0.024539076171311772692984816859581684639171166612426068947836097076115185406780758</span>
+<span class="go">    dpm:  0.024539076171311772692984816859581684639171166612426068947836097076115185406780759</span>
+<span class="go">    gpm:  0.02453907617131177269298481685958168463917116661242606894783609707611518540678075799</span>
+<span class="go">    apm: [0.02453907617131177269298481685958168463917116661242606894783609707611518540678076 +/- 2.92e-81]</span>
+<span class="go">  sreal:  0.02453908</span>
+<span class="go">  dreal:  0.0245390761713118</span>
+<span class="go">  ereal:  0.024539076171311772704</span>
+<span class="go">  qreal:  0.0245390761713117726929848168595817</span>
+<span class="go">  oreal:  0.024539076171311772692984816859581684639171166612426068947836097076115186</span>
+<span class="go">  mreal:  0.024539076171311772692984816859581684639171166612426068947836097076115185406780758</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1047,14 +1113,103 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.sf">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">sf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.sf" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function (sf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function (sf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x)  = Q\left( \frac{3}{2}, \frac{x^2}{2b^2} \right).\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_sf.svg"><img alt="../../_images/dreal_dist_maxwell_sf.svg" src="../../_images/dreal_dist_maxwell_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.97546092382869</span>
+<span class="go">    mpm:  0.97546092382868822730701518314041831536082883338757393105216390292388481459321924</span>
+<span class="go">    dpm:  0.97546092382868822730701518314041831536082883338757393105216390292388481459321924</span>
+<span class="go">    gpm:  0.9754609238286882273070151831404183153608288333875739310521639029238848145932192403</span>
+<span class="go">    apm: [0.97546092382868822730701518314041831536082883338757393105216390292388481459321924 +/- 3.14e-81]</span>
+<span class="go">  sreal:  0.9754609</span>
+<span class="go">  dreal:  0.975460923828688</span>
+<span class="go">  ereal:  0.97546092382868822729</span>
+<span class="go">  qreal:  0.975460923828688227307015183140418</span>
+<span class="go">  oreal:  0.97546092382868822730701518314041831536082883338757393105216390292388482</span>
+<span class="go">  mreal:  0.97546092382868822730701518314041831536082883338757393105216390292388481459321924</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_hf.svg"><img alt="../../_images/dreal_dist_maxwell_hf.svg" src="../../_images/dreal_dist_maxwell_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.120488725828782</span>
+<span class="go">    mpm:  0.12048872582878202063521610134217590531676455899582167500992106355275310734623072</span>
+<span class="go">    dpm:  0.12048872582878202063521610134217590531676455899582167500992106355275310734623072</span>
+<span class="go">    gpm:  0.1204887258287820206352161013421759053167645589958216750099210635527531073462307171</span>
+<span class="go">    apm: [0.12048872582878202063521610134217590531676455899582167500992106355275310734623072 +/- 6.11e-81]</span>
+<span class="go">  sreal:  0.1204887</span>
+<span class="go">  dreal:  0.120488725828782</span>
+<span class="go">  ereal:  0.12048872582878202065</span>
+<span class="go">  qreal:  0.120488725828782020635216101342176</span>
+<span class="go">  oreal:  0.12048872582878202063521610134217590531676455899582167500992106355275311</span>
+<span class="go">  mreal:  0.12048872582878202063521610134217590531676455899582167500992106355275310734623071</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_chf.svg"><img alt="../../_images/dreal_dist_maxwell_chf.svg" src="../../_images/dreal_dist_maxwell_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.0248451773033684</span>
+<span class="go">    mpm:  0.024845177303370067600883083708694093668928697426786275301078735723656630316510554</span>
+<span class="go">    dpm:  0.024845177303370067600883083708694093668928697426786275301078735723656630316510539</span>
+<span class="go">    gpm:  0.02484517730337006760088308370869409366892869742678627530107873572365663031651055566</span>
+<span class="go">    apm: [0.02484517730337006760088308370869409366892869742678627530107873572365663031651055 +/- 6.46e-81]</span>
+<span class="go">  sreal:  0.02484515</span>
+<span class="go">  dreal:  0.0248451773033703</span>
+<span class="go">  ereal:  0.024845177303370067617</span>
+<span class="go">  qreal:  0.024845177303370067600883083708694</span>
+<span class="go">  oreal:  0.024845177303370067600883083708694093668928697426786275301078735723656624</span>
+<span class="go">  mreal:  0.024845177303370067600883083708694093668928697426786275301078735723656630316510556</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1063,14 +1218,33 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.qtf">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.qtf" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}_X(x)\)</span>, the quantile function (qtf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}_X(x)\)</span>, the quantile function (qtf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) =  b \sqrt{2 P^{-1}\left(\frac{3}{2}, q\right)}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_qtf.svg"><img alt="../../_images/dreal_dist_maxwell_qtf.svg" src="../../_images/dreal_dist_maxwell_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  3.25036102405223</span>
+<span class="go">    mpm:  3.2503610240522276792344863102518951787625176737779555428330720512631111627111579</span>
+<span class="go">    dpm:  3.2503610240522276792344863102518951787625176737779555428330720512631111627111578</span>
+<span class="go">    gpm:  3.25036102405222767923448631025189517876251767377795554283307205126311116271115789</span>
+<span class="go">    apm: [3.2503610240522276792344863102518951787625176737779555428330720512631111627111579 +/- 3.94e-80]</span>
+<span class="go">  sreal:  3.250361</span>
+<span class="go">  dreal:  3.25036102405223</span>
+<span class="go">  ereal:  3.2503610240522276789</span>
+<span class="go">  qreal:  3.2503610240522276792344863102519</span>
+<span class="go">  oreal:  3.2503610240522276792344863102518951787625176737779555428330720512631112</span>
+<span class="go">  mreal:  3.2503610240522276792344863102518951787625176737779555428330720512631111627111579</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1079,14 +1253,345 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.isf">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">isf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.isf" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) =  b \sqrt{2 Q^{-1}\left(\frac{3}{2}, q\right)}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_maxwell_isf.svg"><img alt="../../_images/dreal_dist_maxwell_isf.svg" src="../../_images/dreal_dist_maxwell_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.993776983192034</span>
+<span class="go">    mpm:  0.993776983192033736140498536840691159378415669464954589298195584065551187021382</span>
+<span class="go">    dpm:  0.99377698319203373614049853684069115937841566946495458929819558406555118702138199</span>
+<span class="go">    gpm:  0.9937769831920337361404985368406911593784156694649545892981955840655511870213819996</span>
+<span class="go">    apm: [0.99377698319203373614049853684069115937841566946495458929819558406555118702138200 +/- 8.49e-81]</span>
+<span class="go">  sreal:  0.9937772</span>
+<span class="go">  dreal:  0.993776983192033</span>
+<span class="go">  ereal:  0.9937769831920337365</span>
+<span class="go">  qreal:  0.99377698319203373614049853684069</span>
+<span class="go">  oreal:  0.99377698319203373614049853684069115937841566946495458929819558406555121</span>
+<span class="go">  mreal:  0.99377698319203373614049853684069115937841566946495458929819558406555118702138205</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution. Since the Maxwell distribution is skewed, the mode is unique:</p>
+<div class="math notranslate nohighlight">
+\[\text{mode}_X = \sqrt{2} a\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  1.83847763108502</span>
+<span class="go">    mpm:  1.8384776310850235634421953414726075021405734379900324951296836593879522220007392</span>
+<span class="go">    dpm:  1.8384776310850235634421953414726075021405734379900324951296836593879522220007391</span>
+<span class="go">    gpm:  1.838477631085023563442195341472607502140573437990032495129683659387952222000739152</span>
+<span class="go">    apm: [1.8384776310850235634421953414726075021405734379900324951296836593879522220007391 +/- 5.33e-80]</span>
+<span class="go">  sreal:  1.838477</span>
+<span class="go">  dreal:  1.83847763108502</span>
+<span class="go">  ereal:  1.8384776310850235633</span>
+<span class="go">  qreal:  1.83847763108502356344219534147261</span>
+<span class="go">  oreal:  1.8384776310850235634421953414726075021405734379900324951296836593879522</span>
+<span class="go">  mreal:  1.8384776310850235634421953414726075021405734379900324951296836593879522220007392</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.median">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \text{qtf}_X(0.5)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  1.99962393079157</span>
+<span class="go">    mpm:  1.9996239307915680347825715514537735427682390559142606310912226370587209894280189</span>
+<span class="go">    dpm:  1.9996239307915680347825715514537735427682390559142606310912226370587209894280189</span>
+<span class="go">    gpm:  1.999623930791568034782571551453773542768239055914260631091222637058720989428018899</span>
+<span class="go">    apm: [1.9996239307915680347825715514537735427682390559142606310912226370587209894280189 +/- 1.90e-80]</span>
+<span class="go">  sreal:  1.999624</span>
+<span class="go">  dreal:  1.99962393079157</span>
+<span class="go">  ereal:  1.9996239307915680348</span>
+<span class="go">  qreal:  1.99962393079156803478257155145377</span>
+<span class="go">  oreal:  1.999623930791568034782571551453773542768239055914260631091222637058721</span>
+<span class="go">  mreal:  1.9996239307915680347825715514537735427682390559142606310912226370587209894280189</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = 2a \sqrt{\frac{2}{\pi}}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  2.07449985808745</span>
+<span class="go">    mpm:  2.0744998580874499252877195116587857160744648820576602198628143142874212146763696</span>
+<span class="go">    dpm:  2.0744998580874499252877195116587857160744648820576602198628143142874212146763695</span>
+<span class="go">    gpm:  2.074499858087449925287719511658785716074464882057660219862814314287421214676369561</span>
+<span class="go">    apm: [2.0744998580874499252877195116587857160744648820576602198628143142874212146763696 +/- 6.00e-80]</span>
+<span class="go">  sreal:  2.0745</span>
+<span class="go">  dreal:  2.07449985808745</span>
+<span class="go">  ereal:  2.0744998580874499253</span>
+<span class="go">  qreal:  2.07449985808744992528771951165879</span>
+<span class="go">  oreal:  2.0744998580874499252877195116587857160744648820576602198628143142874212</span>
+<span class="go">  mreal:  2.0744998580874499252877195116587857160744648820576602198628143142874212146763696</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = \frac{3\pi - 8}{\pi} a^2\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  0.766450338795149</span>
+<span class="go">    mpm:  0.76645033879515012080938303840721165058821117917805762586307501664743059197051449</span>
+<span class="go">    dpm:  0.7664503387951501208093830384072116505882111791780576258630750166474305919705145</span>
+<span class="go">    gpm:  0.7664503387951501208093830384072116505882111791780576258630750166474305919705144885</span>
+<span class="go">    apm: [0.766450338795150120809383038407211650588211179178057625863075016647430591970514 +/- 6.24e-79]</span>
+<span class="go">  sreal:  0.7664503</span>
+<span class="go">  dreal:  0.766450338795146</span>
+<span class="go">  ereal:  0.76645033879515012088</span>
+<span class="go">  qreal:  0.766450338795150120809383038407212</span>
+<span class="go">  oreal:  0.7664503387951501208093830384072116505882111791780576258630750166474306</span>
+<span class="go">  mreal:  0.76645033879515012080938303840721165058821117917805762586307501664743059197051451</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sigma_X = \sqrt{\text{variance}_X}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  0.875471495135706</span>
+<span class="go">    mpm:  0.8754714951357069288652091795776770014447189330064663954544513282525513300628547</span>
+<span class="go">    dpm:  0.87547149513570692886520917957767700144471893300646639545445132825255133006285470</span>
+<span class="go">    gpm:  0.8754714951357069288652091795776770014447189330064663954544513282525513300628546952</span>
+<span class="go">    apm: [0.8754714951357069288652091795776770014447189330064663954544513282525513300628547 +/- 8.40e-80]</span>
+<span class="go">  sreal:  0.8754715</span>
+<span class="go">  dreal:  0.875471495135705</span>
+<span class="go">  ereal:  0.87547149513570692893</span>
+<span class="go">  qreal:  0.875471495135706928865209179577677</span>
+<span class="go">  oreal:  0.87547149513570692886520917957767700144471893300646639545445132825255133</span>
+<span class="go">  mreal:  0.8754714951357069288652091795776770014447189330064663954544513282525513300628547</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \frac{2 \sqrt{2}(16-5\pi)}{(3\pi - 8)^{3/2}}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  0.485692828049599</span>
+<span class="go">    mpm:  0.48569282804959080866388252675094370359426688934292201316935899452182318721375942</span>
+<span class="go">    dpm:  0.48569282804959080866388252675094370359426688934292201316935899452182318721375939</span>
+<span class="go">    gpm:  0.4856928280495908086638825267509437035942668893429220131693589945218231872137594164</span>
+<span class="go">    apm: [0.48569282804959080866388252675094370359426688934292201316935899452182318721376 +/- 2.16e-78]</span>
+<span class="go">  sreal:  0.4856917</span>
+<span class="go">  dreal:  0.485692828049623</span>
+<span class="go">  ereal:  0.4856928280495908084</span>
+<span class="go">  qreal:  0.485692828049590808663882526750945</span>
+<span class="go">  oreal:  0.48569282804959080866388252675094370359426688934292201316935899452182307</span>
+<span class="go">  mreal:  0.48569282804959080866388252675094370359426688934292201316935899452182318721375949</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = 3 + \frac{4(-96+40\pi-3\pi^2)}{(3\pi - 8)^2}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  3.10816384281627</span>
+<span class="go">    mpm:  3.108163842816294146949837616176363038967847522010188507211755322907888152610213</span>
+<span class="go">    dpm:  3.1081638428162941469498376161763630389678475220101885072117553229078881526102147</span>
+<span class="go">    gpm:  3.108163842816294146949837616176363038967847522010188507211755322907888152610213008</span>
+<span class="go">    apm: [3.1081638428162941469498376161763630389678475220101885072117553229078881526102 +/- 2.96e-77]</span>
+<span class="go">  sreal:  3.108172</span>
+<span class="go">  dreal:  3.10816384281615</span>
+<span class="go">  ereal:  3.1081638428162941458</span>
+<span class="go">  qreal:  3.10816384281629414694983761617636</span>
+<span class="go">  oreal:  3.108163842816294146949837616176363038967847522010188507211755322907889</span>
+<span class="go">  mreal:  3.1081638428162941469498376161763630389678475220101885072117553229078881526102123</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  \frac{4(-96+40\pi-3\pi^2)}{(3\pi - 8)^2}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  0.108163842816271</span>
+<span class="go">    mpm:  0.10816384281629414694983761617636303896784752201018850721175532290788815261021301</span>
+<span class="go">    dpm:  0.10816384281629414694983761617636303896784752201018850721175532290788815261021468</span>
+<span class="go">    gpm:  0.1081638428162941469498376161763630389678475220101885072117553229078881526102130075</span>
+<span class="go">    apm: [0.1081638428162941469498376161763630389678475220101885072117553229078881526102 +/- 2.96e-77]</span>
+<span class="go">  sreal:  0.1081724</span>
+<span class="go">  dreal:  0.10816384281615</span>
+<span class="go">  ereal:  0.10816384281629414576</span>
+<span class="go">  qreal:  0.108163842816294146949837616176358</span>
+<span class="go">  oreal:  0.10816384281629414694983761617636303896784752201018850721175532290788904</span>
+<span class="go">  mreal:  0.10816384281629414694983761617636303896784752201018850721175532290788815261021225</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X = \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_maxwell.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following b Maxwell distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X =  +\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  INF</span>
+<span class="go">    mpm:  inf</span>
+<span class="go">    dpm:  Infinity</span>
+<span class="go">    gpm:  inf</span>
+<span class="go">    apm: [+/- inf]</span>
+<span class="go">  sreal:  ∞</span>
+<span class="go">  dreal:  ∞</span>
+<span class="go">  ereal:  inf</span>
+<span class="go">  qreal:  inf</span>
+<span class="go">  oreal:  inf</span>
+<span class="go">  mreal:  INF</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1095,14 +1600,28 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.c_x">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">c_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.c_x" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
-\[C_X(t) = M\left( \frac{3}{2},  \frac{1}{2} \frac{-t^2}{2} \right) +  \frac{2 \sqrt{2} \, i t  }{\sqrt{\pi}}   M\left(2,  \frac{3}{2}, \frac{-t^2}{2} \right).\]</div>
+\[C_X(t) = (1-b^2t^2) e^{-b^2 t^2 /2} \left[ 1+ i \operatorname{erfi}\left(\frac{at}{\sqrt{2}}\right) \right] + i \sqrt{\frac{2}{\pi}} at,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\operatorname{erfi}(\cdot)\)</span> denotes the imaginary error function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_maxwell_c_x.svg"><img alt="../../_images/fpm_dist_maxwell_c_x.svg" src="../../_images/fpm_dist_maxwell_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (-0.186061191208721, 0.710542783484283)</span>
+<span class="go">    mpm:  (-0.186061191208721375329809023338, 0.710542783484282612339642247489)</span>
+<span class="go">    dpm:  (-0.186061191208721375329809023337, 0.710542783484282612339642247490)</span>
+<span class="go">    gpm:  (-0.186061191208721375329809023337549, 0.710542783484282612339642247489237)</span>
+<span class="go">    apm: ([-0.18606119120872137532980902334 +/- 3.39e-30], [0.71054278348428261233964224749 +/- 2.87e-30])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1111,14 +1630,28 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.m_x">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">m_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.m_x" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(M_X(t)\)</span>, the moment generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<dd><p>Returns <span class="math notranslate nohighlight">\(M_X(t)\)</span>, the moment generating function of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
-\[M_X(t) =  M\left( \frac{3}{2},  \frac{1}{2} \frac{t^2}{2} \right) +  \frac{2 \sqrt{2} \, t }{\sqrt{\pi}}  M\left( 2,  \frac{3}{2}, \frac{t^2}{2} \right).\]</div>
+\[M_X(t) = \sqrt{\frac{2}{\pi}} at + 2 (1+b^2 t^2) \, e^{b^2 t^2 /2} \, \Phi(at) ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Phi(\cdot)\)</span> denotes the standard normal cumulative distribution function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the moment generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_m_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_m_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;m_x&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_maxwell_m_x.svg"><img alt="../../_images/fpm_dist_maxwell_m_x.svg" src="../../_images/fpm_dist_maxwell_m_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;m_x: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">m_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  9.19044761056177</span>
+<span class="go">    mpm:  9.1904476105617666627526128588479806248192339037569235473603989702661547009544618</span>
+<span class="go">    dpm:  9.1904476105617666627526128588479806248192339037569235473603989702661547009544619</span>
+<span class="go">    gpm:  9.190447610561766662752612858847980624819233903756923547360398970266154700954461812</span>
+<span class="go">    apm: [9.190447610561766662752612858847980624819233903756923547360398970266154700954462 +/- 5.17e-79]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1126,15 +1659,28 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <p></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.k_x">
-<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.k_x" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(K_X(t)\)</span>, the cumulant generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
+<span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.k_x" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(K_X(t)\)</span>, the cumulant generating function of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution:</p>
 <div class="math notranslate nohighlight">
-\[K_X(t) = \log \left[  M\left( \frac{3}{2},  \frac{1}{2} \frac{t^2}{2} \right) + \frac{2 \sqrt{2} \, t }{\sqrt{\pi}}  M\left(2,  \frac{3}{2}, \frac{t^2}{2} \right) \right].\]</div>
+\[K_X(t) = \log \left(M_X(t) \right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D06_Maxwell.py">D06_Maxwell.py</a> produces b plot of the cumulant generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_k_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_k_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;k_x&#39;</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_maxwell_k_x.svg"><img alt="../../_images/fpm_dist_maxwell_k_x.svg" src="../../_images/fpm_dist_maxwell_k_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  2.21816464144501</span>
+<span class="go">    mpm:  2.2181646414450060860028817642177348040546931276503899924580894089077903855565851</span>
+<span class="go">    dpm:  2.2181646414450060860028817642177348040546931276503899924580894089077903855565851</span>
+<span class="go">    gpm:  2.218164641445006086002881764217734804054693127650389992458089408907790385556585066</span>
+<span class="go">    apm: [2.2181646414450060860028817642177348040546931276503899924580894089077903855565850 +/- 7.26e-80]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1143,17 +1689,43 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.moments">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.moments" title="Link to this definition">#</a></dt>
-<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> central moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution (Wikipedia). The raw moments are calculated from the central moments.</p>
+<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> central moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution (Wikipedia). The raw moments are given by:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\mu_{X}(r) = \begin{cases}
-\sqrt{\frac{2}{\pi}} k! \alpha^{2k-1} &amp; \text{for } n=2k-1,\\
-(n+1)!! \alpha^n &amp;  \text{for } n \text{ even},
+\sqrt{\frac{2}{\pi}} k! \alpha^{2k-1} &amp; \text{for } b=2k-1,\\
+(b+1)!! \alpha^b &amp;  \text{for } b \text{ even},
 \end{cases}\end{split}\]</div>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]: 2.0744998580874503</span>
+<span class="go">    mpm, mu[1]: 2.0744998580874499252877195116587857160744648820576602198628143142874212146763696</span>
+<span class="go">    dpm, mu[1]: 2.0744998580874499252877195116587857160744648820576602198628143142874212146763695</span>
+<span class="go">    gpm, mu[1]: 2.074499858087449925287719511658785716074464882057660219862814314287421214676369561</span>
+<span class="go">    apm, mu[1]: [2.0744998580874499252877195116587857160744648820576602198628143142874212146763696 +/- 6.00e-80]</span>
+
+<span class="go">    fpm, mu[2]: 5.07</span>
+<span class="go">    mpm, mu[2]: 5.07</span>
+<span class="go">    dpm, mu[2]: 5.0699999999999999999999999999999999999999999999999999999999999999999999999999998</span>
+<span class="go">    gpm, mu[2]: 5.070000000000000000000000000000000000000000000000000000000000000000000000000000004</span>
+<span class="go">    apm, mu[2]: [5.0700000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.78e-80]</span>
+
+<span class="go">    fpm, mu[3]: 14.023619040671164</span>
+<span class="go">    mpm, mu[3]: 14.023619040671161494944983898813391440663382602709783086272624764582967411212258</span>
+<span class="go">    dpm, mu[3]: 14.023619040671161494944983898813391440663382602709783086272624764582967411212258</span>
+<span class="go">    gpm, mu[3]: 14.02361904067116149494498389881339144066338260270978308627262476458296741121225825</span>
+<span class="go">    apm, mu[3]: [14.023619040671161494944983898813391440663382602709783086272624764582967411212258 +/- 3.19e-79]</span>
+
+<span class="go">    fpm, mu[4]: 42.84150000000001</span>
+<span class="go">    mpm, mu[4]: 42.8415</span>
+<span class="go">    dpm, mu[4]: 42.841499999999999999999999999999999999999999999999999999999999999999999999999999</span>
+<span class="go">    gpm, mu[4]: 42.84150000000000000000000000000000000000000000000000000000000000000000000000000004</span>
+<span class="go">    apm, mu[4]: [42.841500000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.28e-79]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1162,12 +1734,38 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_maxwell.cumulants">
 <span class="sig-prename descclassname"><span class="pre">dist_maxwell.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_maxwell.cumulants" title="Link to this definition">#</a></dt>
-<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution. The cumulants are calculated from the moments.</p>
+<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of b random variable <span class="math notranslate nohighlight">\(X\)</span>, following an Maxwell distribution. The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">maxwell</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.3</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_maxwell</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]: 2.0744998580874503</span>
+<span class="go">    mpm, kappa[1]: 2.0744998580874499252877195116587857160744648820576602198628143142874212146763696</span>
+<span class="go">    dpm, kappa[1]: 2.0744998580874499252877195116587857160744648820576602198628143142874212146763695</span>
+<span class="go">    gpm, kappa[1]: 2.074499858087449925287719511658785716074464882057660219862814314287421214676369561</span>
+<span class="go">    apm, kappa[1]: [2.0744998580874499252877195116587857160744648820576602198628143142874212146763696 +/- 6.00e-80]</span>
+
+<span class="go">    fpm, kappa[2]: 0.7664503387951491</span>
+<span class="go">    mpm, kappa[2]: 0.76645033879515012080938303840721165058821117917805762586307501664743059197051449</span>
+<span class="go">    dpm, kappa[2]: 0.7664503387951501208093830384072116505882111791780576258630750166474305919705145</span>
+<span class="go">    gpm, kappa[2]: 0.7664503387951501208093830384072116505882111791780576258630750166474305919705144885</span>
+<span class="go">    apm, kappa[2]: [0.766450338795150120809383038407211650588211179178057625863075016647430591970514 +/- 6.24e-79]</span>
+
+<span class="go">    fpm, kappa[3]: 0.3259025220445615</span>
+<span class="go">    mpm, kappa[3]: 0.32590252204455669059198368698186374309440908717643376057744481475688963960636601</span>
+<span class="go">    dpm, kappa[3]: 0.325902522044556690591983686981863743094409087176433760577444814756889639606366</span>
+<span class="go">    gpm, kappa[3]: 0.3259025220445566905919836869818637430944090871764337605774448147568896396063660111</span>
+<span class="go">    apm, kappa[3]: [0.32590252204455669059198368698186374309440908717643376057744481475688963960637 +/- 4.96e-78]</span>
+
+<span class="go">    fpm, kappa[4]: 0.06354042998564324</span>
+<span class="go">    mpm, kappa[4]: 0.063540429985656852631025510487852171818649148682758873177585336024871291784203018</span>
+<span class="go">    dpm, kappa[4]: 0.063540429985656852631025510487852171818649148682758873177585336024871291784204</span>
+<span class="go">    gpm, kappa[4]: 0.06354042998565685263102551048785217181864914868275887317758533602487129178420301776</span>
+<span class="go">    apm, kappa[4]: [0.0635404299856568526310255104878521718186491486827588731775853360248712917842 +/- 1.28e-77]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1191,7 +1789,7 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Boost: Inverse Gamma (Pearson Type V) distribution</p>
+        <p class="prev-next-title">Inverse Gamma (Pearson Type V) distribution</p>
       </div>
     </a>
     <a class="right-next"
@@ -1199,7 +1797,7 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">!!!Boost: Nakagami distribution</p>
+        <p class="prev-next-title">Nakagami distribution</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1226,8 +1824,22 @@ See also Wikipedia <span id="id4">[<a class="reference internal" href="../../99B
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.pdf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.cdf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.sf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.hf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.chf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.qtf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.isf"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.mode"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.median"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.mean"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.variance"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.stdev"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.skewness"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.c_x"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.m_x"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_maxwell.k_x"><code class="docutils literal notranslate"><span class="pre">dist_maxwell.k_x()</span></code></a></li>
@@ -1266,7 +1878,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 15, 2026.
   <br/>
 </p>
   </div>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boost: Inverse Gamma (Pearson Type V) distribution &#8212; XlCalcNet 1.8.0 documentation</title>
+    <title>Inverse Gamma (Pearson Type V) distribution &#8212; XlCalcNet 1.9.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=72d4789a"></script>
+    <script src="../../_static/documentation_options.js?v=8e0e4d76"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -49,11 +49,11 @@
     <script src="../../_static/custom-icon.js?v=74687d30"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="!!!Boost: Maxwell Distribution" href="D06_Maxwell.html" />
-    <link rel="prev" title="Boost: Inverse chisquared distribution" href="D04_InverseChiSquared.html" />
+    <link rel="next" title="Maxwell Distribution" href="D06_Maxwell.html" />
+    <link rel="prev" title="Inverse chisquared distribution" href="D04_InverseChiSquared.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
   </head>
   
   
@@ -228,13 +228,13 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Closed form distributions, based on the incomplete gamma function</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">!!!Boost: Chi Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D02_Chi2.html">Boost: Chi2 distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Boost: Gamma (Pearson Type III, Erlang) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Boost: Inverse chisquared distribution</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">Boost: Inverse Gamma (Pearson Type V) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D06_Maxwell.html">!!!Boost: Maxwell Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D07_Nakagami.html">!!!Boost: Nakagami distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">Chi Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D02_Chi2.html">Chi2 distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Gamma (Pearson Type III, Erlang) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Inverse chisquared distribution</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Inverse Gamma (Pearson Type V) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D06_Maxwell.html">Maxwell Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D07_Nakagami.html">Nakagami distribution</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../C08_IncompleteBeta/index.html">Closed form distributions, based on the incomplete beta function</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -909,7 +909,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Boost: Inverse Gamma (Pearson Type V) distribution</h1>
+    <h1>Inverse Gamma (Pearson Type V) distribution</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -923,16 +923,30 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math53.inverse_gamma_cdf"><code class="docutils literal notranslate"><span class="pre">math53.inverse_gamma_cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math53.inverse_gamma_qtf"><code class="docutils literal notranslate"><span class="pre">math53.inverse_gamma_qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ctx.dist_inverse_gamma"><code class="docutils literal notranslate"><span class="pre">ctx.dist_inverse_gamma</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.pdf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.pdf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.cdf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.cdf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.sf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.sf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.qtf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.qtf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.isf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.isf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.c_x"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.c_x()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.m_x"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.m_x()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.k_x"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.k_x()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.moments"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.moments()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.cumulants()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.pdf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.pdf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.cdf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.cdf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.sf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.hf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.chf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.chf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.qtf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.qtf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.isf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.mode"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.median"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.mean"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.variance"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.stdev"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.skewness"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.range_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.c_x"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.c_x()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.m_x"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.m_x()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.k_x"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.k_x()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.moments"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.moments()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.cumulants()</span></code></a></li>
 </ul>
             </nav>
         </div>
@@ -945,10 +959,11 @@ document.write(`
                 <article class="bd-article">
                   
   <p></p>
-<section id="boost-inverse-gamma-pearson-type-v-distribution">
-<span id="rst-dist-invgamma"></span><h1>Boost: Inverse Gamma (Pearson Type V) distribution<a class="headerlink" href="#boost-inverse-gamma-pearson-type-v-distribution" title="Link to this heading">#</a></h1>
-<p>Returns the pdf, cdf, qtf or boost class of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution with shape <span class="math notranslate nohighlight">\(a &gt; 0\)</span>, scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id967" title="Wikipedia. Inverse-gamma distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Inverse-gamma_distribution.">1155</a>]</span>,  BoostMath <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id313" title="P. A. Bristow and H. Holin. Inverse Gamma Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/inverse_gamma_dist.html.">58</a>]</span>, <span id="id3">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id277" title="V. Witkovský. Computing the distribution of a linear combination of inverted gamma variables. Kybernetika, 37(1):79–90, 2001.">1470</a>]</span>, <span id="id4">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.12).</p>
+<section id="inverse-gamma-pearson-type-v-distribution">
+<span id="rst-dist-inverse-gamma"></span><h1>Inverse Gamma (Pearson Type V) distribution<a class="headerlink" href="#inverse-gamma-pearson-type-v-distribution" title="Link to this heading">#</a></h1>
+<p>The inverse gamma distribution is a continuous probability distribution with shape <span class="math notranslate nohighlight">\(a &gt; 0\)</span>, scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>. In some sources (including Wikipedia) <span class="math notranslate nohighlight">\(a\)</span> is called <span class="math notranslate nohighlight">\(\alpha\)</span>, and <span class="math notranslate nohighlight">\(b\)</span> is called <span class="math notranslate nohighlight">\(\beta\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id967" title="Wikipedia. Inverse-gamma distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Inverse-gamma_distribution.">1155</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1446" title="Wolfram Language Documentation. Inverse Gamma Distribution. Wolfram Research, 2004. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/InverseGammaDistribution.html.">244</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id313" title="P. A. Bristow and H. Holin. Inverse Gamma Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/inverse_gamma_dist.html.">58</a>]</span>, <span id="id4">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id424" title="V. Witkovský. Inverse Gamma Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cfX_InverseGamma.m.">1480</a>]</span>, <span id="id5">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id277" title="V. Witkovský. Computing the distribution of a linear combination of inverted gamma variables. Kybernetika, 37(1):79–90, 2001.">1470</a>]</span>.</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-invgammapdf">
 <dt class="sig sig-object py" id="math53.inverse_gamma_pdf">
@@ -956,12 +971,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the inverse gamma distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = \left(\frac{b}{x}\right)^a \frac{e^{-\frac{b}{x}}}{x\Gamma(a)}.\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;InvgammaPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">InvgammaPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_invgamma(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_invgamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">inverse_gamma_pdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 1.3462694319778177</span>
+<span class="go">     dreal: 1.3462694319778161</span>
+<span class="go">       fpm: 1.34626943197782</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -974,12 +992,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{cdf}(x) = Q \left(a, -\frac{b}{x} \right).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(Q(\cdot)\)</span> denotes the upper regularized incomplete gamma function (<a class="reference internal" href="../../B11_Hypergeometric1F1/C02_IncompleteGamma.html#rst-mpm-gamma-q"><span class="std std-ref">RealGammaQ</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;InvgammaCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">InvgammaCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_invgamma(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_invgamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">inverse_gamma_cdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.3989985687824245</span>
+<span class="go">     dreal: 0.3989985687824241</span>
+<span class="go">       fpm: 0.3989985687824244</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -992,12 +1013,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{qtf}(q) =   \frac{b}{Q^{-1}(a, q)}.\]</div>
 <p>Here <span class="math notranslate nohighlight">\(Q^{-1}(\cdot)\)</span> denotes the inverse of the upper regularized incomplete gamma function (<a class="reference internal" href="../../B11_Hypergeometric1F1/C02_IncompleteGamma.html#rst-mpm-real-gamma-q-inv"><span class="std std-ref">RealGammaQInv</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;InvgammaQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">InvgammaQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_invgamma(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_invgamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">inverse_gamma_qtf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 1.386636111050873</span>
+<span class="go">     dreal: 1.3866361110508736</span>
+<span class="go">       fpm: 1.3866361110508725</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1006,150 +1030,696 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_inverse_gamma">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_inverse_gamma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_inverse_gamma" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The inverse gamma distribution is a continuous probability distribution with shape <span class="math notranslate nohighlight">\(a &gt; 0\)</span>, scale <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.
-See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id967" title="Wikipedia. Inverse-gamma distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Inverse-gamma_distribution.">1155</a>]</span>, MathWorld <span id="id6">[<a class="reference internal" href="../../99BackMatter/index.html#id1446" title="Wolfram Language Documentation. Inverse Gamma Distribution. Wolfram Research, 2004. [Online; accessed 22-July-2024]. URL: https://reference.wolfram.com/language/ref/InverseGammaDistribution.html.">244</a>]</span>, BoostMath <span id="id7">[<a class="reference internal" href="../../99BackMatter/index.html#id313" title="P. A. Bristow and H. Holin. Inverse Gamma Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/inverse_gamma_dist.html.">58</a>]</span>, <span id="id8">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id424" title="V. Witkovský. Inverse Gamma Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cfX_InverseGamma.m.">1480</a>]</span>, <span id="id9">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id277" title="V. Witkovský. Computing the distribution of a linear combination of inverted gamma variables. Kybernetika, 37(1):79–90, 2001.">1470</a>]</span>.</p>
-</dd></dl>
-
-<p></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.pdf">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.pdf" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
-<div class="math notranslate nohighlight">
-\[\text{pdf}_X(x) = \left(\frac{b}{x}\right)^a \frac{e^{-\frac{b}{x}}}{x\Gamma(a)}  .\]</div>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma</span></code> class. An example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_inverse_gamma</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">2.7</span><span class="p">)</span> <span class="c1"># create an inverse gamma distribution with shape parameter 1.3 and scale parameter 2.7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_inverse_gamma</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">4.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=4.6</span>
+<span class="go">    mpf(&#39;0.067374821078949113&#39;)</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.cdf">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.cdf" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.pdf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.pdf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{pdf}_X(x) = \left(\frac{b}{x}\right)^a \frac{e^{-\frac{b}{x}}}{x\Gamma(a)}  .\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_pdf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_pdf.svg" src="../../_images/dreal_dist_inverse_gamma_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  1.34626943197782</span>
+<span class="go">    mpm:  1.3462694319778168138915447918688861779770191955191806310897499621872151280727997</span>
+<span class="go">    dpm:  1.3462694319778168138915447918688861779770191955191806310897499621872151280727996</span>
+<span class="go">    gpm:  1.346269431977816813891544791868886177977019195519180631089749962187215128072799688</span>
+<span class="go">    apm: [1.346269431977816813891544791868886177977019195519180631089749962187215128072800 +/- 4.63e-79]</span>
+<span class="go">  sreal:  1.346269</span>
+<span class="go">  dreal:  1.34626943197782</span>
+<span class="go">  ereal:  1.3462694319778168142</span>
+<span class="go">  qreal:  1.34626943197781681389154479186889</span>
+<span class="go">  oreal:  1.3462694319778168138915447918688861779770191955191806310897499621872152</span>
+<span class="go">  mreal:  1.346269431977816813891544791868886177977019195519180631089749962187215128072802</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.cdf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.cdf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{cdf}_X(x)\)</span>, the cumulative distribution function (cdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) = Q \left(a, -\frac{b}{x} \right).\]</div>
 <p>where  <span class="math notranslate nohighlight">\(Q(\cdot)\)</span> and  <span class="math notranslate nohighlight">\(Q^{-1}(\cdot)\)</span> denote the regularized gamma function and its functional inverse.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_cdf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_cdf.svg" src="../../_images/dreal_dist_inverse_gamma_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.398998568782424</span>
+<span class="go">    mpm:  0.39899856878242439010894555102746390580286968091113484404224623370790978921753538</span>
+<span class="go">    dpm:  0.39899856878242439010894555102746390580286968091113484404224623370790978921753538</span>
+<span class="go">    gpm:  0.3989985687824243901089455510274639058028696809111348440422462337079097892175353801</span>
+<span class="go">    apm: [0.398998568782424390108945551027463905802869680911134844042246233707909789217535 +/- 8.04e-79]</span>
+<span class="go">  sreal:  0.3989986</span>
+<span class="go">  dreal:  0.398998568782424</span>
+<span class="go">  ereal:  0.39899856878242439016</span>
+<span class="go">  qreal:  0.398998568782424390108945551027464</span>
+<span class="go">  oreal:  0.39899856878242439010894555102746390580286968091113484404224623370790984</span>
+<span class="go">  mreal:  0.39899856878242439010894555102746390580286968091113484404224623370790978921753602</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.sf">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">sf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.sf" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.sf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">sf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.sf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function (sf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x)  = P \left(a, -\frac{b}{x} \right).\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_sf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_sf.svg" src="../../_images/dreal_dist_inverse_gamma_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.601001431217576</span>
+<span class="go">    mpm:  0.60100143121757560989105444897253609419713031908886515595775376629209021078246462</span>
+<span class="go">    dpm:  0.60100143121757560989105444897253609419713031908886515595775376629209021078246462</span>
+<span class="go">    gpm:  0.6010014312175756098910544489725360941971303190888651559577537662920902107824646199</span>
+<span class="go">    apm: [0.601001431217575609891054448972536094197130319088865155957753766292090210782465 +/- 9.52e-79]</span>
+<span class="go">  sreal:  0.6010014</span>
+<span class="go">  dreal:  0.601001431217576</span>
+<span class="go">  ereal:  0.60100143121757560984</span>
+<span class="go">  qreal:  0.601001431217575609891054448972536</span>
+<span class="go">  oreal:  0.60100143121757560989105444897253609419713031908886515595775376629209016</span>
+<span class="go">  mreal:  0.60100143121757560989105444897253609419713031908886515595775376629209021078246398</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.qtf">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.qtf" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_hf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_hf.svg" src="../../_images/dreal_dist_inverse_gamma_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  2.24004363725124</span>
+<span class="go">    mpm:  2.2400436372512363507733995861003036586305914076856379492428374103959199742613197</span>
+<span class="go">    dpm:  2.2400436372512363507733995861003036586305914076856379492428374103959199742613196</span>
+<span class="go">    gpm:  2.240043637251236350773399586100303658630591407685637949242837410395919974261319728</span>
+<span class="go">    apm: [2.24004363725123635077339958610030365863059140768563794924283741039591997426132 +/- 2.59e-78]</span>
+<span class="go">  sreal:  2.240044</span>
+<span class="go">  dreal:  2.24004363725123</span>
+<span class="go">  ereal:  2.2400436372512363514</span>
+<span class="go">  qreal:  2.2400436372512363507733995861003</span>
+<span class="go">  oreal:  2.2400436372512363507733995861003036586305914076856379492428374103959203</span>
+<span class="go">  mreal:  2.240043637251236350773399586100303658630591407685637949242837410395919974261326</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_chf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_chf.svg" src="../../_images/dreal_dist_inverse_gamma_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.509157963056128</span>
+<span class="go">    mpm:  0.5091579630561283639906187267830556065975241111154710319974413949220461716589733</span>
+<span class="go">    dpm:  0.50915796305612836399061872678305560659752411111547103199744139492204617165897329</span>
+<span class="go">    gpm:  0.5091579630561283639906187267830556065975241111154710319974413949220461716589733042</span>
+<span class="go">    apm: [0.50915796305612836399061872678305560659752411111547103199744139492204617165897 +/- 4.26e-78]</span>
+<span class="go">  sreal:  0.5091581</span>
+<span class="go">  dreal:  0.509157963056128</span>
+<span class="go">  ereal:  0.50915796305612836409</span>
+<span class="go">  qreal:  0.509157963056128363990618726783055</span>
+<span class="go">  oreal:  0.50915796305612836399061872678305560659752411111547103199744139492204625</span>
+<span class="go">  mreal:  0.50915796305612836399061872678305560659752411111547103199744139492204617165897438</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.qtf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">qtf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.qtf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{qtf}_X(x)\)</span>, the quantile function (qtf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) =   \frac{b}{Q^{-1}(a, q)}.\]</div>
 <p>where  <span class="math notranslate nohighlight">\(Q(\cdot)\)</span> and  <span class="math notranslate nohighlight">\(Q^{-1}(\cdot)\)</span> denote the regularized gamma function and its functional inverse.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>  <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_qtf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_qtf.svg" src="../../_images/dreal_dist_inverse_gamma_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  1.38663611105087</span>
+<span class="go">    mpm:  1.3866361110508722621441076744723127813385994880480832262410223849551745432005376</span>
+<span class="go">    dpm:  1.3866361110508722621441076744723127813385994880480832262410223849551745432005376</span>
+<span class="go">    gpm:  1.386636111050872262144107674472312781338599488048083226241022384955174543200537559</span>
+<span class="go">    apm: [1.3866361110508722621441076744723127813385994880480832262410223849551745432005376 +/- 4.92e-80]</span>
+<span class="go">  sreal:  1.386636</span>
+<span class="go">  dreal:  1.38663611105087</span>
+<span class="go">  ereal:  1.3866361110508722624</span>
+<span class="go">  qreal:  1.38663611105087226214410767447231</span>
+<span class="go">  oreal:  1.3866361110508722621441076744723127813385994880480832262410223849551746</span>
+<span class="go">  mreal:  1.3866361110508722621441076744723127813385994880480832262410223849551745432005388</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.isf">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">isf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.isf" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.isf">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">isf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.isf" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) =   \frac{b}{P^{-1}(a, q)}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>  <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_inverse_gamma_isf.svg"><img alt="../../_images/dreal_dist_inverse_gamma_isf.svg" src="../../_images/dreal_dist_inverse_gamma_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.381430320980106</span>
+<span class="go">    mpm:  0.38143032098010550526262091740104531507617337193755972878665645042887439536842632</span>
+<span class="go">    dpm:  0.38143032098010550526262091740104531507617337193755972878665645042887439536842632</span>
+<span class="go">    gpm:  0.3814303209801055052626209174010453150761733719375597287866564504288743953684263153</span>
+<span class="go">    apm: [0.38143032098010550526262091740104531507617337193755972878665645042887439536842631 +/- 6.39e-81]</span>
+<span class="go">  sreal:  0.3814303</span>
+<span class="go">  dreal:  0.381430320980106</span>
+<span class="go">  ereal:  0.38143032098010550528</span>
+<span class="go">  qreal:  0.381430320980105505262620917401045</span>
+<span class="go">  oreal:  0.38143032098010550526262091740104531507617337193755972878665645042887439</span>
+<span class="go">  mreal:  0.38143032098010550526262091740104531507617337193755972878665645042887439536842621</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.c_x">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">c_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.c_x" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution.</p>
+<div class="math notranslate nohighlight">
+\[\text{mode}_X = \frac{b}{a + 1}.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  0.509433962264151</span>
+<span class="go">    mpm:  0.50943396226415094339622641509433962264150943396226415094339622641509433962264151</span>
+<span class="go">    dpm:  0.50943396226415094339622641509433962264150943396226415094339622641509433962264151</span>
+<span class="go">    gpm:  0.5094339622641509433962264150943396226415094339622641509433962264150943396226415096</span>
+<span class="go">    apm: [0.50943396226415094339622641509433962264150943396226415094339622641509433962264151 +/- 4.11e-81]</span>
+<span class="go">  sreal:  0.5094339</span>
+<span class="go">  dreal:  0.509433962264151</span>
+<span class="go">  ereal:  0.50943396226415094336</span>
+<span class="go">  qreal:  0.50943396226415094339622641509434</span>
+<span class="go">  oreal:  0.50943396226415094339622641509433962264150943396226415094339622641509434</span>
+<span class="go">  mreal:  0.50943396226415094339622641509433962264150943396226415094339622641509433962264151</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.median">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \text{qtf}_X(0.5)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  0.679817386640181</span>
+<span class="go">    mpm:  0.67981738664018134864766923015754005068234919306298995740884651115153982991117466</span>
+<span class="go">    dpm:  0.67981738664018134864766923015754005068234919306298995740884651115153982991117465</span>
+<span class="go">    gpm:  0.6798173866401813486476692301575400506823491930629899574088465111515398299111746553</span>
+<span class="go">    apm: [0.67981738664018134864766923015754005068234919306298995740884651115153982991117465 +/- 7.11e-81]</span>
+<span class="go">  sreal:  0.6798174</span>
+<span class="go">  dreal:  0.679817386640181</span>
+<span class="go">  ereal:  0.67981738664018134859</span>
+<span class="go">  qreal:  0.67981738664018134864766923015754</span>
+<span class="go">  oreal:  0.67981738664018134864766923015754005068234919306298995740884651115153982</span>
+<span class="go">  mreal:  0.67981738664018134864766923015754005068234919306298995740884651115153982991117545</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = \frac{b}{a - 1} \text{ for } a &gt; 1, \text{ undefined otherwise}.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">10.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  0.818181818181818</span>
+<span class="go">    mpm:  0.81818181818181818181818181818181818181818181818181818181818181818181818181818182</span>
+<span class="go">    dpm:  0.81818181818181818181818181818181818181818181818181818181818181818181818181818180</span>
+<span class="go">    gpm:  0.8181818181818181818181818181818181818181818181818181818181818181818181818181818204</span>
+<span class="go">    apm: [0.8181818181818181818181818181818181818181818181818181818181818181818181818181818 +/- 4.18e-80]</span>
+<span class="go">  sreal:  0.8181818</span>
+<span class="go">  dreal:  0.818181818181818</span>
+<span class="go">  ereal:  0.81818181818181818181</span>
+<span class="go">  qreal:  0.818181818181818181818181818181818</span>
+<span class="go">  oreal:  0.81818181818181818181818181818181818181818181818181818181818181818181819</span>
+<span class="go">  mreal:  0.81818181818181818181818181818181818181818181818181818181818181818181818181818182</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = \frac{b^2}{(a - 1)^2 (a - 2)} \text{ for } a &gt; 2, \text{ undefined otherwise}.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">10.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  0.291052820697089</span>
+<span class="go">    mpm:  0.29105282069708947179302910528206970894717930291052820697089471793029105282069709</span>
+<span class="go">    dpm:  0.29105282069708947179302910528206970894717930291052820697089471793029105282069712</span>
+<span class="go">    gpm:  0.2910528206970894717930291052820697089471793029105282069708947179302910528206970905</span>
+<span class="go">    apm: [0.2910528206970894717930291052820697089471793029105282069708947179302910528206971 +/- 8.37e-80]</span>
+<span class="go">  sreal:  0.2910528</span>
+<span class="go">  dreal:  0.29105282069709</span>
+<span class="go">  ereal:  0.29105282069708947174</span>
+<span class="go">  qreal:  0.29105282069708947179302910528207</span>
+<span class="go">  oreal:  0.29105282069708947179302910528206970894717930291052820697089471793029106</span>
+<span class="go">  mreal:  0.2910528206970894717930291052820697089471793029105282069708947179302910528206971</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sqrt{\frac{b^2}{(a - 1)^2 (a - 2)}} \text{ for } a &gt; 2, \text{ undefined otherwise}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">10.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  0.539493114596553</span>
+<span class="go">    mpm:  0.53949311459655300386016939862876398411815635775223051603980940838047510261999071</span>
+<span class="go">    dpm:  0.53949311459655300386016939862876398411815635775223051603980940838047510261999074</span>
+<span class="go">    gpm:  0.5394931145965530038601693986287639841181563577522305160398094083804751026199907103</span>
+<span class="go">    apm: [0.5394931145965530038601693986287639841181563577522305160398094083804751026199907 +/- 7.71e-80]</span>
+<span class="go">  sreal:  0.5394931</span>
+<span class="go">  dreal:  0.539493114596553</span>
+<span class="go">  ereal:  0.53949311459655300383</span>
+<span class="go">  qreal:  0.539493114596553003860169398628764</span>
+<span class="go">  oreal:  0.53949311459655300386016939862876398411815635775223051603980940838047511</span>
+<span class="go">  mreal:  0.53949311459655300386016939862876398411815635775223051603980940838047510261999072</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \frac{4 \sqrt{2(a - 2)}}{a - 3} \text{ for } a &gt; 3, \text{ undefined otherwise}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">10.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  4.66638488864711</span>
+<span class="go">    mpm:  4.6663848886471080333888156530966594181843951627799767712161292417182974688156461</span>
+<span class="go">    dpm:  4.6663848886471080333888156530966594181843951627799767712161292417182974688156453</span>
+<span class="go">    gpm:  4.666384888647108033388815653096659418184395162779976771216129241718297468815646129</span>
+<span class="go">    apm: [4.66638488864710803338881565309665941818439516277997677121612924171829746881565 +/- 7.16e-78]</span>
+<span class="go">  sreal:  4.666384</span>
+<span class="go">  dreal:  4.66638488864711</span>
+<span class="go">  ereal:  4.6663848886471080328</span>
+<span class="go">  qreal:  4.66638488864710803338881565309666</span>
+<span class="go">  oreal:  4.6663848886471080333888156530966594181843951627799767712161292417182975</span>
+<span class="go">  mreal:  4.6663848886471080333888156530966594181843951627799767712161292417182974688156462</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = 3 +  \frac{6(5a - 11)}{(a - 3)(a - 4)} \text{ for } a &gt; 4, \text{ undefined otherwise}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">10.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  164.538461538462</span>
+<span class="go">    mpm:  164.53846153846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    dpm:  164.53846153846153846153846153846153846153846153846153846153846153846153846153843</span>
+<span class="go">    gpm:  164.5384615384615384615384615384615384615384615384615384615384615384615384615384627</span>
+<span class="go">    apm: [164.538461538461538461538461538461538461538461538461538461538461538461538461538 +/- 5.69e-76]</span>
+<span class="go">  sreal:  164.5383</span>
+<span class="go">  dreal:  164.538461538462</span>
+<span class="go">  ereal:  164.53846153846153834</span>
+<span class="go">  qreal:  164.538461538461538461538461538462</span>
+<span class="go">  oreal:  164.53846153846153846153846153846153846153846153846153846153846153846154</span>
+<span class="go">  mreal:  164.53846153846153846153846153846153846153846153846153846153846153846153846153848</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  \frac{6(5a - 11)}{(a - 3)(a - 4)} \text{ for } a &gt; 4, \text{ undefined otherwise}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">10.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  161.538461538462</span>
+<span class="go">    mpm:  161.53846153846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    dpm:  161.53846153846153846153846153846153846153846153846153846153846153846153846153843</span>
+<span class="go">    gpm:  161.5384615384615384615384615384615384615384615384615384615384615384615384615384627</span>
+<span class="go">    apm: [161.538461538461538461538461538461538461538461538461538461538461538461538461538 +/- 5.69e-76]</span>
+<span class="go">  sreal:  161.5383</span>
+<span class="go">  dreal:  161.538461538462</span>
+<span class="go">  ereal:  161.53846153846153834</span>
+<span class="go">  qreal:  161.538461538461538461538461538462</span>
+<span class="go">  oreal:  161.53846153846153846153846153846153846153846153846153846153846153846154</span>
+<span class="go">  mreal:  161.53846153846153846153846153846153846153846153846153846153846153846153846153848</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = -\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X = +\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_inverse_gamma.c_x">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">c_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.c_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution:</p>
 <div class="math notranslate nohighlight">
 \[C_X(t) = \frac{2(-i \beta t)^{\alpha /2}}{\Gamma(\alpha)} K_{\alpha}(\sqrt{-4 i \beta t}),\]</div>
 <p>where <span class="math notranslate nohighlight">\(K_n(\cdot)\)</span> denotes the modified Bessel function of the second kind.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D05_InverseGamma.py">D05_InverseGamma.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">15.0</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_inverse_gamma_c_x.svg"><img alt="../../_images/fpm_dist_inverse_gamma_c_x.svg" src="../../_images/fpm_dist_inverse_gamma_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (0.702227624059627, 0.590235947385772)</span>
+<span class="go">    mpm:  (0.702227624059699141700088151844, 0.590235947385804022373918693498)</span>
+<span class="go">    dpm:  (0.702227624059699141700088151836, 0.590235947385804022373918693490)</span>
+<span class="go">    gpm:  (0.702227624059699141700088151843792, 0.590235947385804022373918693497278)</span>
+<span class="go">    apm: ([0.702227624059699141700088152 +/- 2.21e-28], [0.5902359473858040223739186935 +/- 5.45e-29])</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.m_x">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">m_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.m_x" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.m_x">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">m_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.m_x" title="Link to this definition">#</a></dt>
 <dd><p>The moment generating function does not exist.</p>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.k_x">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.k_x" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.k_x">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.k_x" title="Link to this definition">#</a></dt>
 <dd><p>The cumulant generating function does not exist.</p>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.moments">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.moments" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.moments">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.moments" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution. The rth moments only exists for <span class="math notranslate nohighlight">\(\alpha &gt; r\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[\mu'_X(r) =  \frac{\beta^n}{(\alpha - 1) \cdots (\alpha - n)}\]</div>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]: 0.8181818181818185</span>
+<span class="go">    mpm, mu[1]: 0.8181818181818181818181818181818181818181818181818181818181818181818182</span>
+<span class="go">    dpm, mu[1]: 0.8181818181818181818181818181818181818181818181818181818181818181818183</span>
+<span class="go">    gpm, mu[1]: 0.8181818181818181818181818181818181818181818181818181818181818181818181785</span>
+<span class="go">    apm, mu[1]: [0.818181818181818181818181818181818181818181818181818181818181818181818 +/- 3.90e-70]</span>
+
+<span class="go">    fpm, mu[2]: 0.9604743083003957</span>
+<span class="go">    mpm, mu[2]: 0.9604743083003952569169960474308300395256916996047430830039525691699604</span>
+<span class="go">    dpm, mu[2]: 0.9604743083003952569169960474308300395256916996047430830039525691699609</span>
+<span class="go">    gpm, mu[2]: 0.9604743083003952569169960474308300395256916996047430830039525691699604413</span>
+<span class="go">    apm, mu[2]: [0.960474308300395256916996047430830039525691699604743083003952569169960 +/- 7.10e-70]</span>
+
+<span class="go">    fpm, mu[3]: 1.9948312557008219</span>
+<span class="go">    mpm, mu[3]: 1.994831255700820918212222560048647005168744299179081787777439951352995</span>
+<span class="go">    dpm, mu[3]: 1.994831255700820918212222560048647005168744299179081787777439951352995</span>
+<span class="go">    gpm, mu[3]: 1.994831255700820918212222560048647005168744299179081787777439951352994732</span>
+<span class="go">    apm, mu[3]: [1.994831255700820918212222560048647005168744299179081787777439951352995 +/- 6.16e-70]</span>
+
+<span class="go">    fpm, mu[4]: 17.95348130130741</span>
+<span class="go">    mpm, mu[4]: 17.95348130130738826391000304043782304651869869261173608999695956217695</span>
+<span class="go">    dpm, mu[4]: 17.95348130130738826391000304043782304651869869261173608999695956217695</span>
+<span class="go">    gpm, mu[4]: 17.95348130130738826391000304043782304651869869261173608999695956217695109</span>
+<span class="go">    apm, mu[4]: [17.9534813013073882639100030404378230465186986926117360899969595621770 +/- 5.31e-68]</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <p></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="dist_invgamma.cumulants">
-<span class="sig-prename descclassname"><span class="pre">dist_invgamma.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_invgamma.cumulants" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dist_inverse_gamma.cumulants">
+<span class="sig-prename descclassname"><span class="pre">dist_inverse_gamma.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_inverse_gamma.cumulants" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an inverse gamma distribution. The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">invgamma</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mf">4.3</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.7</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_inverse_gamma</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]: 0.8181818181818185</span>
+<span class="go">    mpm, kappa[1]: 0.8181818181818181818181818181818181818181818181818181818181818181818182</span>
+<span class="go">    dpm, kappa[1]: 0.8181818181818181818181818181818181818181818181818181818181818181818183</span>
+<span class="go">    gpm, kappa[1]: 0.8181818181818181818181818181818181818181818181818181818181818181818181785</span>
+<span class="go">    apm, kappa[1]: [0.818181818181818181818181818181818181818181818181818181818181818181818 +/- 3.90e-70]</span>
+
+<span class="go">    fpm, kappa[2]: 0.2910528206970895</span>
+<span class="go">    mpm, kappa[2]: 0.291052820697089471793029105282069708947179302910528206970894717930291</span>
+<span class="go">    dpm, kappa[2]: 0.2910528206970894717930291052820697089471793029105282069708947179302913</span>
+<span class="go">    gpm, kappa[2]: 0.2910528206970894717930291052820697089471793029105282069708947179302910217</span>
+<span class="go">    apm, kappa[2]: [0.291052820697089471793029105282069708947179302910528206970894717930291 +/- 6.87e-70]</span>
+
+<span class="go">    fpm, kappa[3]: 0.7327203877688966</span>
+<span class="go">    mpm, kappa[3]: 0.73272038776889657234608725805276290364324859473979129027637831087346</span>
+<span class="go">    dpm, kappa[3]: 0.732720387768896572346087258052762903643248594739791290276378310873459</span>
+<span class="go">    gpm, kappa[3]: 0.7327203877688965723460872580527629036432485947397912902763783108734599719</span>
+<span class="go">    apm, kappa[3]: [0.73272038776889657234608725805276290364324859473979129027637831087346 +/- 2.15e-69]</span>
+
+<span class="go">    fpm, kappa[4]: 13.684204870387514</span>
+<span class="go">    mpm, kappa[4]: 13.68420487038749527405242013557037438622272573180044998638690718923754</span>
+<span class="go">    dpm, kappa[4]: 13.68420487038749527405242013557037438622272573180044998638690718923754</span>
+<span class="go">    gpm, kappa[4]: 13.68420487038749527405242013557037438622272573180044998638690718923754127</span>
+<span class="go">    apm, kappa[4]: [13.6842048703874952740524201355703743862227257318004499863869071892375 +/- 6.37e-68]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1173,7 +1743,7 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Boost: Inverse chisquared distribution</p>
+        <p class="prev-next-title">Inverse chisquared distribution</p>
       </div>
     </a>
     <a class="right-next"
@@ -1181,7 +1751,7 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">!!!Boost: Maxwell Distribution</p>
+        <p class="prev-next-title">Maxwell Distribution</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1205,16 +1775,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math53.inverse_gamma_cdf"><code class="docutils literal notranslate"><span class="pre">math53.inverse_gamma_cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math53.inverse_gamma_qtf"><code class="docutils literal notranslate"><span class="pre">math53.inverse_gamma_qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ctx.dist_inverse_gamma"><code class="docutils literal notranslate"><span class="pre">ctx.dist_inverse_gamma</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.pdf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.pdf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.cdf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.cdf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.sf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.sf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.qtf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.qtf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.isf"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.isf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.c_x"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.c_x()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.m_x"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.m_x()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.k_x"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.k_x()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.moments"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.moments()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_invgamma.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_invgamma.cumulants()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.pdf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.pdf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.cdf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.cdf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.sf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.hf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.chf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.chf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.qtf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.qtf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.isf"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.mode"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.median"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.mean"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.variance"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.stdev"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.skewness"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.range_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.c_x"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.c_x()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.m_x"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.m_x()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.k_x"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.k_x()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.moments"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.moments()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_inverse_gamma.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_inverse_gamma.cumulants()</span></code></a></li>
 </ul>
   </nav></div>
 
@@ -1248,7 +1832,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 15, 2026.
   <br/>
 </p>
   </div>

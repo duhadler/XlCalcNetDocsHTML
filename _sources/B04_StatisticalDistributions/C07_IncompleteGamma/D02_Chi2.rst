@@ -21,12 +21,15 @@
 .. _rst_mpm_chi_squared_cdf: 
 
 
-Boost: Chi2 distribution 
+Chi2 distribution 
 ===============================================================================
 
 
 The chi-squared distribution is a continuous probability distribution with `n > 0` degrees of freedom and the support interval `(0,+\infty)`.
 See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, BoostMath :cite:p:`BoostDis06`, :cite:t:`CharfunDis06`, R (Statistical System) :cite:p:`RDis06`, :cite:t:`Ehrhardt2018` (3.9.6)
+
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.cs>`__. 
+
 
 
 |cr|
@@ -116,13 +119,21 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
 .. py:class:: ctx.dist_chi2(n)
 
-    Returns an instance of the ``dist_chi2`` class.
+    Returns an instance of the ``dist_chi2`` class. An example:
+
+    .. code-block:: python
+
+        >>> from xlcalcnet import *
+        >>> dist_chi2 = mpm.dist_chi2(n=10) # create a chi-squared distribution with 10 degrees of freedom
+        >>> dist_chi2.pdf(x=8.6) # evaluate the pdf at x=8.6
+            mpf('0.096642089832232408')
 
 
 
 
 
-|cr|
+
+|newpage|
 
 .. method:: dist_chi2.pdf(x)
 
@@ -130,6 +141,15 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     .. math:: \text{pdf}_X(x) = f_{\chi^2}\left(n, x\right) = \frac{1}{2^{n/2} \Gamma(n/2)} x^{(n-2)/2}e^{-x/2}.
 
+
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', n = [3, 5, 7], xlim = [0.0, 10])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_pdf.*
@@ -169,6 +189,17 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
 
+
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', n = [3, 5, 7], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_cdf.*
         :width: 80 %
 
@@ -203,6 +234,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     Returns `\text{sf}_X(x)`, the survival function (sf) of a random variable `X`, following a chi-squared distribution:
 
     .. math:: \text{sf}_X(x)  =  1-F_{\chi^2}\left(x, n\right) = Q(n/2, x/2).
+
+
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', n = [3, 5, 7], xlim = [0.0, 10])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_sf.*
@@ -240,6 +281,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', n = [3, 5, 7], xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_hf.*
         :width: 80 %
 
@@ -272,6 +323,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     Returns `\text{chf}_X(x)`, the cumulative hazard function (chf) of a random variable `X`, following a chi-squared distribution:
 
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
+
+
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', n = [3, 5, 7], xlim = [0.0, 10])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_chf.*
@@ -313,6 +374,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
 
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', n = [3, 5, 7], xlim = [0.0, 1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_qtf.*
         :width: 80 %
 
@@ -347,6 +418,18 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
     .. math:: \text{isf}_X(q) = 2 Q^{-1}(n/2, q).
 
+
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', n = [3, 5, 7], xlim = [0.0, 1])
+            print('</H2>')
+
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/dreal_dist_chi2_isf.*
         :width: 80 %
 
@@ -372,7 +455,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_chi2.mode()
 
@@ -742,6 +825,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: C_X(t) = (1-2it)^{-n/2}.
 
 
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', n = [120], tlim = [-0.25, 0.25])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_c_x.*
         :width: 80 %
 
@@ -772,6 +865,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: M_X(t) = (1-2t)^{-n/2}, \quad t \in \left(-\infty, \tfrac{1}{2}\right).
 
 
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', n = [3, 5, 7], tlim = [-2, 0.1])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_m_x.*
         :width: 80 %
 
@@ -800,6 +903,16 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
     .. math:: K_X(t) = - \frac{n}{2} \log(1-2t), \quad t \in \left(-\infty, \tfrac{1}{2}\right),
 
     .. math:: K_X^{(j)}(t) = \frac{2^{j-1}(j-1)!}{(1-2t)^j} n .
+
+
+    The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2  .py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', n = [3, 5, 7], klim = [-2, 0.1])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2/fpm_dist_chi2_k_x.*
@@ -923,6 +1036,7 @@ See also Wikipedia :cite:p:`WikipediaDis06`, MathWorld :cite:p:`WolframDis06`, B
 
 
 
+|newpage|
 
 
 

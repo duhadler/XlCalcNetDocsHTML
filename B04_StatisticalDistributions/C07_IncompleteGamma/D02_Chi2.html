@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boost: Chi2 distribution &#8212; XlCalcNet 1.8.0 documentation</title>
+    <title>Chi2 distribution &#8212; XlCalcNet 1.9.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=72d4789a"></script>
+    <script src="../../_static/documentation_options.js?v=8e0e4d76"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -49,11 +49,11 @@
     <script src="../../_static/custom-icon.js?v=74687d30"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Boost: Gamma (Pearson Type III, Erlang) distribution" href="D03_Gamma.html" />
-    <link rel="prev" title="!!!Boost: Chi Distribution" href="D01_Chi.html" />
+    <link rel="next" title="Gamma (Pearson Type III, Erlang) distribution" href="D03_Gamma.html" />
+    <link rel="prev" title="Chi Distribution" href="D01_Chi.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
   </head>
   
   
@@ -228,13 +228,13 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Closed form distributions, based on the incomplete gamma function</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">!!!Boost: Chi Distribution</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">Boost: Chi2 distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Boost: Gamma (Pearson Type III, Erlang) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Boost: Inverse chisquared distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D05_InverseGamma.html">Boost: Inverse Gamma (Pearson Type V) distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D06_Maxwell.html">!!!Boost: Maxwell Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="D07_Nakagami.html">!!!Boost: Nakagami distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D01_Chi.html">Chi Distribution</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Chi2 distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D03_Gamma.html">Gamma (Pearson Type III, Erlang) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D04_InverseChiSquared.html">Inverse chisquared distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D05_InverseGamma.html">Inverse Gamma (Pearson Type V) distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D06_Maxwell.html">Maxwell Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="D07_Nakagami.html">Nakagami distribution</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../C08_IncompleteBeta/index.html">Closed form distributions, based on the incomplete beta function</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -909,7 +909,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Boost: Chi2 distribution</h1>
+    <h1>Chi2 distribution</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -965,10 +965,11 @@ document.write(`
                 <article class="bd-article">
                   
   <p></p>
-<section id="boost-chi2-distribution">
-<span id="rst-mpm-chi-squared-cdf"></span><span id="rst-mpm-chi-squared-pdf"></span><span id="rst-dist-chi-squared"></span><h1>Boost: Chi2 distribution<a class="headerlink" href="#boost-chi2-distribution" title="Link to this heading">#</a></h1>
+<section id="chi2-distribution">
+<span id="rst-mpm-chi-squared-cdf"></span><span id="rst-mpm-chi-squared-pdf"></span><span id="rst-dist-chi-squared"></span><h1>Chi2 distribution<a class="headerlink" href="#chi2-distribution" title="Link to this heading">#</a></h1>
 <p>The chi-squared distribution is a continuous probability distribution with <span class="math notranslate nohighlight">\(n &gt; 0\)</span> degrees of freedom and the support interval <span class="math notranslate nohighlight">\((0,+\infty)\)</span>.
 See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id958" title="Wikipedia. Chi-squared distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Chi-squared_distribution.">1147</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1437" title="E. W. Weisstein. Chi-Squared Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/Chi-SquaredDistribution.html.">797</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id304" title="P. A. Bristow and H. Holin. Chi Squared Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/chi_squared_dist.html.">53</a>]</span>, <span id="id4">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id416" title="V. Witkovský. Chi-Squared Dsitribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_ChiSquare.m.">1475</a>]</span>, R (Statistical System) <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id861" title="R Core Team. The Chi-Squared Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Chisquare.">524</a>]</span>, <span id="id6">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.6)</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-chisquaredpdf">
 <dt class="sig sig-object py" id="math53.chi2_pdf">
@@ -1035,7 +1036,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_chi2">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_chi2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_chi2" title="Link to this definition">#</a></dt>
-<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_chi2</span></code> class.</p>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_chi2</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_chi2</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_chi2</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="c1"># create a chi-squared distribution with 10 degrees of freedom</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_chi2</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">8.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=8.6</span>
+<span class="go">    mpf(&#39;0.096642089832232408&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
@@ -1045,6 +1052,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = f_{\chi^2}\left(n, x\right) = \frac{1}{2^{n/2} \Gamma(n/2)} x^{(n-2)/2}e^{-x/2}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_pdf.svg"><img alt="../../_images/dreal_dist_chi2_pdf.svg" src="../../_images/dreal_dist_chi2_pdf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1074,6 +1088,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) =  F_{\chi^2}\left(x, n\right) = P(n/2, x/2).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(P(\cdot)\)</span> and <span class="math notranslate nohighlight">\(P^{-1}(\cdot)\)</span> are the regularized gamma function and its functional inverse, respectively.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_cdf.svg"><img alt="../../_images/dreal_dist_chi2_cdf.svg" src="../../_images/dreal_dist_chi2_cdf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1102,6 +1123,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{sf}_X(x)\)</span>, the survival function (sf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x)  =  1-F_{\chi^2}\left(x, n\right) = Q(n/2, x/2).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_sf.svg"><img alt="../../_images/dreal_dist_chi2_sf.svg" src="../../_images/dreal_dist_chi2_sf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1130,6 +1158,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_hf.svg"><img alt="../../_images/dreal_dist_chi2_hf.svg" src="../../_images/dreal_dist_chi2_hf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1158,6 +1193,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_chf.svg"><img alt="../../_images/dreal_dist_chi2_chf.svg" src="../../_images/dreal_dist_chi2_chf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1187,6 +1229,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) = 2 P^{-1}(n/2, q).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(P(\cdot)\)</span> and <span class="math notranslate nohighlight">\(P^{-1}(\cdot)\)</span> are the regularized gamma function and its functional inverse, respectively.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_qtf.svg"><img alt="../../_images/dreal_dist_chi2_qtf.svg" src="../../_images/dreal_dist_chi2_qtf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1215,6 +1264,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) = 2 Q^{-1}(n/2, q).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/dreal_dist_chi2_isf.svg"><img alt="../../_images/dreal_dist_chi2_isf.svg" src="../../_images/dreal_dist_chi2_isf.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1555,6 +1611,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(C_X(t)\)</span>, the characteristic function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[C_X(t) = (1-2it)^{-n/2}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">120</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/fpm_dist_chi2_c_x.svg"><img alt="../../_images/fpm_dist_chi2_c_x.svg" src="../../_images/fpm_dist_chi2_c_x.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1577,6 +1640,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(M_X(t)\)</span>, the moment generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a chi-squared distribution:</p>
 <div class="math notranslate nohighlight">
 \[M_X(t) = (1-2t)^{-n/2}, \quad t \in \left(-\infty, \tfrac{1}{2}\right).\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the moment generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_m_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_m_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;m_x&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/fpm_dist_chi2_m_x.svg"><img alt="../../_images/fpm_dist_chi2_m_x.svg" src="../../_images/fpm_dist_chi2_m_x.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1601,6 +1671,13 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 \[K_X(t) = - \frac{n}{2} \log(1-2t), \quad t \in \left(-\infty, \tfrac{1}{2}\right),\]</div>
 <div class="math notranslate nohighlight">
 \[K_X^{(j)}(t) = \frac{2^{j-1}(j-1)!}{(1-2t)^j} n .\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py">D02_Chi2.py</a> produces a plot of the cumulant generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_k_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_k_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;k_x&#39;</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">klim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <a class="reference internal image-reference" href="../../_images/fpm_dist_chi2_k_x.svg"><img alt="../../_images/fpm_dist_chi2_k_x.svg" src="../../_images/fpm_dist_chi2_k_x.svg" style="width: 80%;" />
 </a>
 <p>An example with all supported contexts:</p>
@@ -1700,6 +1777,7 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
 </div>
 </dd></dl>
 
+<p></p>
 <p><strong>Recurrences: Central Chi-square</strong></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="ctx.chi_squared_recurrence">
@@ -1770,7 +1848,7 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">!!!Boost: Chi Distribution</p>
+        <p class="prev-next-title">Chi Distribution</p>
       </div>
     </a>
     <a class="right-next"
@@ -1778,7 +1856,7 @@ See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99B
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Boost: Gamma (Pearson Type III, Erlang) distribution</p>
+        <p class="prev-next-title">Gamma (Pearson Type III, Erlang) distribution</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1865,7 +1943,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 15, 2026.
   <br/>
 </p>
   </div>
