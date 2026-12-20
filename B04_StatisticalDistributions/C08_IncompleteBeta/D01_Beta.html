@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boost: Beta (Pearson Type I and II) distribution &#8212; XlCalcNet 1.9.0 documentation</title>
+    <title>Boost: Beta (Pearson Type I and II) distribution &#8212; XlCalcNet 1.10.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=8e0e4d76"></script>
+    <script src="../../_static/documentation_options.js?v=afe9812d"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <link rel="prev" title="Closed form distributions, based on the incomplete beta function" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -926,14 +926,28 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.pdf"><code class="docutils literal notranslate"><span class="pre">dist_beta.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.cdf"><code class="docutils literal notranslate"><span class="pre">dist_beta.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.sf"><code class="docutils literal notranslate"><span class="pre">dist_beta.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.hf"><code class="docutils literal notranslate"><span class="pre">dist_beta.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.chf"><code class="docutils literal notranslate"><span class="pre">dist_beta.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.qtf"><code class="docutils literal notranslate"><span class="pre">dist_beta.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.isf"><code class="docutils literal notranslate"><span class="pre">dist_beta.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.mode"><code class="docutils literal notranslate"><span class="pre">dist_beta.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.median"><code class="docutils literal notranslate"><span class="pre">dist_beta.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.mean"><code class="docutils literal notranslate"><span class="pre">dist_beta.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.variance"><code class="docutils literal notranslate"><span class="pre">dist_beta.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.stdev"><code class="docutils literal notranslate"><span class="pre">dist_beta.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.skewness"><code class="docutils literal notranslate"><span class="pre">dist_beta.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_beta.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_beta.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.c_x"><code class="docutils literal notranslate"><span class="pre">dist_beta.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.m_x"><code class="docutils literal notranslate"><span class="pre">dist_beta.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.k_x"><code class="docutils literal notranslate"><span class="pre">dist_beta.k_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.moments"><code class="docutils literal notranslate"><span class="pre">dist_beta.moments()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_beta.cumulants()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ctx.beta_recurrence"><code class="docutils literal notranslate"><span class="pre">ctx.beta_recurrence()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-information">Additional information</a></li>
 </ul>
             </nav>
         </div>
@@ -947,8 +961,9 @@ document.write(`
                   
   <section id="boost-beta-pearson-type-i-and-ii-distribution">
 <span id="rst-dist-beta"></span><h1>Boost: Beta (Pearson Type I and II) distribution<a class="headerlink" href="#boost-beta-pearson-type-i-and-ii-distribution" title="Link to this heading">#</a></h1>
-<p>Returns the pdf, cdf, qtf or boost class of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution with parameters <span class="math notranslate nohighlight">\(a &gt; 0\)</span>,  <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0, 1)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id960" title="Wikipedia. Beta distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Beta_distribution.">1145</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1439" title="E. W. Weisstein. Beta Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/BetaDistribution.html.">796</a>]</span>,  BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id306" title="P. A. Bristow and H. Holin. Beta Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/beta_dist.html.">51</a>]</span>, <span id="id4">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.2).</p>
+<p>The beta distribution is a continuous probability distribution with parameters <span class="math notranslate nohighlight">\(a &gt; 0\)</span>,  <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0, 1)\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id960" title="Wikipedia. Beta distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Beta_distribution.">1145</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1439" title="E. W. Weisstein. Beta Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/BetaDistribution.html.">796</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id306" title="P. A. Bristow and H. Holin. Beta Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/beta_dist.html.">51</a>]</span>, <span id="id4">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id418" title="V. Witkovský. Beta Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_Student.m.">1474</a>]</span>, R (Statistical System) <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id863" title="R Core Team. The Beta Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Beta.">522</a>]</span>, <span id="id6">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.2).</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-betapdf">
 <dt class="sig sig-object py" id="math53.beta_pdf">
@@ -956,12 +971,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the beta distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = f_{\text{Beta}}(a,b,x) = \frac{1}{B(a,b)} x^{a-1}(1-x)^{b-1}.\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;BetaPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">BetaPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_beta(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">beta_pdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.8408530944000009</span>
+<span class="go">     dreal: 0.8408530943999991</span>
+<span class="go">       fpm: 0.8408530944</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -974,12 +992,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{cdf}(x) = I_x(a, b) = \text{ibeta}(a, b, x).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\text{ibeta}(\cdot)\)</span> denotes the real normalised incomplete beta function (<a class="reference internal" href="../../B12_HypergeometricpFq/C04_Incomplete_Beta.html#rst-mpm-ibeta"><span class="std std-ref">RealIBeta</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;BetaCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">BetaCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_beta(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">beta_cdf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.94269007872</span>
+<span class="go">     dreal: 0.94269007872</span>
+<span class="go">       fpm: 0.94269007872</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -992,12 +1013,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{qtf}(q) = \mathrm{ibeta\_inv}(a, b, q).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\mathrm{ibeta\_inv}(\cdot)\)</span> denotes the inverse of the real normalised incomplete beta function (<a class="reference internal" href="../../B12_HypergeometricpFq/C04_Incomplete_Beta.html#rst-mpm-real-ibeta-inv"><span class="std std-ref">RealIBetaInv</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;BetaQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">BetaQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_beta(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">beta_qtf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 0.5590033240848813</span>
+<span class="go">     dreal: 0.5590033240848813</span>
+<span class="go">       fpm: 0.5590033240848812</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1006,13 +1030,13 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_beta">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_beta" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The beta distribution is a continuous probability distribution with parameters <span class="math notranslate nohighlight">\(a &gt; 0\)</span>,  <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, and the support interval <span class="math notranslate nohighlight">\((0, 1)\)</span>.
-See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id960" title="Wikipedia. Beta distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/Beta_distribution.">1145</a>]</span>, MathWorld <span id="id6">[<a class="reference internal" href="../../99BackMatter/index.html#id1439" title="E. W. Weisstein. Beta Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/BetaDistribution.html.">796</a>]</span>, BoostMath <span id="id7">[<a class="reference internal" href="../../99BackMatter/index.html#id306" title="P. A. Bristow and H. Holin. Beta Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/beta_dist.html.">51</a>]</span>, <span id="id8">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id418" title="V. Witkovský. Beta Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_Student.m.">1474</a>]</span>, R (Statistical System) <span id="id9">[<a class="reference internal" href="../../99BackMatter/index.html#id863" title="R Core Team. The Beta Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/Beta.">522</a>]</span>.</p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.betainc.html#scipy.special.betainc">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.betainc.html#scipy.special.betainc</a></p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.betaincinv.html#scipy.special.betaincinv">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.betaincinv.html#scipy.special.betaincinv</a></p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.btdtria.html#scipy.special.btdtria">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.btdtria.html#scipy.special.btdtria</a></p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.btdtrib.html#scipy.special.btdtrib">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.btdtrib.html#scipy.special.btdtrib</a></p>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_beta</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_beta</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">2.7</span><span class="p">)</span> <span class="c1"># create a beta distribution with shape parameters 1.3 and 2.7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_beta</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=0.6</span>
+<span class="go">    mpf(&#39;0.78205656582752969&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
@@ -1022,11 +1046,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = f_{\text{Beta}}(a,b,x) = \frac{1}{B(a,b)} x^{a-1}(1-x)^{b-1}.\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_pdf.svg"><img alt="../../_images/dreal_dist_beta_pdf.svg" src="../../_images/dreal_dist_beta_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.8408530944</span>
+<span class="go">    mpm:  0.8408530944</span>
+<span class="go">    dpm:  0.8408530944</span>
+<span class="go">    gpm:  0.8408530944000000000000000000000000000000000000000000000000000000000000000000000003</span>
+<span class="go">    apm: [0.8408530944000000000000000000000000000000000000000000000000000000000000000000000 +/- 2.83e-80]</span>
+<span class="go">  sreal:  0.8408529</span>
+<span class="go">  dreal:  0.840853094400001</span>
+<span class="go">  ereal:  0.84085309439999999972</span>
+<span class="go">  qreal:  0.8408530944</span>
+<span class="go">  oreal:  0.84085309439999999999999999999999999999999999999999999999999999999999995</span>
+<span class="go">  mreal:  0.84085309440000000000000000000000000000000000000000000000000000000000000000000011</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1039,11 +1082,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{cdf}_X(x) = I_x(a, b) = \text{ibeta}(a, b, x).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\text{ibeta}(\cdot)\)</span> denotes the real normalised incomplete beta function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_cdf.svg"><img alt="../../_images/dreal_dist_beta_cdf.svg" src="../../_images/dreal_dist_beta_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.94269007872</span>
+<span class="go">    mpm:  0.94269007872</span>
+<span class="go">    dpm:  0.94269007872</span>
+<span class="go">    gpm:  0.9426900787200000000000000000000000000000000000000000000000000000000000000000000003</span>
+<span class="go">    apm: [0.94269007872000000000000000000000000000000000000000000000000000000000000000000 +/- 4.91e-78]</span>
+<span class="go">  sreal:  0.9426901</span>
+<span class="go">  dreal:  0.94269007872</span>
+<span class="go">  ereal:  0.94269007872000000004</span>
+<span class="go">  qreal:  0.94269007872</span>
+<span class="go">  oreal:  0.94269007872</span>
+<span class="go">  mreal:  0.94269007872</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1056,11 +1118,100 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{sf}_X(x)  = 1 - I_x(a, b) = \text{ibetac}(a, b, x).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\text{ibetac}(\cdot)\)</span> denotes the real normalised complementary incomplete beta function.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_sf.svg"><img alt="../../_images/dreal_dist_beta_sf.svg" src="../../_images/dreal_dist_beta_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.05730992128</span>
+<span class="go">    mpm:  0.05730992128</span>
+<span class="go">    dpm:  0.05730992128</span>
+<span class="go">    gpm:  0.05730992127999999999999999999999999999999999999999999999999999999999999999999999997</span>
+<span class="go">    apm: [0.05730992128000000000000000000000000000000000000000000000000000000000000000000 +/- 4.91e-78]</span>
+<span class="go">  sreal:  0.0573099</span>
+<span class="go">  dreal:  0.05730992128</span>
+<span class="go">  ereal:  0.057309921279999999983</span>
+<span class="go">  qreal:  0.05730992128</span>
+<span class="go">  oreal:  0.05730992128</span>
+<span class="go">  mreal:  0.057309921280000000000000000000000000000000000000000000000000000000000000000000002</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">],</span> <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span> <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_hf.svg"><img alt="../../_images/dreal_dist_beta_hf.svg" src="../../_images/dreal_dist_beta_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  14.6720336657213</span>
+<span class="go">    mpm:  14.672033665721342969536181502149849053151587228981794895252035495380111609184887</span>
+<span class="go">    dpm:  14.672033665721342969536181502149849053151587228981794895252035495380111609184887</span>
+<span class="go">    gpm:  14.67203366572134296953618150214984905315158722898179489525203549538011160918488703</span>
+<span class="go">    apm: [14.67203366572134296953618150214984905315158722898179489525203549538011160918 +/- 5.99e-75]</span>
+<span class="go">  sreal:  14.67204</span>
+<span class="go">  dreal:  14.6720336657213</span>
+<span class="go">  ereal:  14.672033665721342969</span>
+<span class="go">  qreal:  14.6720336657213429695361815021499</span>
+<span class="go">  oreal:  14.672033665721342969536181502149849053151587228981794895252035495380111</span>
+<span class="go">  mreal:  14.672033665721342969536181502149849053151587228981794895252035495380111609184888</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">],</span> <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span> <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_chf.svg"><img alt="../../_images/dreal_dist_beta_chf.svg" src="../../_images/dreal_dist_beta_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  2.85928152400171</span>
+<span class="go">    mpm:  2.8592815240017061777563925724014918677144395720784128573386601376895392091552461</span>
+<span class="go">    dpm:  2.8592815240017061777563925724014918677144395720784128573386601376895392091552461</span>
+<span class="go">    gpm:  2.859281524001706177756392572401491867714439572078412857338660137689539209155246071</span>
+<span class="go">    apm: [2.859281524001706177756392572401491867714439572078412857338660137689539209155 +/- 3.21e-76]</span>
+<span class="go">  sreal:  2.859282</span>
+<span class="go">  dreal:  2.85928152400171</span>
+<span class="go">  ereal:  2.8592815240017061781</span>
+<span class="go">  qreal:  2.85928152400170617775639257240149</span>
+<span class="go">  oreal:  2.8592815240017061777563925724014918677144395720784128573386601376895392</span>
+<span class="go">  mreal:  2.859281524001706177756392572401491867714439572078412857338660137689539209155246</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1073,11 +1224,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) = \mathrm{ibeta\_inv}(a, b, q).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\mathrm{ibeta\_inv}(\cdot)\)</span> denotes the inverse of the real normalised incomplete beta function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_qtf.svg"><img alt="../../_images/dreal_dist_beta_qtf.svg" src="../../_images/dreal_dist_beta_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.559003324084881</span>
+<span class="go">    mpm:  0.55900332408488121467563072673549789731459870042912631845860123048295087079883354</span>
+<span class="go">    dpm:  0.55900332408488121467563072673549789731459870042912631845860123048295087079883354</span>
+<span class="go">    gpm:  0.5590033240848812146756307267354978973145987004291263184586012304829508707988335396</span>
+<span class="go">    apm: [0.55900332408488121467563072673549789731459870042912631845860123048295087079883354 +/- 1.48e-81]</span>
+<span class="go">  sreal:  0.5590033</span>
+<span class="go">  dreal:  0.559003324084881</span>
+<span class="go">  ereal:  0.55900332408488121464</span>
+<span class="go">  qreal:  0.559003324084881214675630726735498</span>
+<span class="go">  oreal:  0.55900332408488121467563072673549789731459870042912631845860123048295088</span>
+<span class="go">  mreal:  0.55900332408488121467563072673549789731459870042912631845860123048295087079883354</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1089,12 +1259,342 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{isf}_X(q)\)</span>, the inverse survival function (isf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) = \mathrm{ibetac\_inv}(a, b, q).\]</div>
-<p>Here <span class="math notranslate nohighlight">\(\mathrm{ibetac\_inv}(\cdot)\)</span> denotes the inverse of the real normalised complementary incomplete beta function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_beta_isf.svg"><img alt="../../_images/dreal_dist_beta_isf.svg" src="../../_images/dreal_dist_beta_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.218681142859793</span>
+<span class="go">    mpm:  0.21868114285979268204090177573289641126736056611958114400848069866987282394328379</span>
+<span class="go">    dpm:  0.21868114285979268204090177573289641126736056611958114400848069866987282394328379</span>
+<span class="go">    gpm:  0.21868114285979268204090177573289641126736056611958114400848069866987282394328379</span>
+<span class="go">    apm: [0.21868114285979268204090177573289641126736056611958114400848069866987282394328379 +/- 5.20e-82]</span>
+<span class="go">  sreal:  0.2186812</span>
+<span class="go">  dreal:  0.218681142859793</span>
+<span class="go">  ereal:  0.21868114285979268205</span>
+<span class="go">  qreal:  0.218681142859792682040901775732896</span>
+<span class="go">  oreal:  0.21868114285979268204090177573289641126736056611958114400848069866987282</span>
+<span class="go">  mreal:  0.21868114285979268204090177573289641126736056611958114400848069866987282394328379</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution.</p>
+<div class="math notranslate nohighlight">
+\[\text{mode}_X = \frac{(a - 1)}{(a + b - 2)} \quad \text{for } a &gt; 1 \text{ and } b &gt; 1\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  0.363636363636364</span>
+<span class="go">    mpm:  0.36363636363636363636363636363636363636363636363636363636363636363636363636363636</span>
+<span class="go">    dpm:  0.36363636363636363636363636363636363636363636363636363636363636363636363636363636</span>
+<span class="go">    gpm:  0.3636363636363636363636363636363636363636363636363636363636363636363636363636363634</span>
+<span class="go">    apm: [0.36363636363636363636363636363636363636363636363636363636363636363636363636363636 +/- 3.98e-81]</span>
+<span class="go">  sreal:  0.3636364</span>
+<span class="go">  dreal:  0.363636363636364</span>
+<span class="go">  ereal:  0.36363636363636363637</span>
+<span class="go">  qreal:  0.363636363636363636363636363636364</span>
+<span class="go">  oreal:  0.36363636363636363636363636363636363636363636363636363636363636363636364</span>
+<span class="go">  mreal:  0.36363636363636363636363636363636363636363636363636363636363636363636363636363636</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.median">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \text{qtf}_X(0.5)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  0.378528624245202</span>
+<span class="go">    mpm:  0.3785286242452020237055353973278061040413218115392758284243233221106071870007315</span>
+<span class="go">    dpm:  0.3785286242452020237055353973278061040413218115392758284243233221106071870007315</span>
+<span class="go">    gpm:  0.3785286242452020237055353973278061040413218115392758284243233221106071870007314999</span>
+<span class="go">    apm: [0.37852862424520202370553539732780610404132181153927582842432332211060718700073150 +/- 6.73e-82]</span>
+<span class="go">  sreal:  0.3785286</span>
+<span class="go">  dreal:  0.378528624245202</span>
+<span class="go">  ereal:  0.37852862424520202368</span>
+<span class="go">  qreal:  0.378528624245202023705535397327806</span>
+<span class="go">  oreal:  0.37852862424520202370553539732780610404132181153927582842432332211060719</span>
+<span class="go">  mreal:  0.37852862424520202370553539732780610404132181153927582842432332211060718700073151</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = \frac{a}{a + b}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  0.384615384615385</span>
+<span class="go">    mpm:  0.38461538461538461538461538461538461538461538461538461538461538461538461538461538</span>
+<span class="go">    dpm:  0.38461538461538461538461538461538461538461538461538461538461538461538461538461538</span>
+<span class="go">    gpm:  0.3846153846153846153846153846153846153846153846153846153846153846153846153846153848</span>
+<span class="go">    apm: [0.38461538461538461538461538461538461538461538461538461538461538461538461538461538 +/- 4.82e-81]</span>
+<span class="go">  sreal:  0.3846154</span>
+<span class="go">  dreal:  0.384615384615385</span>
+<span class="go">  ereal:  0.38461538461538461538</span>
+<span class="go">  qreal:  0.384615384615384615384615384615385</span>
+<span class="go">  oreal:  0.38461538461538461538461538461538461538461538461538461538461538461538462</span>
+<span class="go">  mreal:  0.38461538461538461538461538461538461538461538461538461538461538461538461538461538</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = \frac{ab}{(a + b)^2 (a + b + 1)}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  0.0169061707523246</span>
+<span class="go">    mpm:  0.016906170752324598478444632290786136939983093829247675401521555367709213863060017</span>
+<span class="go">    dpm:  0.01690617075232459847844463229078613693998309382924767540152155536770921386306002</span>
+<span class="go">    gpm:  0.01690617075232459847844463229078613693998309382924767540152155536770921386306001664</span>
+<span class="go">    apm: [0.01690617075232459847844463229078613693998309382924767540152155536770921386306002 +/- 3.77e-81]</span>
+<span class="go">  sreal:  0.01690617</span>
+<span class="go">  dreal:  0.0169061707523246</span>
+<span class="go">  ereal:  0.016906170752324598478</span>
+<span class="go">  qreal:  0.0169061707523245984784446322907861</span>
+<span class="go">  oreal:  0.016906170752324598478444632290786136939983093829247675401521555367709214</span>
+<span class="go">  mreal:  0.016906170752324598478444632290786136939983093829247675401521555367709213863060017</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sqrt{\text{variance}_X}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  0.130023731496695</span>
+<span class="go">    mpm:  0.1300237314966948580784028195947608142508901369405349521512026300910510430572671</span>
+<span class="go">    dpm:  0.13002373149669485807840281959476081425089013694053495215120263009105104305726711</span>
+<span class="go">    gpm:  0.1300237314966948580784028195947608142508901369405349521512026300910510430572670986</span>
+<span class="go">    apm: [0.13002373149669485807840281959476081425089013694053495215120263009105104305726710 +/- 4.52e-81]</span>
+<span class="go">  sreal:  0.1300237</span>
+<span class="go">  dreal:  0.130023731496695</span>
+<span class="go">  ereal:  0.13002373149669485807</span>
+<span class="go">  qreal:  0.130023731496694858078402819594761</span>
+<span class="go">  oreal:  0.13002373149669485807840281959476081425089013694053495215120263009105104</span>
+<span class="go">  mreal:  0.1300237314966948580784028195947608142508901369405349521512026300910510430572671</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \frac{2(b - a)\sqrt{a + b + 1}}{(a + b + 2)\sqrt{ab}}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  0.236643191323987</span>
+<span class="go">    mpm:  0.23664319132398464170269313166246468193662004923177361291518878676571289836422623</span>
+<span class="go">    dpm:  0.23664319132398464170269313166246468193662004923177361291518878676571289836422603</span>
+<span class="go">    gpm:  0.2366431913239846417026931316624646819366200492317736129151887867657128983642262339</span>
+<span class="go">    apm: [0.236643191323984641702693131662464681936620049231773612915188786765712898364226 +/- 7.32e-79]</span>
+<span class="go">  sreal:  0.2366432</span>
+<span class="go">  dreal:  0.236643191323985</span>
+<span class="go">  ereal:  0.23664319132398464171</span>
+<span class="go">  qreal:  0.236643191323984641702693131662465</span>
+<span class="go">  oreal:  0.2366431913239846417026931316624646819366200492317736129151887867657129</span>
+<span class="go">  mreal:  0.23664319132398464170269313166246468193662004923177361291518878676571289836422612</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = 3 +  \frac{6[(a - b)^2(a + b + 1) - a b (a + b + 2)]}{a b (a + b + 2)(a + b + 3)}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  2.70374999999998</span>
+<span class="go">    mpm:  2.7037499999999999999999999999999999999999999999999999999999999999999999999999994</span>
+<span class="go">    dpm:  2.7037499999999999999999999999999999999999999999999999999999999999999999999999960</span>
+<span class="go">    gpm:  2.703749999999999999999999999999999999999999999999999999999999999999999999999999405</span>
+<span class="go">    apm: [2.70375000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.43e-78]</span>
+<span class="go">  sreal:  2.70375</span>
+<span class="go">  dreal:  2.70375</span>
+<span class="go">  ereal:  2.7037500000000000001</span>
+<span class="go">  qreal:  2.70375</span>
+<span class="go">  oreal:  2.70375</span>
+<span class="go">  mreal:  2.70375</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  \frac{6[(a - b)^2(a + b + 1) - a b (a + b + 2)]}{a b (a + b + 2)(a + b + 3)}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  -0.296250000000018</span>
+<span class="go">    mpm:  -0.2962500000000000000000000000000000000000000000000000000000000000000000000000006</span>
+<span class="go">    dpm:  -0.29625000000000000000000000000000000000000000000000000000000000000000000000000400</span>
+<span class="go">    gpm:  -0.2962500000000000000000000000000000000000000000000000000000000000000000000000005954</span>
+<span class="go">    apm: [-0.29625000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.43e-78]</span>
+<span class="go">  sreal:  -0.29625</span>
+<span class="go">  dreal:  -0.29625</span>
+<span class="go">  ereal:  -0.29624999999999999999</span>
+<span class="go">  qreal:  -0.29625</span>
+<span class="go">  oreal:  -0.29625</span>
+<span class="go">  mreal:  -0.29625</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X = 1\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1</span>
+<span class="go">    mpm:  1.0</span>
+<span class="go">    dpm:  1</span>
+<span class="go">    gpm:  1.0</span>
+<span class="go">    apm:  1.00000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">  sreal:  1</span>
+<span class="go">  dreal:  1</span>
+<span class="go">  ereal:  1</span>
+<span class="go">  qreal:  1</span>
+<span class="go">  oreal:  1</span>
+<span class="go">  mreal:  1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_beta.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X = +\infty\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1</span>
+<span class="go">    mpm:  1.0</span>
+<span class="go">    dpm:  1</span>
+<span class="go">    gpm:  1.0</span>
+<span class="go">    apm:  1.00000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">  sreal:  1</span>
+<span class="go">  dreal:  1</span>
+<span class="go">  ereal:  1</span>
+<span class="go">  qreal:  1</span>
+<span class="go">  oreal:  1</span>
+<span class="go">  mreal:  1</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1107,11 +1607,24 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[C_X(t) = {}_1F_1 (a, a+b; it).\]</div>
 <p>where <span class="math notranslate nohighlight">\({}_1F_1()\)</span> is Kummer’s confluent hypergeometric function (of the first kind).</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">11.5</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">22.0</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">44</span><span class="p">,</span> <span class="mi">44</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_beta_c_x.svg"><img alt="../../_images/fpm_dist_beta_c_x.svg" src="../../_images/fpm_dist_beta_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (0.93428489266467, 0.336907269645603)</span>
+<span class="go">    mpm:  (0.93428489266467024348896479519292291, 0.33690726964560335844737055912735091)</span>
+<span class="go">    dpm:  (0.93428489266467024668049771664246593, 0.33690726964560335058669453275376556)</span>
+<span class="go">    gpm:  (0.93428489266467024348896479519292290986, 0.33690726964560335844737055912735091017)</span>
+<span class="go">    apm: ([0.9342848926646702434889647951929229 +/- 1.00e-35], [0.33690726964560335844737055912735090 +/- 7.16e-36])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1124,11 +1637,24 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[M_X(t) = {}_1F_1 (a, a+b; t).\]</div>
 <p>where <span class="math notranslate nohighlight">\({}_1F_1()\)</span> is Kummer’s confluent hypergeometric function (of the first kind).</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the moment generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_m_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_m_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;m_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_beta_m_x.svg"><img alt="../../_images/fpm_dist_beta_m_x.svg" src="../../_images/fpm_dist_beta_m_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">m_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  1.42341889624664</span>
+<span class="go">    mpm:  1.423418896246644026511389482750921063419626836763733092892961327373544419195654</span>
+<span class="go">    dpm:  1.423418896246644026511389482750921063419626836763733092892961327373544419195654</span>
+<span class="go">    gpm:  1.423418896246644026511389482750921063419626836763733092892961327373544419195654001</span>
+<span class="go">    apm: [1.4234188962466440265113894827509210634196268367637330928929613273735444191956540 +/- 4.31e-80]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1136,18 +1662,28 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <p></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_beta.k_x">
-<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.k_x" title="Link to this definition">#</a></dt>
-<dd><p>Returns <span class="math notranslate nohighlight">\(K_X(t)\)</span>, the cumulant generating function, and its <span class="math notranslate nohighlight">\(j^{\text{th}}\)</span> derivatives, <span class="math notranslate nohighlight">\(K_X^{(j)}(t), j = 1 \ldots k\)</span>,
-of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution:</p>
+<span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.k_x" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(K_X(t)\)</span>, the cumulant generating function of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution:</p>
 <div class="math notranslate nohighlight">
 \[K_X(t) = \log ( {}_1F_1 (a, a+b; t) ),\]</div>
-<div class="math notranslate nohighlight">
-\[K_X^{(j)}(t) = tbd .\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D01_Beta.py">D01_Beta.py</a> produces a plot of the cumulant generating function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_k_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_k_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;k_x&#39;</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_beta_k_x.svg"><img alt="../../_images/fpm_dist_beta_k_x.svg" src="../../_images/fpm_dist_beta_k_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  0.353061651224622</span>
+<span class="go">    mpm:  0.353061651224622300549557116537504384177165054775911083836397938029304462086254085415788351</span>
+<span class="go">    dpm:  0.353061651224622300549557116537504384177165054775911083836397938029304462086254085415788348</span>
+<span class="go">    gpm:  0.35306165122462230054955711653750438417716505477591108383639793802930446208625408541578834794</span>
+<span class="go">    apm: [0.353061651224622300549557116537504384177165054775911083836397938029304462086254085415788351 +/- 5.48e-91]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1156,14 +1692,40 @@ of a random variable <span class="math notranslate nohighlight">\(X\)</span>, fo
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_beta.moments">
 <span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.moments" title="Link to this definition">#</a></dt>
-<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution: the moments are calculated from the cumulants.</p>
+<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution:</p>
 <div class="math notranslate nohighlight">
 \[\mu'_{h} = \frac{\Gamma(a+h)\Gamma(a+b)}{\Gamma(a)\Gamma(a+b+h)}\]</div>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]: 0.38461538461538464</span>
+<span class="go">    mpm, mu[1]: 0.3846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    dpm, mu[1]: 0.3846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    gpm, mu[1]: 0.3846153846153846153846153846153846153846153846153846153846153846153846157</span>
+<span class="go">    apm, mu[1]: [0.3846153846153846153846153846153846153846153846153846153846153846153846 +/- 1.58e-71]</span>
+
+<span class="go">    fpm, mu[2]: 0.16483516483516483</span>
+<span class="go">    mpm, mu[2]: 0.1648351648351648351648351648351648351648351648351648351648351648351648</span>
+<span class="go">    dpm, mu[2]: 0.1648351648351648351648351648351648351648351648351648351648351648351648</span>
+<span class="go">    gpm, mu[2]: 0.1648351648351648351648351648351648351648351648351648351648351648351648356</span>
+<span class="go">    apm, mu[2]: [0.1648351648351648351648351648351648351648351648351648351648351648351648 +/- 3.57e-71]</span>
+
+<span class="go">    fpm, mu[3]: 0.07692307692307693</span>
+<span class="go">    mpm, mu[3]: 0.07692307692307692307692307692307692307692307692307692307692307692307692</span>
+<span class="go">    dpm, mu[3]: 0.07692307692307692307692307692307692307692307692307692307692307692307692</span>
+<span class="go">    gpm, mu[3]: 0.0769230769230769230769230769230769230769230769230769230769230769230769236</span>
+<span class="go">    apm, mu[3]: [0.07692307692307692307692307692307692307692307692307692307692307692307692 +/- 3.60e-72]</span>
+
+<span class="go">    fpm, mu[4]: 0.038461538461538464</span>
+<span class="go">    mpm, mu[4]: 0.03846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    dpm, mu[4]: 0.03846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    gpm, mu[4]: 0.0384615384615384615384615384615384615384615384615384615384615384615384618</span>
+<span class="go">    apm, mu[4]: [0.03846153846153846153846153846153846153846153846153846153846153846153846 +/- 1.80e-72]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1173,31 +1735,54 @@ of a random variable <span class="math notranslate nohighlight">\(X\)</span>, fo
 <dt class="sig sig-object py" id="dist_beta.cumulants">
 <span class="sig-prename descclassname"><span class="pre">dist_beta.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_beta.cumulants" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a beta  distribution: The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]: 0.38461538461538464</span>
+<span class="go">    mpm, kappa[1]: 0.3846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    dpm, kappa[1]: 0.3846153846153846153846153846153846153846153846153846153846153846153846</span>
+<span class="go">    gpm, kappa[1]: 0.3846153846153846153846153846153846153846153846153846153846153846153846157</span>
+<span class="go">    apm, kappa[1]: [0.3846153846153846153846153846153846153846153846153846153846153846153846 +/- 1.58e-71]</span>
+
+<span class="go">    fpm, kappa[2]: 0.01690617075232459</span>
+<span class="go">    mpm, kappa[2]: 0.01690617075232459847844463229078613693998309382924767540152155536770921</span>
+<span class="go">    dpm, kappa[2]: 0.0169061707523245984784446322907861369399830938292476754015215553677092</span>
+<span class="go">    gpm, kappa[2]: 0.01690617075232459847844463229078613693998309382924767540152155536770921351</span>
+<span class="go">    apm, kappa[2]: [0.0169061707523245984784446322907861369399830938292476754015215553677092 +/- 2.38e-71]</span>
+
+<span class="go">    fpm, kappa[3]: 0.000520189869302301</span>
+<span class="go">    mpm, kappa[3]: 0.0005201898693022953377982963781780349827687105793614669354314324728525916</span>
+<span class="go">    dpm, kappa[3]: 0.00052018986930229533779829637817803498276871057936146693543143247285261</span>
+<span class="go">    gpm, kappa[3]: 0.0005201898693022953377982963781780349827687105793614669354314324728525916376</span>
+<span class="go">    apm, kappa[3]: [0.0005201898693022953377982963781780349827687105793614669354314324728526 +/- 1.99e-71]</span>
+
+<span class="go">    fpm, kappa[4]: -8.46737630663813e-05</span>
+<span class="go">    mpm, kappa[4]: -0.00008467376306637637023227763848090267233254423578892009869316586268273696</span>
+<span class="go">    dpm, kappa[4]: -0.00008467376306637637023227763848090267233254423578892009869316586268275</span>
+<span class="go">    gpm, kappa[4]: -8.467376306637637023227763848090267233254423578892009869316586268273695619e-05</span>
+<span class="go">    apm, kappa[4]: [-8.46737630663763702322776384809026723325442357889200986931658626827e-5 +/- 5.72e-71]</span>
 </pre></div>
 </div>
 </dd></dl>
 
-<p><strong>Recurrences: Central Beta</strong></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="ctx.beta_recurrence">
-<span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">beta_recurrence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.beta_recurrence" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The following recurrence relations hold for the pdf and CDF:</p>
+<p></p>
+<section id="additional-information">
+<h2>Additional information<a class="headerlink" href="#additional-information" title="Link to this heading">#</a></h2>
+<p>The following relations hold:</p>
 <div class="math notranslate nohighlight">
- \begin{eqnarray}
-     I(a,b;x) &amp; = &amp; 1-I(b,a;1-x)  \\
-     I(a,b;x) &amp; = &amp;  \binom{n}{a} x^a (1-x)^{b-1} + I(a+1,b-1; x)  \\
-     I(a,b;x) &amp; = &amp;  \binom{n}{a} x^a (1-x)^{b} + I(a+1,b; x)  \\
-     I(a,b+1;x) &amp; = &amp;  \binom{n}{a} x^a (1-x)^{b} + I(a,b; x)  \\
-     I(a,b;x) &amp; = &amp;  \binom{n}{a+b} x^a (1-x)^{b} \frac{a}{a+b-x} + I(a+1,b+1; x)  \\
-     I(a,b;x) &amp; = &amp;  F\left(2a,2b, \frac{nx}{m-mx}\right)
- \end{eqnarray}</div></dd></dl>
-
+\begin{eqnarray}
+    I(a,b;x) &amp; = &amp; 1-I(b,a;1-x)  \\
+    I(a,b;x) &amp; = &amp;  \binom{n}{a} x^a (1-x)^{b-1} + I(a+1,b-1; x)  \\
+    I(a,b;x) &amp; = &amp;  \binom{n}{a} x^a (1-x)^{b} + I(a+1,b; x)  \\
+    I(a,b+1;x) &amp; = &amp;  \binom{n}{a} x^a (1-x)^{b} + I(a,b; x)  \\
+    I(a,b;x) &amp; = &amp;  \binom{n}{a+b} x^a (1-x)^{b} \frac{a}{a+b-x} + I(a+1,b+1; x)  \\
+    I(a,b;x) &amp; = &amp;  F\left(2a,2b, \frac{nx}{m-mx}\right)
+\end{eqnarray}</div></section>
 </section>
 
 
@@ -1252,14 +1837,28 @@ of a random variable <span class="math notranslate nohighlight">\(X\)</span>, fo
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.pdf"><code class="docutils literal notranslate"><span class="pre">dist_beta.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.cdf"><code class="docutils literal notranslate"><span class="pre">dist_beta.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.sf"><code class="docutils literal notranslate"><span class="pre">dist_beta.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.hf"><code class="docutils literal notranslate"><span class="pre">dist_beta.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.chf"><code class="docutils literal notranslate"><span class="pre">dist_beta.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.qtf"><code class="docutils literal notranslate"><span class="pre">dist_beta.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.isf"><code class="docutils literal notranslate"><span class="pre">dist_beta.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.mode"><code class="docutils literal notranslate"><span class="pre">dist_beta.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.median"><code class="docutils literal notranslate"><span class="pre">dist_beta.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.mean"><code class="docutils literal notranslate"><span class="pre">dist_beta.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.variance"><code class="docutils literal notranslate"><span class="pre">dist_beta.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.stdev"><code class="docutils literal notranslate"><span class="pre">dist_beta.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.skewness"><code class="docutils literal notranslate"><span class="pre">dist_beta.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_beta.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_beta.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_beta.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.c_x"><code class="docutils literal notranslate"><span class="pre">dist_beta.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.m_x"><code class="docutils literal notranslate"><span class="pre">dist_beta.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.k_x"><code class="docutils literal notranslate"><span class="pre">dist_beta.k_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.moments"><code class="docutils literal notranslate"><span class="pre">dist_beta.moments()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_beta.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_beta.cumulants()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ctx.beta_recurrence"><code class="docutils literal notranslate"><span class="pre">ctx.beta_recurrence()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-information">Additional information</a></li>
 </ul>
   </nav></div>
 
@@ -1293,7 +1892,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 15, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

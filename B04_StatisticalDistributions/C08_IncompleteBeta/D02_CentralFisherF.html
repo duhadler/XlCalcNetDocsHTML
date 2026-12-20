@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boost: Central Fisher F distribution &#8212; XlCalcNet 1.9.0 documentation</title>
+    <title>Boost: Central Fisher F distribution &#8212; XlCalcNet 1.10.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../_static/documentation_options.js?v=8e0e4d76"></script>
+    <script src="../../_static/documentation_options.js?v=afe9812d"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <link rel="prev" title="Boost: Beta (Pearson Type I and II) distribution" href="D01_Beta.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -926,15 +926,28 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.pdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.cdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.sf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.hf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.chf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.qtf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.isf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.mode"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.median"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.mean"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.variance"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.stdev"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.skewness"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.c_x"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.m_x"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.k_x"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.k_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.moments"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.moments()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.cumulants()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.recurrence_pdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.recurrence_pdf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.recurrence_cdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.recurrence_cdf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-information">Additional information</a></li>
 </ul>
             </nav>
         </div>
@@ -949,8 +962,9 @@ document.write(`
   <p></p>
 <section id="boost-central-fisher-f-distribution">
 <span id="rst-dist-fisher-f"></span><h1>Boost: Central Fisher F distribution<a class="headerlink" href="#boost-central-fisher-f-distribution" title="Link to this heading">#</a></h1>
-<p>The following functions return the pdf, cdf, qtf or boost class of the Fisher F distribution with <span class="math notranslate nohighlight">\(m &gt; 0\)</span> and  <span class="math notranslate nohighlight">\(n &gt; 0\)</span> degrees of freedom, and the support interval <span class="math notranslate nohighlight">\((0, +\infty)\)</span>.</p>
-<p>See also  Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id961" title="Wikipedia. F-distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/F-distribution.">1150</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1440" title="E. W. Weisstein. F-Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/F-Distribution.html.">800</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id307" title="P. A. Bristow and H. Holin. F Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/f_dist.html.">56</a>]</span>, <span id="id4">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.9).</p>
+<p>The Fisher <span class="math notranslate nohighlight">\(F\)</span>-distribution is a continuous probability distribution with <span class="math notranslate nohighlight">\(m &gt; 0\)</span> and  <span class="math notranslate nohighlight">\(n &gt; 0\)</span> degrees of freedom, and the support interval <span class="math notranslate nohighlight">\((0, +\infty)\)</span>.</p>
+<p>See also Wikipedia <span id="id1">[<a class="reference internal" href="../../99BackMatter/index.html#id961" title="Wikipedia. F-distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/F-distribution.">1150</a>]</span>, MathWorld <span id="id2">[<a class="reference internal" href="../../99BackMatter/index.html#id1440" title="E. W. Weisstein. F-Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/F-Distribution.html.">800</a>]</span>, BoostMath <span id="id3">[<a class="reference internal" href="../../99BackMatter/index.html#id307" title="P. A. Bristow and H. Holin. F Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/f_dist.html.">56</a>]</span>, <span id="id4">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id419" title="V. Witkovský. F-Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_FisherSnedecor.m.">1477</a>]</span>, R (Statistical System) <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id864" title="R Core Team. The F Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/FDist.">526</a>]</span>, <span id="id6">Abramowitz and Stegun. [<a class="reference internal" href="../../99BackMatter/index.html#id5" title="M. Abramowitz and I.A. Stegun. F-(Variance-Ratio) Distribution Function. in Handbook of Mathematical Functions, New York: Dekker, 1970. Available as https://personal.math.ubc.ca/ cbm/aands/page_946.htm.">3</a>]</span>, <span id="id7">Butler and Paolella [<a class="reference internal" href="../../99BackMatter/index.html#id34" title="R.W. Butler and M.S. Paolella. Calculating the density and distribution function for the singly and doubly noncentral f. Statistics and Computing, 12:9–16, 2002. Working paper (1999) available at http://129.82.101.115/statresearch/stattechreports/Technical%20Reports/1999/99-6%20Butler%20Paolella.pdf.">166</a>]</span>, <span id="id8">Chattamvelli and Jones [<a class="reference internal" href="../../99BackMatter/index.html#id40" title="R. Chattamvelli and M. C. Jones. Recurrence relations for noncentral density, distribution functions and inverse moments. Journal of Statistical Computation and Simulation, 52(3):289-299, 1995. URL: http://www.tandfonline.com/doi/abs/10.1080/00949659508811679, arXiv:http://www.tandfonline.com/doi/pdf/10.1080/00949659508811679, doi:10.1080/00949659508811679.">175</a>]</span>, <span id="id9">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id276" title="V. Witkovský. On the exact computation of the density and of the quantiles of linear combinations of t and f random variables. Journal of Statistical Planning and Inference, 94:1–13, 2001.">1471</a>]</span>, <span id="id10">Ehrhardt [<a class="reference internal" href="../../99BackMatter/index.html#id81" title="W. Ehrhardt. The AMath and DAMath Special Functions. Reference Manual and Implementation notes. Version 2.27, 2018. [Online; accessed 22-July-2024]. URL: https://web.archive.org/web/20181221065629/http://wolfgang-ehrhardt.de/specialfunctions.pdf.">296</a>]</span> (3.9.9).</p>
+<p>Examples can be found online in the <code class="docutils literal notranslate"><span class="pre">DataXlCalcNet</span></code> repository or in the corresponding local folder for <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">Python</a>, and <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.cs">C#</a>.</p>
 <p></p>
 <dl class="py method" id="ctx-fisherfpdf">
 <dt class="sig sig-object py" id="math53.fisher_f_pdf">
@@ -958,12 +972,15 @@ document.write(`
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}(x)\)</span>, the value of the probability density function (<a class="reference internal" href="../C03_BaseClassCont.html#dist-pdf"><span class="std std-ref">Pdf</span></a>) of the Fisher F distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}(x) = \frac{m^{m/2} n^{n/2}}{B(m/2,n/2)} x^{(m-2)/2} (n+mx)^{-(m+n)/2}.\]</div>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;FisherFPdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">FisherFPdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_fisher_f(a, b).pdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">fisher_f_pdf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.6876070027706225</span>
+<span class="go">     dreal: 0.6876070027706234</span>
+<span class="go">       fpm: 0.6876070027706231</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -979,12 +996,15 @@ document.write(`
 \text{ibeta}(m/2, n/2, mx/(n+mx)) &amp; mx \le n.
 \end{cases}\end{split}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\text{ibeta}(\cdot)\)</span> denotes the real normalised incomplete beta function (<a class="reference internal" href="../../B12_HypergeometricpFq/C04_Incomplete_Beta.html#rst-mpm-ibeta"><span class="std std-ref">RealIBeta</span></a>), and <span class="math notranslate nohighlight">\(\text{ibetac}(\cdot)\)</span> denotes the real normalised complementary incomplete beta function (<a class="reference internal" href="../../B12_HypergeometricpFq/C04_Incomplete_Beta.html#rst-mpm-ibetac"><span class="std std-ref">RealIBetac</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;FisherFCdf(x, a, b): &quot;</span><span class="p">,</span> <span class="n">FisherFCdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_fisher_f(a, b).cdf(x): &quot;</span><span class="p">,</span> <span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">fisher_f_cdf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">    math53: 0.298735819626961</span>
+<span class="go">     dreal: 0.2987358196269608</span>
+<span class="go">       fpm: 0.2987358196269607</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -997,12 +1017,15 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\text{qtf}(q) = \frac{nx}{m(1-x)}, \quad \text{where } x = \mathrm{ibeta\_inv}(m/2, n/2, q).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\mathrm{ibeta\_inv}(\cdot)\)</span> denotes the inverse of the real normalised incomplete beta function (<a class="reference internal" href="../../B12_HypergeometricpFq/C04_Incomplete_Beta.html#rst-mpm-real-ibeta-inv"><span class="std std-ref">RealIBetaInv</span></a>).</p>
-<p>The following example shows both forms of the syntax:</p>
+<p>The following example shows the <code class="docutils literal notranslate"><span class="pre">math53</span></code> form of the syntax and the corresponding class-based form:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;FisherFQtf(q, a, b): &quot;</span><span class="p">,</span> <span class="n">FisherFQtf</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;dist_fisher_f(a, b).qtf(q): &quot;</span><span class="p">,</span> <span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;math53:&#39;</span><span class="p">,</span> <span class="n">math53</span><span class="o">.</span><span class="n">fisher_f_qtf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39; dreal:&#39;</span><span class="p">,</span> <span class="n">dreal</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;   fpm:&#39;</span><span class="p">,</span> <span class="n">fpm</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="go">    math53: 2.3940222568422347</span>
+<span class="go">     dreal: 2.3940222568422334</span>
+<span class="go">       fpm: 2.3940222568422325</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1011,13 +1034,13 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="ctx.dist_fisher_f">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ctx.</span></span><span class="sig-name descname"><span class="pre">dist_fisher_f</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ctx.dist_fisher_f" title="Link to this definition">#</a></dt>
-<dd><p>where <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <code class="docutils literal notranslate"><span class="pre">fpm</span></code>, <code class="docutils literal notranslate"><span class="pre">mpm</span></code>, <code class="docutils literal notranslate"><span class="pre">ipm</span></code>, <code class="docutils literal notranslate"><span class="pre">dec</span></code>, <code class="docutils literal notranslate"><span class="pre">gmp</span></code> or <code class="docutils literal notranslate"><span class="pre">apm</span></code>.</p>
-<p>The Fisher <span class="math notranslate nohighlight">\(F\)</span>-distribution is a continuous probability distribution with <span class="math notranslate nohighlight">\(m &gt; 0\)</span> and  <span class="math notranslate nohighlight">\(n &gt; 0\)</span> degrees of freedom, and the support interval <span class="math notranslate nohighlight">\((0, +\infty)\)</span>.
-See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99BackMatter/index.html#id961" title="Wikipedia. F-distribution. Wikimedia Foundation, 2007. [Online; accessed 22-July-2024]. URL: https://en.wikipedia.org/wiki/F-distribution.">1150</a>]</span>, MathWorld <span id="id6">[<a class="reference internal" href="../../99BackMatter/index.html#id1440" title="E. W. Weisstein. F-Distribution. From MathWorld - A Wolfram Web Resource, 2004. [Online; accessed 22-July-2024]. URL: http://mathworld.wolfram.com/F-Distribution.html.">800</a>]</span>, BoostMath <span id="id7">[<a class="reference internal" href="../../99BackMatter/index.html#id307" title="P. A. Bristow and H. Holin. F Distribution. Boost Math Toolkit Library, 2014. [Online; accessed 22-July-2024]. URL: https://www.boost.org/doc/libs/latest/libs/math/doc/html/math_toolkit/dist_ref/dists/f_dist.html.">56</a>]</span>, <span id="id8">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id419" title="V. Witkovský. F-Distribution. CharFunTool: The characteristic functions toolbox, 2017. [Online; accessed 22-July-2024]. URL: https://github.com/witkovsky/CharFunTool/blob/master/CF_Repository/cf_FisherSnedecor.m.">1477</a>]</span>, R (Statistical System) <span id="id9">[<a class="reference internal" href="../../99BackMatter/index.html#id864" title="R Core Team. The F Distribution. The R Project for Statistical Computing, 2019. [Online; accessed 22-July-2024]. URL: https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/FDist.">526</a>]</span>, <span id="id10">Abramowitz and Stegun. [<a class="reference internal" href="../../99BackMatter/index.html#id5" title="M. Abramowitz and I.A. Stegun. F-(Variance-Ratio) Distribution Function. in Handbook of Mathematical Functions, New York: Dekker, 1970. Available as https://personal.math.ubc.ca/ cbm/aands/page_946.htm.">3</a>]</span>, <span id="id11">Butler and Paolella [<a class="reference internal" href="../../99BackMatter/index.html#id34" title="R.W. Butler and M.S. Paolella. Calculating the density and distribution function for the singly and doubly noncentral f. Statistics and Computing, 12:9–16, 2002. Working paper (1999) available at http://129.82.101.115/statresearch/stattechreports/Technical%20Reports/1999/99-6%20Butler%20Paolella.pdf.">166</a>]</span>, <span id="id12">Chattamvelli and Jones [<a class="reference internal" href="../../99BackMatter/index.html#id40" title="R. Chattamvelli and M. C. Jones. Recurrence relations for noncentral density, distribution functions and inverse moments. Journal of Statistical Computation and Simulation, 52(3):289-299, 1995. URL: http://www.tandfonline.com/doi/abs/10.1080/00949659508811679, arXiv:http://www.tandfonline.com/doi/pdf/10.1080/00949659508811679, doi:10.1080/00949659508811679.">175</a>]</span>, <span id="id13">Witkovský [<a class="reference internal" href="../../99BackMatter/index.html#id276" title="V. Witkovský. On the exact computation of the density and of the quantiles of linear combinations of t and f random variables. Journal of Statistical Planning and Inference, 94:1–13, 2001.">1471</a>]</span>.</p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtr.html#scipy.special.fdtr">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtr.html#scipy.special.fdtr</a></p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtrc.html#scipy.special.fdtrc">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtrc.html#scipy.special.fdtrc</a></p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtri.html#scipy.special.fdtri">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtri.html#scipy.special.fdtri</a></p>
-<p>See also: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtridfd.html#scipy.special.fdtridfd">https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.fdtridfd.html#scipy.special.fdtridfd</a></p>
+<dd><p>Returns an instance of the <code class="docutils literal notranslate"><span class="pre">dist_fisher_f</span></code> class. An example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_fisher_f</span> <span class="o">=</span> <span class="n">mpm</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mf">2.7</span><span class="p">)</span> <span class="c1"># create a Fisher F distribution with shape parameters 1.3 and 2.7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dist_fisher_f</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span> <span class="c1"># evaluate the pdf at x=0.6</span>
+<span class="go">    mpf(&#39;0.21044679676661818&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <p></p>
@@ -1027,11 +1050,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dd><p>Returns <span class="math notranslate nohighlight">\(\text{pdf}_X(x)\)</span>, the probability density function (pdf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a central Fisher F distribution:</p>
 <div class="math notranslate nohighlight">
 \[\text{pdf}_X(x) = \frac{m^{m/2} n^{n/2}}{B(m/2,n/2)} x^{(m-2)/2} (n+mx)^{-(m+n)/2},\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the probability density function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_pdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_pdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;pdf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_pdf.svg"><img alt="../../_images/dreal_dist_fisher_f_pdf.svg" src="../../_images/dreal_dist_fisher_f_pdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;pdf: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.687607002770623</span>
+<span class="go">    mpm:  0.6876070027706233301316350491852823075868853180327333631985156534239021403842896</span>
+<span class="go">    dpm:  0.68760700277062333013163504918528230758688531803273336319851565342390214038428970</span>
+<span class="go">    gpm:  0.6876070027706233301316350491852823075868853180327333631985156534239021403842895983</span>
+<span class="go">    apm: [0.6876070027706233301316350491852823075868853180327333631985156534239021403842896 +/- 3.34e-80]</span>
+<span class="go">  sreal:  0.687607</span>
+<span class="go">  dreal:  0.687607002770623</span>
+<span class="go">  ereal:  0.68760700277062332988</span>
+<span class="go">  qreal:  0.687607002770623330131635049185283</span>
+<span class="go">  oreal:  0.68760700277062333013163504918528230758688531803273336319851565342390216</span>
+<span class="go">  mreal:  0.68760700277062333013163504918528230758688531803273336319851565342390214038428966</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1047,11 +1089,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 \text{ibeta}(m/2, n/2, mx/(n+mx)) &amp; mx \le n.
 \end{cases}\end{split}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\text{ibeta}(\cdot)\)</span> denotes the real normalised incomplete beta function, and <span class="math notranslate nohighlight">\(\text{ibetac}(\cdot)\)</span> denotes the real normalised complementary incomplete beta function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the cumulative distribution function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_cdf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_cdf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;cdf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_cdf.svg"><img alt="../../_images/dreal_dist_fisher_f_cdf.svg" src="../../_images/dreal_dist_fisher_f_cdf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;cdf: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E-20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.298735819626961</span>
+<span class="go">    mpm:  0.29873581962696070370945419840020252902128524885259953400966480523837147019842592</span>
+<span class="go">    dpm:  0.29873581962696070370945419840020252902128524885259953400966480523837147019842592</span>
+<span class="go">    gpm:  0.2987358196269607037094541984002025290212852488525995340096648052383714701984259201</span>
+<span class="go">    apm: [0.2987358196269607037094541984002025290212852488525995340096648052383714701984259 +/- 3.22e-80]</span>
+<span class="go">  sreal:  0.2987358</span>
+<span class="go">  dreal:  0.298735819626961</span>
+<span class="go">  ereal:  0.29873581962696070375</span>
+<span class="go">  qreal:  0.298735819626960703709454198400203</span>
+<span class="go">  oreal:  0.29873581962696070370945419840020252902128524885259953400966480523837147</span>
+<span class="go">  mreal:  0.29873581962696070370945419840020252902128524885259953400966480523837147019842592</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1067,11 +1128,100 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 \text{ibetac}(m/2, n/2, mx/(n+mx)) &amp; mx \le n.
 \end{cases}\end{split}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\text{ibeta}(\cdot)\)</span> denotes the real normalised incomplete beta function, and <span class="math notranslate nohighlight">\(\text{ibetac}(\cdot)\)</span> denotes the real normalised complementary incomplete beta function.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot; sf: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="go">sf: 6.3563523462564525615615615614561356E-20</span>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_sf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_sf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;sf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_sf.svg"><img alt="../../_images/dreal_dist_fisher_f_sf.svg" src="../../_images/dreal_dist_fisher_f_sf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.701264180373039</span>
+<span class="go">    mpm:  0.70126418037303929629054580159979747097871475114740046599033519476162852980157408</span>
+<span class="go">    dpm:  0.70126418037303929629054580159979747097871475114740046599033519476162852980157408</span>
+<span class="go">    gpm:  0.7012641803730392962905458015997974709787147511474004659903351947616285298015740805</span>
+<span class="go">    apm: [0.7012641803730392962905458015997974709787147511474004659903351947616285298015741 +/- 3.22e-80]</span>
+<span class="go">  sreal:  0.7012641</span>
+<span class="go">  dreal:  0.701264180373039</span>
+<span class="go">  ereal:  0.70126418037303929628</span>
+<span class="go">  qreal:  0.701264180373039296290545801599797</span>
+<span class="go">  oreal:  0.70126418037303929629054580159979747097871475114740046599033519476162854</span>
+<span class="go">  mreal:  0.70126418037303929629054580159979747097871475114740046599033519476162852980157408</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.hf">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">hf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.hf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{hf}_X(x)\)</span>, the hazard function (hf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a central Fisher F distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)}\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_hf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_hf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;hf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_hf.svg"><img alt="../../_images/dreal_dist_fisher_f_hf.svg" src="../../_images/dreal_dist_fisher_f_hf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">hf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.980524917734781</span>
+<span class="go">    mpm:  0.98052491773478149821442020062356839194391412187476543871067911722016547130555831</span>
+<span class="go">    dpm:  0.98052491773478149821442020062356839194391412187476543871067911722016547130555846</span>
+<span class="go">    gpm:  0.9805249177347814982144202006235683919439141218747654387106791172201654713055583158</span>
+<span class="go">    apm: [0.9805249177347814982144202006235683919439141218747654387106791172201654713055583 +/- 8.45e-80]</span>
+<span class="go">  sreal:  0.980525</span>
+<span class="go">  dreal:  0.980524917734782</span>
+<span class="go">  ereal:  0.98052491773478149789</span>
+<span class="go">  qreal:  0.980524917734781498214420200623569</span>
+<span class="go">  oreal:  0.98052491773478149821442020062356839194391412187476543871067911722016549</span>
+<span class="go">  mreal:  0.9805249177347814982144202006235683919439141218747654387106791172201654713055584</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.chf">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">chf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.chf" title="Link to this definition">#</a></dt>
+<dd><p>Returns <span class="math notranslate nohighlight">\(\text{chf}_X(x)\)</span>, the cumulative hazard function (chf) of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a central Fisher F distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)\]</div>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the cumulative hazard function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_chf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_chf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;chf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_chf.svg"><img alt="../../_images/dreal_dist_fisher_f_chf.svg" src="../../_images/dreal_dist_fisher_f_chf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">chf</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="go">    fpm:  0.354870600783853</span>
+<span class="go">    mpm:  0.35487060078385264812141272727659748659346116047785409991768587587864627099728473</span>
+<span class="go">    dpm:  0.35487060078385264812141272727659748659346116047785409991768587587864627099728476</span>
+<span class="go">    gpm:  0.3548706007838526481214127272765974865934611604778540999176858758786462709972847343</span>
+<span class="go">    apm: [0.3548706007838526481214127272765974865934611604778540999176858758786462709972847 +/- 5.30e-80]</span>
+<span class="go">  sreal:  0.3548706</span>
+<span class="go">  dreal:  0.354870600783853</span>
+<span class="go">  ereal:  0.35487060078385264814</span>
+<span class="go">  qreal:  0.354870600783852648121412727276598</span>
+<span class="go">  oreal:  0.35487060078385264812141272727659748659346116047785409991768587587864627</span>
+<span class="go">  mreal:  0.35487060078385264812141272727659748659346116047785409991768587587864627099728473</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1084,11 +1234,30 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{qtf}_X(q) = \frac{nx}{m(1-x)}, \quad \text{where } x = \mathrm{ibeta\_inv}(m/2, n/2, q).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\mathrm{ibeta\_inv}(\cdot)\)</span> denotes the inverse of the real normalised incomplete beta function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the quantile function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_qtf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_qtf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;qtf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>  <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>  <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_qtf.svg"><img alt="../../_images/dreal_dist_fisher_f_qtf.svg" src="../../_images/dreal_dist_fisher_f_qtf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;qtf: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">qtf: 6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">qtf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  2.39402225684223</span>
+<span class="go">    mpm:  2.3940222568422323846527387150439548209579914671642371559177946439273709189490793</span>
+<span class="go">    dpm:  2.3940222568422323846527387150439548209579914671642371559177946439273709189490794</span>
+<span class="go">    gpm:  2.394022256842232384652738715043954820957991467164237155917794643927370918949079362</span>
+<span class="go">    apm: [2.3940222568422323846527387150439548209579914671642371559177946439273709189490794 +/- 6.44e-80]</span>
+<span class="go">  sreal:  2.394022</span>
+<span class="go">  dreal:  2.39402225684223</span>
+<span class="go">  ereal:  2.3940222568422323852</span>
+<span class="go">  qreal:  2.39402225684223238465273871504396</span>
+<span class="go">  oreal:  2.394022256842232384652738715043954820957991467164237155917794643873737</span>
+<span class="go">  mreal:  2.3940222568422323846527387150439548209579914671642371559177946438737370203883222</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1101,11 +1270,342 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[\text{isf}_X(q) = \frac{nx}{m(1-x)}, \quad \text{where } x = \mathrm{ibetac\_inv}(m/2, n/2, q).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(\mathrm{ibetac\_inv}(\cdot)\)</span> denotes the inverse of the real normalised complementary incomplete beta function.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the inverse survival function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_isf</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_isf()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">dreal</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;isf&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span> <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>  <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/dreal_dist_fisher_f_isf.svg"><img alt="../../_images/dreal_dist_fisher_f_isf.svg" src="../../_images/dreal_dist_fisher_f_isf.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;isf: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+<span class="go">    fpm:  0.305975154900693</span>
+<span class="go">    mpm:  0.30597515490069303549325718619503146335251104626003436613917865218132774606768222</span>
+<span class="go">    dpm:  0.30597515490069303549325718619503146335251104626003436613917865218132774606768221</span>
+<span class="go">    gpm:  0.3059751549006930354932571861950314633525110462600343661391786521813277460676822027</span>
+<span class="go">    apm: [0.30597515490069303549325718619503146335251104626003436613917865218132774606768220 +/- 4.56e-81]</span>
+<span class="go">  sreal:  0.3059752</span>
+<span class="go">  dreal:  0.305975154900693</span>
+<span class="go">  ereal:  0.30597515490069303559</span>
+<span class="go">  qreal:  0.305975154900693035493257186195031</span>
+<span class="go">  oreal:  0.30597515490069303549325718619503146335251104626003436613917865218132774</span>
+<span class="go">  mreal:  0.3059751549006930354932571861950314633525110462600343661391786521813277460676822</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.mode">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.mode" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mode of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution.</p>
+<div class="math notranslate nohighlight">
+\[\text{mode}_X = \frac{m-2}{m} \frac{n}{n+2}, \quad \text{for } m &gt; 2.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">()))</span>
+<span class="go">    fpm:  0.514285714285714</span>
+<span class="go">    mpm:  0.51428571428571428571428571428571428571428571428571428571428571428571428571428571</span>
+<span class="go">    dpm:  0.51428571428571428571428571428571428571428571428571428571428571428571428571428571</span>
+<span class="go">    gpm:  0.5142857142857142857142857142857142857142857142857142857142857142857142857142857138</span>
+<span class="go">    apm: [0.51428571428571428571428571428571428571428571428571428571428571428571428571428571 +/- 4.86e-81]</span>
+<span class="go">  sreal:  0.5142857</span>
+<span class="go">  dreal:  0.514285714285714</span>
+<span class="go">  ereal:  0.5142857142857142857</span>
+<span class="go">  qreal:  0.514285714285714285714285714285714</span>
+<span class="go">  oreal:  0.51428571428571428571428571428571428571428571428571428571428571428571428</span>
+<span class="go">  mreal:  0.51428571428571428571428571428571428571428571428571428571428571428571428571428571</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.median">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.median" title="Link to this definition">#</a></dt>
+<dd><p>Returns the median of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{median}_X = \text{qtf}_X(0.5)\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="go">    fpm:  0.921241509817485</span>
+<span class="go">    mpm:  0.92124150981748526188642142454426795671556387896333970360629319464180603994312654</span>
+<span class="go">    dpm:  0.92124150981748526188642142454426795671556387896333970360629319464180603994312654</span>
+<span class="go">    gpm:  0.9212415098174852618864214245442679567155638789633397036062931946418060399431265417</span>
+<span class="go">    apm: [0.92124150981748526188642142454426795671556387896333970360629319464180603994312654 +/- 6.05e-81]</span>
+<span class="go">  sreal:  0.9212415</span>
+<span class="go">  dreal:  0.921241509817486</span>
+<span class="go">  ereal:  0.92124150981748526208</span>
+<span class="go">  qreal:  0.921241509817485261886421424544269</span>
+<span class="go">  oreal:  0.92124150981748526188642142454426795671556387896333970360629319464180609</span>
+<span class="go">  mreal:  0.92124150981748526188642142454426795671556387896333970360629319464180603994312653</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.mean">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.mean" title="Link to this definition">#</a></dt>
+<dd><p>Returns the mean of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{mean}_X = \frac{n}{n-2}, \quad \text{for } n &gt; 2.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="go">    fpm:  1.2</span>
+<span class="go">    mpm:  1.2</span>
+<span class="go">    dpm:  1.2000000000000000000000000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">    gpm:  1.200000000000000000000000000000000000000000000000000000000000000000000000000000002</span>
+<span class="go">    apm: [1.2000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 1.62e-80]</span>
+<span class="go">  sreal:  1.2</span>
+<span class="go">  dreal:  1.2</span>
+<span class="go">  ereal:  1.2</span>
+<span class="go">  qreal:  1.2</span>
+<span class="go">  oreal:  1.2</span>
+<span class="go">  mreal:  1.2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.variance">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.variance" title="Link to this definition">#</a></dt>
+<dd><p>Returns the variance of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{variance}_X = \frac{2 n^2 (m+n-2)}{m (n-2)^2 (n-4)}, \quad \text{for } n &gt; 4.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">variance</span><span class="p">()))</span>
+<span class="go">    fpm:  1.08</span>
+<span class="go">    mpm:  1.08</span>
+<span class="go">    dpm:  1.0800000000000000000000000000000000000000000000000000000000000000000000000000002</span>
+<span class="go">    gpm:  1.079999999999999999999999999999999999999999999999999999999999999999999999999999997</span>
+<span class="go">    apm: [1.0800000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.31e-80]</span>
+<span class="go">  sreal:  1.08</span>
+<span class="go">  dreal:  1.08</span>
+<span class="go">  ereal:  1.08</span>
+<span class="go">  qreal:  1.08</span>
+<span class="go">  oreal:  1.08</span>
+<span class="go">  mreal:  1.08</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.stdev">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">stdev</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.stdev" title="Link to this definition">#</a></dt>
+<dd><p>Returns the standard deviation of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{stdev}_X = \sqrt{\text{variance}_X}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">stdev</span><span class="p">()))</span>
+<span class="go">    fpm:  1.03923048454133</span>
+<span class="go">    mpm:  1.03923048454132637611646780490352342016568315228622837683348418767115981014528</span>
+<span class="go">    dpm:  1.0392304845413263761164678049035234201656831522862283768334841876711598101452801</span>
+<span class="go">    gpm:  1.03923048454132637611646780490352342016568315228622837683348418767115981014528002</span>
+<span class="go">    apm: [1.0392304845413263761164678049035234201656831522862283768334841876711598101452800 +/- 5.94e-80]</span>
+<span class="go">  sreal:  1.03923</span>
+<span class="go">  dreal:  1.03923048454133</span>
+<span class="go">  ereal:  1.0392304845413263761</span>
+<span class="go">  qreal:  1.03923048454132637611646780490352</span>
+<span class="go">  oreal:  1.0392304845413263761164678049035234201656831522862283768334841876711598</span>
+<span class="go">  mreal:  1.03923048454132637611646780490352342016568315228622837683348418767115981014528</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.skewness">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.skewness" title="Link to this definition">#</a></dt>
+<dd><p>Returns the skewness of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{skewness}_X = \frac{(2m+n-2)\sqrt{8(n-4)}}{(n-6)\sqrt{m(m+n-2)}}, \quad \text{for } n &gt; 6.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">skewness</span><span class="p">()))</span>
+<span class="go">    fpm:  3.079201435678</span>
+<span class="go">    mpm:  3.0792014356780040773821268293437730967872093401073433387658790745812142522823112</span>
+<span class="go">    dpm:  3.0792014356780040773821268293437730967872093401073433387658790745812142522823103</span>
+<span class="go">    gpm:  3.07920143567800407738212682934377309678720934010734333876587907458121425228231118</span>
+<span class="go">    apm: [3.079201435678004077382126829343773096787209340107343338765879074581214252282311 +/- 8.84e-79]</span>
+<span class="go">  sreal:  3.079201</span>
+<span class="go">  dreal:  3.079201435678</span>
+<span class="go">  ereal:  3.0792014356780040773</span>
+<span class="go">  qreal:  3.07920143567800407738212682934377</span>
+<span class="go">  oreal:  3.0792014356780040773821268293437730967872093401073433387658790745812142</span>
+<span class="go">  mreal:  3.0792014356780040773821268293437730967872093401073433387658790745812142522823112</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.kurtosis" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{kurtosis}_X = 3 +  12 \frac{m(5n-22)(m+n-2)+(n-4)(n-2)^2}{m(n-6)(n-8)(m+n-2)}, \quad \text{for } n &gt; 8.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">()))</span>
+<span class="go">    fpm:  27.3333333333333</span>
+<span class="go">    mpm:  27.333333333333333333333333333333333333333333333333333333333333333333333333333333</span>
+<span class="go">    dpm:  27.333333333333333333333333333333333333333333333333333333333333333333333333333326</span>
+<span class="go">    gpm:  27.33333333333333333333333333333333333333333333333333333333333333333333333333333342</span>
+<span class="go">    apm: [27.3333333333333333333333333333333333333333333333333333333333333333333333333333 +/- 3.96e-77]</span>
+<span class="go">  sreal:  27.33333</span>
+<span class="go">  dreal:  27.3333333333333</span>
+<span class="go">  ereal:  27.333333333333333334</span>
+<span class="go">  qreal:  27.3333333333333333333333333333333</span>
+<span class="go">  oreal:  27.333333333333333333333333333333333333333333333333333333333333333333333</span>
+<span class="go">  mreal:  27.333333333333333333333333333333333333333333333333333333333333333333333333333333</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.kurtosis_excess">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">kurtosis_excess</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.kurtosis_excess" title="Link to this definition">#</a></dt>
+<dd><p>Returns the excess kurtosis of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{KurtosisExcess}_X =  12 \frac{m(5n-22)(m+n-2)+(n-4)(n-2)^2}{m(n-6)(n-8)(m+n-2)}, \quad \text{for } n &gt; 8.\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">kurtosis_excess</span><span class="p">()))</span>
+<span class="go">    fpm:  24.3333333333333</span>
+<span class="go">    mpm:  24.333333333333333333333333333333333333333333333333333333333333333333333333333333</span>
+<span class="go">    dpm:  24.333333333333333333333333333333333333333333333333333333333333333333333333333326</span>
+<span class="go">    gpm:  24.33333333333333333333333333333333333333333333333333333333333333333333333333333342</span>
+<span class="go">    apm: [24.3333333333333333333333333333333333333333333333333333333333333333333333333333 +/- 3.96e-77]</span>
+<span class="go">  sreal:  24.33333</span>
+<span class="go">  dreal:  24.3333333333333</span>
+<span class="go">  ereal:  24.333333333333333334</span>
+<span class="go">  qreal:  24.3333333333333333333333333333333</span>
+<span class="go">  oreal:  24.333333333333333333333333333333333333333333333333333333333333333333333</span>
+<span class="go">  mreal:  24.333333333333333333333333333333333333333333333333333333333333333333333333333333</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.support_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">support_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.support_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">support_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.support_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">support_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.support_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the support of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{SupportUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">support_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.range_lower_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">range_lower_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.range_lower_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the lower endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeLowerEndpoint}_X = 0\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">range_lower_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  0</span>
+<span class="go">    mpm:  0.0</span>
+<span class="go">    dpm:  0</span>
+<span class="go">    gpm:  0.0</span>
+<span class="go">    apm:  0</span>
+<span class="go">  sreal:  0</span>
+<span class="go">  dreal:  0</span>
+<span class="go">  ereal:  0</span>
+<span class="go">  qreal:  0</span>
+<span class="go">  oreal:  0</span>
+<span class="go">  mreal:  0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dist_fisher_f.range_upper_endpoint">
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">range_upper_endpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.range_upper_endpoint" title="Link to this definition">#</a></dt>
+<dd><p>Returns the upper endpoint of the range of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following an beta distribution:</p>
+<div class="math notranslate nohighlight">
+\[\text{RangeUpperEndpoint}_X =  \text{ctx.maxvalue()}\]</div>
+<p>An example with all supported contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_dist</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">range_upper_endpoint</span><span class="p">()))</span>
+<span class="go">    fpm:  1.79769313486232E+308</span>
+<span class="go">    mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496</span>
+<span class="go">    dpm:  9E+999999999999999999</span>
+<span class="go">    gpm:  2.09857871646738769240435811688383907063809796547335262778664002e+323228496</span>
+<span class="go">    apm: [2.09857871646738769240435811688383907063809796547335262778665e+323228496 +/- 4.11e+323228436]</span>
+<span class="go">  sreal:  3.402823E+38</span>
+<span class="go">  dreal:  1.79769313486232E+308</span>
+<span class="go">  ereal:  1.189731495357231765e+4932</span>
+<span class="go">  qreal:  1.18973149535723176508575932662801e+4932</span>
+<span class="go">  oreal:  1.6113257174857604736195721184520050106440238745496695174763712504960718e+78913</span>
+<span class="go">  mreal:  1.04928935823369384620217905844191953531904898273667631389332E+323228496</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1118,11 +1618,24 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <div class="math notranslate nohighlight">
 \[C_X(t) = \int_{0}^{\infty} e^{i tx} \text{pdf}_X(x) \mathrm{d} x = \frac{\Gamma(m/2+n/2)}{\Gamma(n/2)}  U \left( \frac{m}{2}, 1-\frac{n}{2}, -\frac{n}{m} it \right)\]</div>
 <p>where <span class="math notranslate nohighlight">\(U(\cdot)\)</span> denotes the confluent hypergeometric function of the second kind.</p>
+<p>The following function from <a class="reference external" href="https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C08_IncompleteBeta/D02_FisherF.py">D02_FisherF.py</a> produces a plot of the characteristic function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">demo_manual_plot_c_x</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;H2 Title=&quot;demo_manual_plot_c_x()&quot;&gt;&#39;</span><span class="p">)</span>
+    <span class="n">gui_plot</span><span class="p">(</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">fpm</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="s1">&#39;c_x&#39;</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">13.5</span><span class="p">],</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mf">12.1</span><span class="p">],</span> <span class="n">tlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&lt;/H2&gt;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/fpm_dist_fisher_f_c_x.svg"><img alt="../../_images/fpm_dist_fisher_f_c_x.svg" src="../../_images/fpm_dist_fisher_f_c_x.svg" style="width: 80%;" />
+</a>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;: &#39;</span> <span class="o">+</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cplxctx</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">c_x</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="go">    fpm:  (0.465580754834494, 0.603915504148023)</span>
+<span class="go">    mpm:  (0.46558075483449413138832376301606554, 0.60391550414802288826494568126563763)</span>
+<span class="go">    dpm:  (0.46558075483449413138832376301606554, 0.60391550414802288826494568126563761)</span>
+<span class="go">    gpm:  (0.46558075483449413138832376301606554423, 0.60391550414802288826494568126563762235)</span>
+<span class="go">    apm: ([0.4655807548344941313883237630161 +/- 5.94e-32], [0.6039155041480228882649456812656 +/- 6.16e-32])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1137,7 +1650,7 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <p></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_fisher_f.k_x">
-<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.k_x" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">k_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.k_x" title="Link to this definition">#</a></dt>
 <dd><p>Returns <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, since the cumulant generating function does not exist.</p>
 </dd></dl>
 
@@ -1145,14 +1658,40 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dl class="py method">
 <dt class="sig sig-object py" id="dist_fisher_f.moments">
 <span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.moments" title="Link to this definition">#</a></dt>
-<dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a central Fisher F distribution. The rth moments only exists for <span class="math notranslate nohighlight">\(n_2 &gt; 2r\)</span>.</p>
+<dd><p>Returns the first <span class="math notranslate nohighlight">\(k\)</span> raw moments, <span class="math notranslate nohighlight">\(\mu'_X(r), r = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a central Fisher F distribution. The <span class="math notranslate nohighlight">\(r^{\text{th}}\)</span> moment only exists for <span class="math notranslate nohighlight">\(n &gt; 2r\)</span>.</p>
 <div class="math notranslate nohighlight">
-\[\mu'_X(r) = \mu'_{F}(r)= \frac{\Gamma( \tfrac{1}{2}n_1+r)-\Gamma( \tfrac{1}{2}n_2-r)}{\Gamma( \tfrac{1}{2}n_2)}, \quad \text{for } n_2 &gt; 2r.\]</div>
+\[\mu'_X(r) = \left( \frac{m}{n} \right)^r    \frac{\Gamma( \tfrac{1}{2}m+r)}{\Gamma( \tfrac{1}{2}m)}   \frac{\Gamma( \tfrac{1}{2}n-r)}{\Gamma( \tfrac{1}{2}n)}, \quad \text{for } n &gt; 2r.\]</div>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">moments</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, mu[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">mu</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, mu[1]: 1.2</span>
+<span class="go">    mpm, mu[1]: 1.2</span>
+<span class="go">    dpm, mu[1]: 1.2</span>
+<span class="go">    gpm, mu[1]: 1.200000000000000000000000000000000000000000000000000000000000000000000025</span>
+<span class="go">    apm, mu[1]: [1.200000000000000000000000000000000000000000000000000000000000000000000 +/- 1.46e-70]</span>
+
+<span class="go">    fpm, mu[2]: 2.52</span>
+<span class="go">    mpm, mu[2]: 2.52</span>
+<span class="go">    dpm, mu[2]: 2.520000000000000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">    gpm, mu[2]: 2.520000000000000000000000000000000000000000000000000000000000000000000048</span>
+<span class="go">    apm, mu[2]: [2.520000000000000000000000000000000000000000000000000000000000000000000 +/- 3.40e-70]</span>
+
+<span class="go">    fpm, mu[3]: 9.072</span>
+<span class="go">    mpm, mu[3]: 9.072</span>
+<span class="go">    dpm, mu[3]: 9.072000000000000000000000000000000000000000000000000000000000000000001</span>
+<span class="go">    gpm, mu[3]: 9.072000000000000000000000000000000000000000000000000000000000000000000245</span>
+<span class="go">    apm, mu[3]: [9.07200000000000000000000000000000000000000000000000000000000000000000 +/- 1.43e-69]</span>
+
+<span class="go">    fpm, mu[4]: 59.875199999999985</span>
+<span class="go">    mpm, mu[4]: 59.8752</span>
+<span class="go">    dpm, mu[4]: 59.87520000000000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">    gpm, mu[4]: 59.87520000000000000000000000000000000000000000000000000000000000000000234</span>
+<span class="go">    apm, mu[4]: [59.8752000000000000000000000000000000000000000000000000000000000000000 +/- 1.11e-68]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1162,23 +1701,47 @@ See also Wikipedia <span id="id5">[<a class="reference internal" href="../../99B
 <dt class="sig sig-object py" id="dist_fisher_f.cumulants">
 <span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">cumulants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.cumulants" title="Link to this definition">#</a></dt>
 <dd><p>Returns the first <span class="math notranslate nohighlight">\(j\)</span> cumulants, <span class="math notranslate nohighlight">\(\kappa_j, j = 1 \ldots k\)</span>, of a random variable <span class="math notranslate nohighlight">\(X\)</span>, following a central Fisher F distribution. The cumulants are calculated from the moments.</p>
+<p>An example with all supported contexts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;saddlepoint: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span> <span class="n">gui</span><span class="o">.</span><span class="n">setdps</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="n">gui</span><span class="o">.</span><span class="n">ctxlist_pm</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">kappa</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dist_fisher_f</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">cumulants</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">fmtname</span> <span class="o">+</span> <span class="s1">&#39;, kappa[&#39;</span><span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;]:&#39;</span><span class="p">,</span> <span class="n">kappa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="go">    fpm, kappa[1]: 1.2</span>
+<span class="go">    mpm, kappa[1]: 1.2</span>
+<span class="go">    dpm, kappa[1]: 1.2</span>
+<span class="go">    gpm, kappa[1]: 1.200000000000000000000000000000000000000000000000000000000000000000000025</span>
+<span class="go">    apm, kappa[1]: [1.200000000000000000000000000000000000000000000000000000000000000000000 +/- 1.46e-70]</span>
+
+<span class="go">    fpm, kappa[2]: 1.08</span>
+<span class="go">    mpm, kappa[2]: 1.08</span>
+<span class="go">    dpm, kappa[2]: 1.080000000000000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">    gpm, kappa[2]: 1.079999999999999999999999999999999999999999999999999999999999999999999992</span>
+<span class="go">    apm, kappa[2]: [1.080000000000000000000000000000000000000000000000000000000000000000000 +/- 5.87e-70]</span>
+
+<span class="go">    fpm, kappa[3]: 3.4559999999999995</span>
+<span class="go">    mpm, kappa[3]: 3.456</span>
+<span class="go">    dpm, kappa[3]: 3.456000000000000000000000000000000000000000000000000000000000000000001</span>
+<span class="go">    gpm, kappa[3]: 3.456000000000000000000000000000000000000000000000000000000000000000000076</span>
+<span class="go">    apm, kappa[3]: [3.45600000000000000000000000000000000000000000000000000000000000000000 +/- 3.57e-69]</span>
+
+<span class="go">    fpm, kappa[4]: 28.382399999999986</span>
+<span class="go">    mpm, kappa[4]: 28.3824</span>
+<span class="go">    dpm, kappa[4]: 28.38240000000000000000000000000000000000000000000000000000000000000000</span>
+<span class="go">    gpm, kappa[4]: 28.38240000000000000000000000000000000000000000000000000000000000000000133</span>
+<span class="go">    apm, kappa[4]: [28.3824000000000000000000000000000000000000000000000000000000000000000 +/- 3.17e-68]</span>
 </pre></div>
 </div>
 </dd></dl>
 
-<p><strong>Additional methods: Recurrence relations</strong></p>
+<p></p>
+<section id="additional-information">
+<h2>Additional information<a class="headerlink" href="#additional-information" title="Link to this heading">#</a></h2>
 <p>Let the density <span class="math notranslate nohighlight">\(g_{m,n}\)</span> be that of <span class="math notranslate nohighlight">\(m/n\)</span> times an <span class="math notranslate nohighlight">\(F_{m,n}\)</span> random variable.
 Let <span class="math notranslate nohighlight">\(G_{m,n}(y)\)</span> be its distribution function.</p>
 <p>Then the following recurrence relations hold (see Chattamvelli, 1995)</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="dist_fisher_f.recurrence_pdf">
-<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">recurrence_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_n1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_n2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_n1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_n2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.recurrence_pdf" title="Link to this definition">#</a></dt>
-<dd><p>Applies a recurrence relation to calculate the cdf for different degrees of freedom for a given value of <em>x</em>. This is mostly useful when using asymptotic methods.</p>
 <div class="math notranslate nohighlight">
 \[n\left[G_{m,n+2}(y)-G_{m-2,n+2}(y)\right] =  -2g_{m,n}(y)\]</div>
 <div class="math notranslate nohighlight">
@@ -1187,21 +1750,7 @@ Let <span class="math notranslate nohighlight">\(G_{m,n}(y)\)</span> be its dist
 \[n(1+y) g_{m,n+2}(y) = (m+n)g_{m,n}(y).\]</div>
 <div class="math notranslate nohighlight">
 \[m g_{m+2,n-2}(y) = (n-2) y  g_{m,n}(y).\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
-</pre></div>
-</div>
-</dd></dl>
-
 <p></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="dist_fisher_f.recurrence_cdf">
-<span class="sig-prename descclassname"><span class="pre">dist_fisher_f.</span></span><span class="sig-name descname"><span class="pre">recurrence_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_n1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_n2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_n1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_n2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dist_fisher_f.recurrence_cdf" title="Link to this definition">#</a></dt>
-<dd><p>Applies a recurrence relation to calculate the cdf for different degrees of freedom for a given value of <em>x</em>. This is mostly useful when using asymptotic methods.</p>
-<p>From these equations  we obtain</p>
 <div class="math notranslate nohighlight">
 \begin{eqnarray}
     [(m+2)(1+y)]G_{m+4,n}(y) &amp; = &amp; [(m+2)(1+y)+y(m+n]G_{m+2,n}(y)  \\
@@ -1210,15 +1759,7 @@ Let <span class="math notranslate nohighlight">\(G_{m,n}(y)\)</span> be its dist
 \[n(1+y) :cite:t:`G_{m,n+2}(y)-G_{m+2,n+2}(y)]   =  (m+n) :cite:t:`G_{m,n}(y) - G_{m+2,n}(y)]\]</div>
 <div class="math notranslate nohighlight">
 \[(m+2) :cite:t:`G_{m+2,n}(y)-G_{m+4,n-2}(y)]   =  (n-2) :cite:t:`G_{m,n}(y) - G_{m+2,n}(y)]\]</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">xlcalcnet</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">30</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mu</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">sigma</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;c_x: &quot;</span><span class="p">,</span> <span class="n">fisher_f</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span><span class="o">.</span><span class="n">k_x</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-<span class="go">6.3563523462564525615615615614561356E+00</span>
-</pre></div>
-</div>
-</dd></dl>
-
+</section>
 </section>
 
 
@@ -1273,15 +1814,28 @@ Let <span class="math notranslate nohighlight">\(G_{m,n}(y)\)</span> be its dist
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.pdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.pdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.cdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.cdf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.sf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.sf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.hf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.hf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.chf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.chf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.qtf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.qtf()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.isf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.isf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.mode"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.mode()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.median"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.median()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.mean"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.mean()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.variance"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.variance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.stdev"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.stdev()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.skewness"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.skewness()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.kurtosis"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.kurtosis()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.kurtosis_excess"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.kurtosis_excess()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.support_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.support_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.support_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.support_upper_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.range_lower_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.range_lower_endpoint()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.range_upper_endpoint"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.range_upper_endpoint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.c_x"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.c_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.m_x"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.m_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.k_x"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.k_x()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.moments"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.moments()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.cumulants"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.cumulants()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.recurrence_pdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.recurrence_pdf()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist_fisher_f.recurrence_cdf"><code class="docutils literal notranslate"><span class="pre">dist_fisher_f.recurrence_cdf()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-information">Additional information</a></li>
 </ul>
   </nav></div>
 
@@ -1315,7 +1869,7 @@ By Dietrich Hadler
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 15, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>
