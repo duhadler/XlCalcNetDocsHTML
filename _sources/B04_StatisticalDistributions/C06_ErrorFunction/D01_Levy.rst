@@ -556,7 +556,7 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
 
     Returns the lower endpoint of the support of a random variable `X`, following an Lévy distribution:
 
-    .. math:: \text{SupportLowerEndpoint}_X = -\infty
+    .. math:: \text{SupportLowerEndpoint}_X = a
 
     An example with all supported contexts:
 

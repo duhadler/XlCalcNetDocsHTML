@@ -14,7 +14,7 @@
 
 .. _rst_dist_beta: 
 
-Boost: Beta (Pearson Type I and II) distribution 
+Beta (Pearson Type I and II) distribution 
 ===============================================================================
 
 The beta distribution is a continuous probability distribution with parameters `a > 0`,  `b > 0`, and the support interval `(0, 1)`.

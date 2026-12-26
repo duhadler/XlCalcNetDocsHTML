@@ -16,7 +16,7 @@
 
 .. _rst_dist_fisher_f: 
 
-Boost: Central Fisher F distribution 
+Central Fisher F distribution 
 ===============================================================================
 
 The Fisher `F`-distribution is a continuous probability distribution with `m > 0` and  `n > 0` degrees of freedom, and the support interval `(0, +\infty)`.

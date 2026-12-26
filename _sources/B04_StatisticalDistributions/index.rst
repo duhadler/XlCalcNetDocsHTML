@@ -81,11 +81,11 @@ The source code for the C\# tests in Visual Studio  can be found online in the `
     C09_Noncentral/index.rst
 
 
+    C10_ElementaryDiscrete/index.rst
 
-    C10_MiscContinuous/index.rst
 
+    C11_MiscContinuous/index.rst
 
-    C11_ElementaryDiscrete/index.rst
 
 
 

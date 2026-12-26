@@ -189,7 +189,6 @@ Examples can be found online in the ``DataXlCalcNet`` repository or in the corre
     Here `P(\cdot)` and `P^{-1}(\cdot)` are the regularized gamma function and its functional inverse, respectively.
 
 
-
     The following function from `D02_Chi2.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C07_IncompleteGamma/D02_Chi2.py>`__ produces a plot of the cumulative distribution function:
 
     .. code-block:: python

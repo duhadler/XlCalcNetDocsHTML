@@ -16,7 +16,7 @@
 
 .. _rst_dist_student_t: 
 
-Boost: Student `t` (Pearson Type VII) distribution 
+Student `t` (Pearson Type VII) distribution 
 ===============================================================================
 
 
